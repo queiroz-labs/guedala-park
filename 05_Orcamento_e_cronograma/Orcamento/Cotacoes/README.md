@@ -2,6 +2,8 @@
 
 **Nenhuma proposta real foi comparada.** Inventário de 29/10/2026: pasta externa `../outputs/Propostas_recebidas/` criada e vazia. Prazo original de 30/10 vencido; nova data a combinar no envio. Ferramenta e modelos prontos; testes com dados **FICTÍCIOS** verificam o inventário atual, IDs estáveis e proteção de respostas. Decisão **PENDENTE de Elias**. Não houve envio, compra, mudança de orçamento ou CAD.
 
+**Referência de mercado (01/12/2026):** [Precos_mercado.csv](Precos_mercado.csv): anúncios públicos de varejo (TAB4000 ≈ R$ 379–392; PE12G ≈ R$ 620–720 em oferta, 899,90 cheio; Philips 50PUG8100/78 ≈ R$ 2.300–3.000), lidos de agregadores e buscas, **sem conferência na página da loja e sem frete**. Não são proposta, não alteram o orçamento nem autorizam compra; reconferir no dia da compra.
+
 ## Rodar e adicionar proposta
 
 Da raiz do repositório, ativar `. ..\ferramentas_locais\ativar.ps1`. Usar `python -B` para evitar resíduos. Se o sandbox negar acesso ao temporário, definir `TEMP` e `TMP` para uma pasta externa autorizada antes dos testes; isso não muda o projeto.

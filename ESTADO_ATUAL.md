@@ -88,7 +88,7 @@ Fabricação/carga de uso pendentes. Estudos nominais; hipóteses/números/pergu
 
 **Cotação:** [revisão 04/11: 251 painéis, laterais 500/400; chapas/fita pela oficina; P19 pendente](06_Entregas/Cotacao/README.md).
 
-**Cotações:** [comparador com IDs atuais; sem propostas](05_Orcamento_e_cronograma/Orcamento/Cotacoes/README.md).
+**Cotações:** [comparador com IDs atuais; sem propostas](05_Orcamento_e_cronograma/Orcamento/Cotacoes/README.md); [preços de mercado 01/12](05_Orcamento_e_cronograma/Orcamento/Cotacoes/Precos_mercado.csv), só referência.
 
 **Chaves:** [JSON→cadeia; PR com datum](07_Imovel/README.md); [guia: 34 fotos/setas](ferramentas/site/Dia_das_chaves.html); [comando único](ferramentas/medidas/README.md#comando-único-para-o-dia-das-chaves-e-para-uma-ia); sem medida real.
 
