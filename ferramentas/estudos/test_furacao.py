@@ -35,7 +35,7 @@ class Conferencia(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             dest=Path(tmp);generate(ROOT/'06_Entregas/Fichas_fabricacao',dest)
             holes=[h for p in dest.glob('P??-coordenadas.csv') for h in read(p)]
-            self.assertEqual(len(holes),2286)
+            self.assertEqual(len(holes),2370)  # R55: +84 centros da gaveta baixa P08
             self.assertTrue(all(h['diametro'] and h['profundidade'] for h in holes))
             self.assertFalse(any(h['tipo']=='Minifix Ø8 topo' for h in holes))
             issues,_,_=audit(holes,panels(ROOT/'06_Entregas/Fichas_fabricacao'))

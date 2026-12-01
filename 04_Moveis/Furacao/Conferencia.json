@@ -1,12 +1,12 @@
 {
   "resultado": "REPROVADO",
-  "furos": 2286,
-  "conflitos": 37,
+  "furos": 2370,
+  "conflitos": 81,
   "geometria_sem_acesso": 0,
-  "restricoes_acesso": 37,
+  "restricoes_acesso": 81,
   "parametros": 0,
   "por_tipo": {
-    "ACESSO": 37
+    "ACESSO": 81
   },
   "portas_fora_da_faixa": 4,
   "criterios": {
@@ -76,10 +76,36 @@
       "x": "76.0",
       "y": "321.0",
       "furo": "F00064",
+      "outro": "GavetaComumR08",
+      "tipo": "ACESSO",
+      "medida_mm": "",
+      "detalhe": "Apertar antes de instalar GavetaComumR08; envelope de ferramenta proposto, sem simulacao de mao/mandril."
+    },
+    {
+      "prioridade": 1,
+      "movel": "P01",
+      "peca": "Peca213",
+      "face": "B",
+      "x": "76.0",
+      "y": "321.0",
+      "furo": "F00064",
       "outro": "GavetaComumR002",
       "tipo": "ACESSO",
       "medida_mm": "",
       "detalhe": "Apertar antes de instalar GavetaComumR002; envelope de ferramenta proposto, sem simulacao de mao/mandril."
+    },
+    {
+      "prioridade": 1,
+      "movel": "P01",
+      "peca": "Peca213",
+      "face": "B",
+      "x": "324.0",
+      "y": "321.0",
+      "furo": "F00069",
+      "outro": "GavetaComumR08",
+      "tipo": "ACESSO",
+      "medida_mm": "",
+      "detalhe": "Apertar antes de instalar GavetaComumR08; envelope de ferramenta proposto, sem simulacao de mao/mandril."
     },
     {
       "prioridade": 1,
@@ -102,53 +128,27 @@
       "x": "60.0",
       "y": "34.0",
       "furo": "F00424",
-      "outro": "GavetaComumR002",
+      "outro": "GavetaComumR001",
       "tipo": "ACESSO",
       "medida_mm": "",
-      "detalhe": "Apertar antes de instalar GavetaComumR002; envelope de ferramenta proposto, sem simulacao de mao/mandril."
+      "detalhe": "Apertar antes de instalar GavetaComumR001; envelope de ferramenta proposto, sem simulacao de mao/mandril."
     },
     {
       "prioridade": 1,
       "movel": "P01",
       "peca": "Peca213",
       "face": "B",
-      "x": "308.0",
+      "x": "60.0",
       "y": "34.0",
-      "furo": "F00429",
+      "furo": "F00424",
       "outro": "GavetaComumR002",
       "tipo": "ACESSO",
       "medida_mm": "",
       "detalhe": "Apertar antes de instalar GavetaComumR002; envelope de ferramenta proposto, sem simulacao de mao/mandril."
-    },
-    {
-      "prioridade": 1,
-      "movel": "P01",
-      "peca": "Peca228",
-      "face": "B",
-      "x": "60.0",
-      "y": "34.0",
-      "furo": "F00152",
-      "outro": "GavetaComumR026",
-      "tipo": "ACESSO",
-      "medida_mm": "",
-      "detalhe": "Apertar antes de instalar GavetaComumR026; envelope de ferramenta proposto, sem simulacao de mao/mandril."
-    },
-    {
-      "prioridade": 1,
-      "movel": "P01",
-      "peca": "Peca228",
-      "face": "B",
-      "x": "308.0",
-      "y": "34.0",
-      "furo": "F00157",
-      "outro": "GavetaComumR026",
-      "tipo": "ACESSO",
-      "medida_mm": "",
-      "detalhe": "Apertar antes de instalar GavetaComumR026; envelope de ferramenta proposto, sem simulacao de mao/mandril."
     }
   ],
   "detalhes_sha256": {
-    "Conflitos.csv": "8b1e0b4ff742d50da1a04974c02e3b81c94e456d080309c04efa698c4e72b346",
-    "Distancias.csv": "a9e40eed654c5e0f9ed117e8299a7c3dc732affd45391100595df1bc2ad36fb4"
+    "Conflitos.csv": "73d9cf4b17c63388556f48d089eb601756fc070c22e143f7973f084358611136",
+    "Distancias.csv": "f7ba100c31534349c697798d2564e631ec6514cf03abfa0b47317741edb9fb7c"
   }
 }

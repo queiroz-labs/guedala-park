@@ -52,6 +52,10 @@ P07;Minifix Ø15 corpo;19;0;25;45;0.1319;0.2375;"hipotese de planejamento da ofi
 P07;Minifix Ø7 topo;19;0;8;20;0.0422;0.1056;"hipotese de planejamento da oficina; nao medido"
 P07;cavilha Ø8 face;19;0;12;25;0.0633;0.1319;"hipotese de planejamento da oficina; nao medido"
 P07;cavilha Ø8 topo;19;0;12;25;0.0633;0.1319;"hipotese de planejamento da oficina; nao medido"
+P08;Confirmat passagem face;21;0;8;20;0.0467;0.1167;"hipotese de planejamento da oficina; nao medido"
+P08;Confirmat piloto topo;21;0;8;20;0.0467;0.1167;"hipotese de planejamento da oficina; nao medido"
+P08;cavilha Ø8 face;21;0;12;25;0.07;0.1458;"hipotese de planejamento da oficina; nao medido"
+P08;cavilha Ø8 topo;21;0;12;25;0.07;0.1458;"hipotese de planejamento da oficina; nao medido"
 P09;Confirmat passagem face;9;0;8;20;0.02;0.05;"hipotese de planejamento da oficina; nao medido"
 P09;Confirmat piloto topo;9;0;8;20;0.02;0.05;"hipotese de planejamento da oficina; nao medido"
 P09;Minifix piloto pino;12;0;8;20;0.0267;0.0667;"hipotese de planejamento da oficina; nao medido"
@@ -139,7 +143,7 @@ P04;Preparacao por face;0;;;;1.0333;2.5833;"hipotese: 31 faces x 2-5min; sem eco
 P05;Preparacao por face;0;;;;0.4667;1.1667;"hipotese: 14 faces x 2-5min; sem economia por lote"
 P06;Preparacao por face;0;;;;0.2333;0.5833;"hipotese: 7 faces x 2-5min; sem economia por lote"
 P07;Preparacao por face;0;;;;0.5;1.25;"hipotese: 15 faces x 2-5min; sem economia por lote"
-P08;Preparacao por face;0;;;;0.0;0.0;"hipotese: 0 faces x 2-5min; sem economia por lote"
+P08;Preparacao por face;0;;;;0.2333;0.5833;"hipotese: 7 faces x 2-5min; sem economia por lote"
 P09;Preparacao por face;0;;;;0.5667;1.4167;"hipotese: 17 faces x 2-5min; sem economia por lote"
 P10;Preparacao por face;0;;;;0.8333;2.0833;"hipotese: 25 faces x 2-5min; sem economia por lote"
 P11;Preparacao por face;0;;;;0.5667;1.4167;"hipotese: 17 faces x 2-5min; sem economia por lote"
@@ -159,6 +163,7 @@ P04;Subtotal incluindo preparacao;192;;;;1.6911;3.9722;nao somar subtotal novame
 P05;Subtotal incluindo preparacao;108;;;;0.8289;1.9361;nao somar subtotal novamente as operacoes
 P06;Subtotal incluindo preparacao;54;;;;0.4083;0.9583;nao somar subtotal novamente as operacoes
 P07;Subtotal incluindo preparacao;95;;;;0.8431;1.9625;nao somar subtotal novamente as operacoes
+P08;Subtotal incluindo preparacao;84;;;;0.4667;1.1083;nao somar subtotal novamente as operacoes
 P09;Subtotal incluindo preparacao;108;;;;0.9289;2.1861;nao somar subtotal novamente as operacoes
 P10;Subtotal incluindo preparacao;186;;;;1.4517;3.4;nao somar subtotal novamente as operacoes
 P11;Subtotal incluindo preparacao;108;;;;0.9289;2.1861;nao somar subtotal novamente as operacoes
@@ -169,6 +174,5 @@ P16;Subtotal incluindo preparacao;76;;;;0.5944;1.3833;nao somar subtotal novamen
 P17;Subtotal incluindo preparacao;216;;;;1.7578;4.1222;nao somar subtotal novamente as operacoes
 P19;Subtotal incluindo preparacao;58;;;;0.375;0.8861;nao somar subtotal novamente as operacoes
 P20;Subtotal incluindo preparacao;234;;;;1.925;4.575;nao somar subtotal novamente as operacoes
-P08;Subtotal incluindo preparacao;0;;;;0.0;0.0;nao somar subtotal novamente as operacoes
 P13;Subtotal incluindo preparacao;0;;;;0.0;0.0;nao somar subtotal novamente as operacoes
 P18;Subtotal incluindo preparacao;0;;;;0.0;0.0;nao somar subtotal novamente as operacoes

@@ -125,7 +125,7 @@ Busca: sinônimos e erros de digitação.
 
 **Moodboard:** [painéis 4K, A3 e Dia/Noite](09_Referencias/README.md). Lavanderia/banheiro corrigidos por medida (Elias,29/10/2026: “Aprovo a segunda”); galeria de iluminação usa o banheiro noturno atual.
 
-**Furação:** [sequência nominal](04_Moveis/Furacao/Sequencia_e_centros.md):37 restrições/0 ciclos; 2.286 centros preservados; novos dependem de datum/apoios.
+**Furação:** [sequência nominal](04_Moveis/Furacao/Sequencia_e_centros.md): R55 em 01/12, 81 restrições/0 ciclos/0 cruzamentos; 2.370 centros; novos dependem de datum/apoios.
 
 **Movimentos:** [limites](04_Moveis/Proximas_decisoes/Cinematica/README.md); folga real pendente.
 

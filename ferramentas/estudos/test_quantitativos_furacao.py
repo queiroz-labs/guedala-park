@@ -23,11 +23,11 @@ class Quantitativos(unittest.TestCase):
             self.assertEqual(q['Corrediça TN H45 Slow 400'],2)
             self.assertEqual(q['Suportes de prateleira'],8)
             self.assertEqual(q['Porcas transversais'],4)
-            self.assertEqual(summary['paineis_sem_mapa_borda'],249)
+            self.assertEqual(summary['paineis_sem_mapa_borda'],251)  # R55: 251 painéis
             self.assertIsNone(summary['fita_metros_definidos'])
             self.assertGreater(summary['fita_metros_propostos_retos'],0)
             base,alternative=summary['cenarios_conectores']
-            self.assertEqual(base['minifix'],316)
+            self.assertEqual(base['minifix'],324)  # R55: +8 da gaveta baixa P08
             self.assertEqual(base['minifix']+base['confirmat'],alternative['minifix']+alternative['confirmat'])
             self.assertEqual(base['cavilhas'],alternative['cavilhas'])
             self.assertLess(alternative['horas_min'],base['horas_min'])

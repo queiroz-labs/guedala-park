@@ -84,6 +84,16 @@ P07;P07-J006;Peca306;ApoioEsquerdoR31;X;505.0;Parafuso face a face;4;0;parâmetr
 P07;P07-J007;BasePlanaR31;ApoioEsquerdoR31;Z;505.0;Minifix 15;3;3;nominal/proposta
 P07;P07-J008;BasePlanaR31;ApoioCentralR31;Z;505.0;Minifix 15;3;3;nominal/proposta
 P07;P07-J009;BasePlanaR31;ApoioDireitoR31;Z;505.0;Minifix 15;3;3;nominal/proposta
+P08;P08-J001;PecaBaixaR13;PecaBaixaR001;Y;1223.0;Confirmat 7x50;5;5;nominal/proposta
+P08;P08-J002;PecaBaixaR13;PecaBaixaR004;Y;1223.0;Parafuso face a face;4;0;parâmetro a confirmar
+P08;P08-J003;PecaBaixaR001;PecaBaixaR002;Z;406.0;Confirmat 7x50;3;3;nominal/proposta
+P08;P08-J004;PecaBaixaR001;PecaBaixaR003;Z;406.0;Confirmat 7x50;3;3;nominal/proposta
+P08;P08-J005;PecaBaixaR001;PecaBaixaR004;Z;1223.0;Confirmat 7x50;5;5;nominal/proposta
+P08;P08-J006;PecaBaixaR001;PecaBaixaR005;Z;1223.0;Confirmat 7x50;5;5;nominal/proposta
+P08;P08-J007;PecaBaixaR002;PecaBaixaR004;Y;88.0;Minifix 15;2;2;parâmetro a confirmar
+P08;P08-J008;PecaBaixaR002;PecaBaixaR005;Y;88.0;Minifix 15;2;2;parâmetro a confirmar
+P08;P08-J009;PecaBaixaR003;PecaBaixaR004;Y;88.0;Minifix 15;2;2;parâmetro a confirmar
+P08;P08-J010;PecaBaixaR003;PecaBaixaR005;Y;88.0;Minifix 15;2;2;parâmetro a confirmar
 P09;P09-J001;Peca315;Peca317;X;556.0;Confirmat 7x50;3;3;nominal/proposta
 P09;P09-J002;Peca315;Peca318;X;312.0;Minifix 15;2;2;nominal/proposta
 P09;P09-J003;Peca315;Peca319;X;312.0;Minifix 15;2;2;nominal/proposta
