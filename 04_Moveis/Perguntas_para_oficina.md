@@ -19,7 +19,7 @@ Substitui os estudos nominais de cargas, suspensão dos aéreos, ligações e en
 | P01/P02/P03 | Qual ligação e caminho de carga ao piso; o canto P02 suporta 10 kg na região apoiada? | Oficina |
 | P04/P15 | Como unir as duas chapas (18+18) e qual a rigidez da caixa composta? | Oficina |
 | P08 | Rodízios, guias e batente: estabilidade e retirada completa. | Oficina |
-| P01/P06/P16 | Gavetas com laterais amortecidas: produto, furação e rigidez do tampo da bancada. | Oficina |
+| P01/P06/P16 | Gavetas com FGVTN TN H45 Slow 500/400: código, largura de instalação (modelo usa 12,7 mm/lado), furação e rigidez do tampo da bancada. | Distribuidor, oficina |
 | Todos | Parede real: material, espessura e onde há instalações antes de qualquer furo. | RT, no dia das chaves |
 
 ## Quando

@@ -6,8 +6,8 @@
 |---|---:|---:|---:|
 | Dobradiça Blum 71B3550 | 52 | 52 | 0.0 |
 | Base Blum 173H7100 | 52 | 52 | 0.0 |
-| Corrediça FGVTN500 | 7 | 7 | 0.0 |
-| Corrediça MOVENTO400 | 2 | 2 | 0.0 |
+| Corrediça TN H45 Slow 500 | 7 | 7 | 0.0 |
+| Corrediça TN H45 Slow 400 | 2 | 2 | 0.0 |
 | Suportes de prateleira | 8 | 8 | 0.0 |
 | Minifix 15 | 316 | 52 | 264.0 |
 | Limitador 86 | 52 | 0 | 52.0 |
@@ -18,7 +18,7 @@
 
 316 Minifix do mapa são cenário de contatos, incluindo juntas com centros pendentes. Não somar os 52 documentais nem os 60 do loteB. P19 passa de12 para8 Minifix porque a regra genérica atribui Confirmat ao fundo: isso é divergência a resolver com o detalhe existente, não substituição automática da decisão. P10/11/15 mantêm20/12/8. Confirmat e cavilhas incluem quatro Confirmat e oito cavilhas documentais do quadro P18, que não tem contatos elegíveis no mapa.
 
-Os 52 dobradiças/52 bases/52 limitadores e7 pares FGVTN500/2 MOVENTO400 são quantidades documentais. A conferência das portas ainda condiciona sua adoção. Engates FGVTN são sete pares incluídos a confirmar; MOVENTO dois pares separados. Parafusos das guias/engates e frentes, retenções e outras linhas sem contagem constam em Ferragens_pendentes.csv. Piano: 2 trechos e 4 articuladores documentais; produto e fixadores condicionados. Não equivalem a zero. Parafusos dos canecos/bases208 incluídos na lista documental; pinos Minifix são componentes dos conjuntos, sem nova compra duplicada.
+Os 52 dobradiças/52 bases/52 limitadores e os 7+2 pares de corrediças laterais FGVTN TN H45 Slow 500/400 (Elias, 01/12/2026) são quantidades documentais. A conferência das portas ainda condiciona sua adoção. Corrediça lateral de esferas não usa engates separados; código e folga a confirmar no distribuidor. Parafusos das guias/engates e frentes, retenções e outras linhas sem contagem constam em Ferragens_pendentes.csv. Piano: 2 trechos e 4 articuladores documentais; produto e fixadores condicionados. Não equivalem a zero. Parafusos dos canecos/bases208 incluídos na lista documental; pinos Minifix são componentes dos conjuntos, sem nova compra duplicada.
 
 R44 T07 reconhece 52 Minifix definidos e 60 candidatos; a memória financeira antiga tinha 20. O cenário 316 difere em+264 dos 52, +204 do subtotal condicional112 e+296 dos20 históricos, sem converter nenhum subtotal em pedido de compra. Orçamento preservado; não se inferiu custo por unidade a partir da provisão global de ferragens.
 

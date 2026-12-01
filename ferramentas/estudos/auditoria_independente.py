@@ -62,10 +62,8 @@ def family(item):
         'Dobradiças das portas de abrir': 'Dobradiça Blum 71B3550',
         'Calços das dobradiças': 'Base Blum 173H7100',
         'Limitadores de abertura 86°': 'Limitador 86',
-        'Corrediças 500 com engates convencionais E/D': 'Corrediça FGVTN500',
-        'Corrediças 400': 'Corrediça MOVENTO400',
-        'Engates MOVENTO esquerdo e direito': 'Engates',
-        'Gabarito MOVENTO de engates/ganchos': 'Ferramenta compartilhada',
+        'Corrediças laterais com amortecimento, 500 mm': 'Corrediça TN H45 Slow 500',
+        'Corrediças laterais com amortecimento, 400 mm': 'Corrediça TN H45 Slow 400',
         'Apoios das duas prateleiras': 'Suportes de prateleira',
         'Confirmat de união do quadro': 'Confirmat 7x50',
         'Cavilhas da união permanente do quadro': 'Cavilhas Ø8x30',
@@ -92,9 +90,6 @@ def hardware_from_sources(technical, joints):
             if row.get('exclusiveGroup'):
                 raise ValueError('Alternativa exige tratamento explicito: ' + item)
             inventory[(module, family(item), row['unit'], 'documental')] += quantity
-            if item == 'Corrediças 500 com engates convencionais E/D':
-                inventory[(module, 'Engates FGVTN500 incluidos', 'par',
-                           'incluido no kit; nao somar compra')] += quantity
     for row in joints:
         module = row['movel']
         unit = 'conjunto' if row['conector'] == 'Minifix 15' else 'unidade'

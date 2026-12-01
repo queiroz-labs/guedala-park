@@ -925,22 +925,30 @@ const FABRICATION_DATA = {
         },
         {
           "item": "Corrediças laterais com amortecimento, 500 mm",
-          "reference": "Telescópica lateral; SKU final pendente",
+          "reference": "FGVTN TN H45 Slow 500 mm, zincada, 35 kg/par; código a confirmar no distribuidor",
           "quantity": 4,
           "unit": "par",
           "status": "pendente de especificação do conjunto",
-          "assembly": "Caixa externa 329,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 500 mm. Produto, fixação, capacidade e retirada a conferir em oficina.",
+          "assembly": "Caixa externa 329,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 500 mm. Produto, fixação, capacidade e retirada a conferir em oficina. Produto: FGVTN TN H45 Slow (Elias, 01/12/2026: “FGVTN TN H45 Slow”). Página oficial: esferas de aço, extração total, amortecimento por molas e pistão, 35 kg por par, zincada, fixação lateral sistema 32 mm. A FGVTN não publica código nem largura de instalação: confirmar com o distribuidor os 12,7 mm por lado do modelo antes de cortar as caixas.",
           "sources": [
             {
               "title": "Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.",
               "path": "02_Modelo_3D/README.md"
+            },
+            {
+              "title": "Elias, 01/12/2026: “FGVTN TN H45 Slow”.",
+              "path": "04_Moveis/Inventario_dimensional/Gavetas/README.md"
+            },
+            {
+              "title": "FGVTN: Corrediça Telescópica TN H45 SLOW (página oficial, consulta 01/12/2026)",
+              "url": "https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow"
             }
           ],
-          "explanation": ""
+          "explanation": "Corrediças: peças que guiam a abertura e o fechamento das gavetas."
         },
         {
           "item": "Fixadores das corrediças laterais",
-          "reference": "Conforme produto adquirido e chapa real",
+          "reference": "Parafuso chipboard cabeça panela PHS Ø3,5 mm (página oficial FGVTN); comprimento conforme chapa real",
           "quantity": null,
           "unit": "conjunto",
           "status": "Pendente",
@@ -949,9 +957,13 @@ const FABRICATION_DATA = {
             {
               "title": "Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.",
               "path": "02_Modelo_3D/README.md"
+            },
+            {
+              "title": "FGVTN: Corrediça Telescópica TN H45 SLOW (página oficial, consulta 01/12/2026)",
+              "url": "https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow"
             }
           ],
-          "explanation": ""
+          "explanation": "Corrediças: peças que guiam a abertura e o fechamento das gavetas."
         }
       ],
       "finishSummary": "Um acabamento por peça, igual nas duas faces. Padrões neste móvel: Branco TX, Arenza liso (referência. Código/amostra a confirmar). Branco TX somente em peças exclusivamente internas.",
@@ -1021,7 +1033,7 @@ const FABRICATION_DATA = {
         "Fechar material da base e códigos de chapa, com um único padrão nas duas faces de cada peça, bordas e veios. Peças de padrão ainda indefinido continuam marcadas na lista.",
         "Oficina: conferir seção real dos 2 perfis e afastamento das vias. Passo 38 e repartição 10/25 mm das folgas verticais são hipóteses CAD, não parâmetros certificados pelo manual.",
         "Oficina: conferir vão de corte, piloto/penetração, apoio dos trilhos e freios/antidescarrilamento no primeiro conjunto.",
-        "Oficina: fechar os recortes traseiros e o ponto de referência para medir vertical do conjunto 54FGOC12500TSX0. A caixa Blum legada não fica convertida apenas pela escolha do SKU.",
+        "Oficina: confirmar código, largura de instalação (12,7 mm por lado no modelo R55) e centros de fixação da FGVTN TN H45 Slow com o produto recebido antes de furar.",
         "Oficina: medir peso acabado da gaveta/organizadores para atribuir peso do conteúdo dentro dos 35 kg publicados do sistema;35 kg não são carga de conteúdo livre.",
         "Confira a espessura e a fita de borda na chapa real. Teste o pré-furo e o aperto do parafuso. Marque o lado e o ponto de referência antes de preparar os cortes e furos.",
         "Conferir o par lateral com amortecimento numa caixa piloto. Os estágios CAD são aproximações visuais, sem simulação de força ou capacidade."
@@ -1052,7 +1064,7 @@ const FABRICATION_DATA = {
       "decisions": [
         {
           "item": "Corrediças laterais com amortecimento, 500 mm",
-          "reference": "Telescópica lateral; SKU final pendente",
+          "reference": "FGVTN TN H45 Slow 500 mm, zincada, 35 kg/par; código a confirmar no distribuidor",
           "quantity": 4,
           "unit": "par",
           "status": "pendente de especificação do conjunto",
@@ -1060,10 +1072,18 @@ const FABRICATION_DATA = {
             {
               "title": "Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.",
               "path": "02_Modelo_3D/README.md"
+            },
+            {
+              "title": "Elias, 01/12/2026: “FGVTN TN H45 Slow”.",
+              "path": "04_Moveis/Inventario_dimensional/Gavetas/README.md"
+            },
+            {
+              "title": "FGVTN: Corrediça Telescópica TN H45 SLOW (página oficial, consulta 01/12/2026)",
+              "url": "https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow"
             }
           ],
-          "reason": "Caixa externa 329,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 500 mm. Produto, fixação, capacidade e retirada a conferir em oficina.",
-          "explanation": ""
+          "reason": "Caixa externa 329,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 500 mm. Produto, fixação, capacidade e retirada a conferir em oficina. Produto: FGVTN TN H45 Slow (Elias, 01/12/2026: “FGVTN TN H45 Slow”). Página oficial: esferas de aço, extração total, amortecimento por molas e pistão, 35 kg por par, zincada, fixação lateral sistema 32 mm. A FGVTN não publica código nem largura de instalação: confirmar com o distribuidor os 12,7 mm por lado do modelo antes de cortar as caixas.",
+          "explanation": "Corrediças: peças que guiam a abertura e o fechamento das gavetas."
         },
         {
           "item": "Kit de trilhos e guias para uma porta de correr",
@@ -1337,7 +1357,7 @@ const FABRICATION_DATA = {
           "partIds": [],
           "face": "lateral do armário e da caixa",
           "datum": "Frente acabada e eixo a definir com o produto",
-          "pattern": "Pendente do desenho do produto lateral escolhido; gabarito inferior anterior superado.",
+          "pattern": "Sistema 32 mm, parafuso Ø3,5 (página oficial FGVTN TN H45 Slow); centros e altura pelo produto recebido. Gabarito inferior anterior superado.",
           "diameter": null,
           "depth": null,
           "fastener": "A especificar",
@@ -1347,6 +1367,10 @@ const FABRICATION_DATA = {
             {
               "title": "Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.",
               "path": "02_Modelo_3D/README.md"
+            },
+            {
+              "title": "FGVTN: Corrediça Telescópica TN H45 SLOW (página oficial, consulta 01/12/2026)",
+              "url": "https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow"
             }
           ],
           "id": "P01-F04"
@@ -1356,7 +1380,7 @@ const FABRICATION_DATA = {
           "partIds": [],
           "face": "lateral do armário e da caixa",
           "datum": "Frente acabada e eixo a definir com o produto",
-          "pattern": "Pendente do desenho do produto lateral escolhido; gabarito inferior anterior superado.",
+          "pattern": "Sistema 32 mm, parafuso Ø3,5 (página oficial FGVTN TN H45 Slow); centros e altura pelo produto recebido. Gabarito inferior anterior superado.",
           "diameter": null,
           "depth": null,
           "fastener": "A especificar",
@@ -1366,6 +1390,10 @@ const FABRICATION_DATA = {
             {
               "title": "Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.",
               "path": "02_Modelo_3D/README.md"
+            },
+            {
+              "title": "FGVTN: Corrediça Telescópica TN H45 SLOW (página oficial, consulta 01/12/2026)",
+              "url": "https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow"
             }
           ],
           "id": "P01-F05"
@@ -1409,7 +1437,7 @@ const FABRICATION_DATA = {
       "workshopChecks": [
         "Oficina: conferir seção real dos 2 perfis e afastamento das vias. Passo 38 e repartição 10/25 mm das folgas verticais são hipóteses CAD, não parâmetros certificados pelo manual.",
         "Oficina: conferir vão de corte, piloto/penetração, apoio dos trilhos e freios/antidescarrilamento no primeiro conjunto.",
-        "Oficina: fechar os recortes traseiros e o ponto de referência para medir vertical do conjunto 54FGOC12500TSX0. A caixa Blum legada não fica convertida apenas pela escolha do SKU.",
+        "Oficina: confirmar código, largura de instalação (12,7 mm por lado no modelo R55) e centros de fixação da FGVTN TN H45 Slow com o produto recebido antes de furar.",
         "Oficina: medir peso acabado da gaveta/organizadores para atribuir peso do conteúdo dentro dos 35 kg publicados do sistema;35 kg não são carga de conteúdo livre.",
         "Confira a espessura e a fita de borda na chapa real. Teste o pré-furo e o aperto do parafuso. Marque o lado e o ponto de referência antes de preparar os cortes e furos."
       ],
@@ -1462,7 +1490,7 @@ const FABRICATION_DATA = {
       ],
       "revision": "R15",
       "drillingPath": "06_Entregas/Fichas_fabricacao/P01-furacao.csv",
-      "technicalSummary": "4 pares laterais com amortecimento. Caixa externa 329,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 500 mm. Produto, fixação, capacidade e retirada a conferir em oficina.",
+      "technicalSummary": "4 pares laterais com amortecimento. Caixa externa 329,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 500 mm. Produto FGVTN TN H45 Slow (Elias, 01/12/2026). Código, folga, fixação, capacidade e retirada a conferir em oficina.",
       "panelGroups": [
         {
           "id": "Peca206",
@@ -6377,22 +6405,30 @@ const FABRICATION_DATA = {
         },
         {
           "item": "Corrediças laterais com amortecimento, 500 mm",
-          "reference": "Telescópica lateral; SKU final pendente",
+          "reference": "FGVTN TN H45 Slow 500 mm, zincada, 35 kg/par; código a confirmar no distribuidor",
           "quantity": 3,
           "unit": "par",
           "status": "pendente de especificação do conjunto",
-          "assembly": "Caixa externa 557,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 500 mm. Produto, fixação, capacidade e retirada a conferir em oficina.",
+          "assembly": "Caixa externa 557,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 500 mm. Produto, fixação, capacidade e retirada a conferir em oficina. Produto: FGVTN TN H45 Slow (Elias, 01/12/2026: “FGVTN TN H45 Slow”). Página oficial: esferas de aço, extração total, amortecimento por molas e pistão, 35 kg por par, zincada, fixação lateral sistema 32 mm. A FGVTN não publica código nem largura de instalação: confirmar com o distribuidor os 12,7 mm por lado do modelo antes de cortar as caixas.",
           "sources": [
             {
               "title": "Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.",
               "path": "02_Modelo_3D/README.md"
+            },
+            {
+              "title": "Elias, 01/12/2026: “FGVTN TN H45 Slow”.",
+              "path": "04_Moveis/Inventario_dimensional/Gavetas/README.md"
+            },
+            {
+              "title": "FGVTN: Corrediça Telescópica TN H45 SLOW (página oficial, consulta 01/12/2026)",
+              "url": "https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow"
             }
           ],
-          "explanation": ""
+          "explanation": "Corrediças: peças que guiam a abertura e o fechamento das gavetas."
         },
         {
           "item": "Fixadores das corrediças laterais",
-          "reference": "Conforme produto adquirido e chapa real",
+          "reference": "Parafuso chipboard cabeça panela PHS Ø3,5 mm (página oficial FGVTN); comprimento conforme chapa real",
           "quantity": null,
           "unit": "conjunto",
           "status": "Pendente",
@@ -6401,9 +6437,13 @@ const FABRICATION_DATA = {
             {
               "title": "Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.",
               "path": "02_Modelo_3D/README.md"
+            },
+            {
+              "title": "FGVTN: Corrediça Telescópica TN H45 SLOW (página oficial, consulta 01/12/2026)",
+              "url": "https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow"
             }
           ],
-          "explanation": ""
+          "explanation": "Corrediças: peças que guiam a abertura e o fechamento das gavetas."
         }
       ],
       "finishSummary": "Um acabamento por peça, igual nas duas faces. Padrões neste móvel: Branco TX, Greenplac Arenza liso. Branco TX somente em peças exclusivamente internas.",
@@ -6470,7 +6510,7 @@ const FABRICATION_DATA = {
         "Cruzar mapa com furos das corrediças e acesso da ferramenta. Não perfurar guia ou frente com furação de estrutura do armário.",
         "Desenhe a posição e a quantidade dos conectores nas uniões ainda sem detalhe. Escolher o conector não define os furos. O número de encontros não indica quantos parafusos comprar.",
         "Fechar material da base e códigos de chapa, com um único padrão nas duas faces de cada peça, bordas e veios. Peças de padrão ainda indefinido continuam marcadas na lista.",
-        "Oficina: fechar os recortes traseiros e o ponto de referência para medir vertical do conjunto 54FGOC12500TSX0. A caixa Blum legada não fica convertida apenas pela escolha do SKU.",
+        "Oficina: confirmar código, largura de instalação (12,7 mm por lado no modelo R55) e centros de fixação da FGVTN TN H45 Slow com o produto recebido antes de furar.",
         "Oficina: medir peso acabado da gaveta/organizadores para atribuir peso do conteúdo dentro dos 35 kg publicados do sistema;35 kg não são carga de conteúdo livre.",
         "Confira a espessura e a fita de borda na chapa real. Teste o pré-furo e o aperto do parafuso. Marque o lado e o ponto de referência antes de preparar os cortes e furos.",
         "Conferir o par lateral com amortecimento numa caixa piloto. Os estágios CAD são aproximações visuais, sem simulação de força ou capacidade."
@@ -6494,7 +6534,7 @@ const FABRICATION_DATA = {
       "decisions": [
         {
           "item": "Corrediças laterais com amortecimento, 500 mm",
-          "reference": "Telescópica lateral; SKU final pendente",
+          "reference": "FGVTN TN H45 Slow 500 mm, zincada, 35 kg/par; código a confirmar no distribuidor",
           "quantity": 3,
           "unit": "par",
           "status": "pendente de especificação do conjunto",
@@ -6502,10 +6542,18 @@ const FABRICATION_DATA = {
             {
               "title": "Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.",
               "path": "02_Modelo_3D/README.md"
+            },
+            {
+              "title": "Elias, 01/12/2026: “FGVTN TN H45 Slow”.",
+              "path": "04_Moveis/Inventario_dimensional/Gavetas/README.md"
+            },
+            {
+              "title": "FGVTN: Corrediça Telescópica TN H45 SLOW (página oficial, consulta 01/12/2026)",
+              "url": "https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow"
             }
           ],
-          "reason": "Caixa externa 557,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 500 mm. Produto, fixação, capacidade e retirada a conferir em oficina.",
-          "explanation": ""
+          "reason": "Caixa externa 557,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 500 mm. Produto, fixação, capacidade e retirada a conferir em oficina. Produto: FGVTN TN H45 Slow (Elias, 01/12/2026: “FGVTN TN H45 Slow”). Página oficial: esferas de aço, extração total, amortecimento por molas e pistão, 35 kg por par, zincada, fixação lateral sistema 32 mm. A FGVTN não publica código nem largura de instalação: confirmar com o distribuidor os 12,7 mm por lado do modelo antes de cortar as caixas.",
+          "explanation": "Corrediças: peças que guiam a abertura e o fechamento das gavetas."
         },
         {
           "item": "Caixa do gaveteiro montada antes das guias",
@@ -6528,7 +6576,7 @@ const FABRICATION_DATA = {
           "partIds": [],
           "face": "lateral do armário e da caixa",
           "datum": "Frente acabada e eixo a definir com o produto",
-          "pattern": "Pendente do desenho do produto lateral escolhido; gabarito inferior anterior superado.",
+          "pattern": "Sistema 32 mm, parafuso Ø3,5 (página oficial FGVTN TN H45 Slow); centros e altura pelo produto recebido. Gabarito inferior anterior superado.",
           "diameter": null,
           "depth": null,
           "fastener": "A especificar",
@@ -6538,6 +6586,10 @@ const FABRICATION_DATA = {
             {
               "title": "Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.",
               "path": "02_Modelo_3D/README.md"
+            },
+            {
+              "title": "FGVTN: Corrediça Telescópica TN H45 SLOW (página oficial, consulta 01/12/2026)",
+              "url": "https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow"
             }
           ],
           "id": "P06-F01"
@@ -6547,7 +6599,7 @@ const FABRICATION_DATA = {
           "partIds": [],
           "face": "lateral do armário e da caixa",
           "datum": "Frente acabada e eixo a definir com o produto",
-          "pattern": "Pendente do desenho do produto lateral escolhido; gabarito inferior anterior superado.",
+          "pattern": "Sistema 32 mm, parafuso Ø3,5 (página oficial FGVTN TN H45 Slow); centros e altura pelo produto recebido. Gabarito inferior anterior superado.",
           "diameter": null,
           "depth": null,
           "fastener": "A especificar",
@@ -6557,6 +6609,10 @@ const FABRICATION_DATA = {
             {
               "title": "Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.",
               "path": "02_Modelo_3D/README.md"
+            },
+            {
+              "title": "FGVTN: Corrediça Telescópica TN H45 SLOW (página oficial, consulta 01/12/2026)",
+              "url": "https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow"
             }
           ],
           "id": "P06-F02"
@@ -6585,7 +6641,7 @@ const FABRICATION_DATA = {
         }
       ],
       "workshopChecks": [
-        "Oficina: fechar os recortes traseiros e o ponto de referência para medir vertical do conjunto 54FGOC12500TSX0. A caixa Blum legada não fica convertida apenas pela escolha do SKU.",
+        "Oficina: confirmar código, largura de instalação (12,7 mm por lado no modelo R55) e centros de fixação da FGVTN TN H45 Slow com o produto recebido antes de furar.",
         "Oficina: medir peso acabado da gaveta/organizadores para atribuir peso do conteúdo dentro dos 35 kg publicados do sistema;35 kg não são carga de conteúdo livre.",
         "Confira a espessura e a fita de borda na chapa real. Teste o pré-furo e o aperto do parafuso. Marque o lado e o ponto de referência antes de preparar os cortes e furos."
       ],
@@ -6606,7 +6662,7 @@ const FABRICATION_DATA = {
       ],
       "revision": "R15",
       "drillingPath": "06_Entregas/Fichas_fabricacao/P06-furacao.csv",
-      "technicalSummary": "3 pares laterais com amortecimento. Caixa externa 557,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 500 mm. Produto, fixação, capacidade e retirada a conferir em oficina.",
+      "technicalSummary": "3 pares laterais com amortecimento. Caixa externa 557,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 500 mm. Produto FGVTN TN H45 Slow (Elias, 01/12/2026). Código, folga, fixação, capacidade e retirada a conferir em oficina.",
       "panelGroups": [
         {
           "id": "Peca283",
@@ -15480,22 +15536,30 @@ const FABRICATION_DATA = {
         },
         {
           "item": "Corrediças laterais com amortecimento, 400 mm",
-          "reference": "Telescópica lateral; SKU final pendente",
+          "reference": "FGVTN TN H45 Slow 400 mm, zincada, 35 kg/par; código a confirmar no distribuidor",
           "quantity": 2,
           "unit": "par",
           "status": "pendente de especificação do conjunto",
-          "assembly": "Caixa externa 338,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 400 mm. Produto, fixação, capacidade e retirada a conferir em oficina.",
+          "assembly": "Caixa externa 338,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 400 mm. Produto, fixação, capacidade e retirada a conferir em oficina. Produto: FGVTN TN H45 Slow (Elias, 01/12/2026: “FGVTN TN H45 Slow”). Página oficial: esferas de aço, extração total, amortecimento por molas e pistão, 35 kg por par, zincada, fixação lateral sistema 32 mm. A FGVTN não publica código nem largura de instalação: confirmar com o distribuidor os 12,7 mm por lado do modelo antes de cortar as caixas.",
           "sources": [
             {
               "title": "Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.",
               "path": "02_Modelo_3D/README.md"
+            },
+            {
+              "title": "Elias, 01/12/2026: “FGVTN TN H45 Slow”.",
+              "path": "04_Moveis/Inventario_dimensional/Gavetas/README.md"
+            },
+            {
+              "title": "FGVTN: Corrediça Telescópica TN H45 SLOW (página oficial, consulta 01/12/2026)",
+              "url": "https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow"
             }
           ],
-          "explanation": ""
+          "explanation": "Corrediças: peças que guiam a abertura e o fechamento das gavetas."
         },
         {
           "item": "Fixadores das corrediças laterais",
-          "reference": "Conforme produto adquirido e chapa real",
+          "reference": "Parafuso chipboard cabeça panela PHS Ø3,5 mm (página oficial FGVTN); comprimento conforme chapa real",
           "quantity": null,
           "unit": "conjunto",
           "status": "Pendente",
@@ -15504,9 +15568,13 @@ const FABRICATION_DATA = {
             {
               "title": "Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.",
               "path": "02_Modelo_3D/README.md"
+            },
+            {
+              "title": "FGVTN: Corrediça Telescópica TN H45 SLOW (página oficial, consulta 01/12/2026)",
+              "url": "https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow"
             }
           ],
-          "explanation": ""
+          "explanation": "Corrediças: peças que guiam a abertura e o fechamento das gavetas."
         }
       ],
       "finishSummary": "Um acabamento por peça, igual nas duas faces. Padrões neste móvel: Branco TX, Greenplac Arenza liso. Branco TX somente em peças exclusivamente internas.",
@@ -15574,7 +15642,7 @@ const FABRICATION_DATA = {
       "decisions": [
         {
           "item": "Corrediças laterais com amortecimento, 400 mm",
-          "reference": "Telescópica lateral; SKU final pendente",
+          "reference": "FGVTN TN H45 Slow 400 mm, zincada, 35 kg/par; código a confirmar no distribuidor",
           "quantity": 2,
           "unit": "par",
           "status": "pendente de especificação do conjunto",
@@ -15582,10 +15650,18 @@ const FABRICATION_DATA = {
             {
               "title": "Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.",
               "path": "02_Modelo_3D/README.md"
+            },
+            {
+              "title": "Elias, 01/12/2026: “FGVTN TN H45 Slow”.",
+              "path": "04_Moveis/Inventario_dimensional/Gavetas/README.md"
+            },
+            {
+              "title": "FGVTN: Corrediça Telescópica TN H45 SLOW (página oficial, consulta 01/12/2026)",
+              "url": "https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow"
             }
           ],
-          "reason": "Caixa externa 338,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 400 mm. Produto, fixação, capacidade e retirada a conferir em oficina.",
-          "explanation": ""
+          "reason": "Caixa externa 338,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 400 mm. Produto, fixação, capacidade e retirada a conferir em oficina. Produto: FGVTN TN H45 Slow (Elias, 01/12/2026: “FGVTN TN H45 Slow”). Página oficial: esferas de aço, extração total, amortecimento por molas e pistão, 35 kg por par, zincada, fixação lateral sistema 32 mm. A FGVTN não publica código nem largura de instalação: confirmar com o distribuidor os 12,7 mm por lado do modelo antes de cortar as caixas.",
+          "explanation": "Corrediças: peças que guiam a abertura e o fechamento das gavetas."
         },
         {
           "item": "Estrutura do armário do escritório fixa, frentes reguláveis",
@@ -15608,7 +15684,7 @@ const FABRICATION_DATA = {
           "partIds": [],
           "face": "lateral do armário e da caixa",
           "datum": "Frente acabada e eixo a definir com o produto",
-          "pattern": "Pendente do desenho do produto lateral escolhido; gabarito inferior anterior superado.",
+          "pattern": "Sistema 32 mm, parafuso Ø3,5 (página oficial FGVTN TN H45 Slow); centros e altura pelo produto recebido. Gabarito inferior anterior superado.",
           "diameter": null,
           "depth": null,
           "fastener": "A especificar",
@@ -15618,6 +15694,10 @@ const FABRICATION_DATA = {
             {
               "title": "Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.",
               "path": "02_Modelo_3D/README.md"
+            },
+            {
+              "title": "FGVTN: Corrediça Telescópica TN H45 SLOW (página oficial, consulta 01/12/2026)",
+              "url": "https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow"
             }
           ],
           "id": "P16-F01"
@@ -15627,7 +15707,7 @@ const FABRICATION_DATA = {
           "partIds": [],
           "face": "lateral do armário e da caixa",
           "datum": "Frente acabada e eixo a definir com o produto",
-          "pattern": "Pendente do desenho do produto lateral escolhido; gabarito inferior anterior superado.",
+          "pattern": "Sistema 32 mm, parafuso Ø3,5 (página oficial FGVTN TN H45 Slow); centros e altura pelo produto recebido. Gabarito inferior anterior superado.",
           "diameter": null,
           "depth": null,
           "fastener": "A especificar",
@@ -15637,6 +15717,10 @@ const FABRICATION_DATA = {
             {
               "title": "Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.",
               "path": "02_Modelo_3D/README.md"
+            },
+            {
+              "title": "FGVTN: Corrediça Telescópica TN H45 SLOW (página oficial, consulta 01/12/2026)",
+              "url": "https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow"
             }
           ],
           "id": "P16-F02"
@@ -15689,7 +15773,7 @@ const FABRICATION_DATA = {
       ],
       "revision": "R15",
       "drillingPath": "06_Entregas/Fichas_fabricacao/P16-furacao.csv",
-      "technicalSummary": "2 pares laterais com amortecimento. Caixa externa 338,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 400 mm. Produto, fixação, capacidade e retirada a conferir em oficina.",
+      "technicalSummary": "2 pares laterais com amortecimento. Caixa externa 338,6 mm. Folga nominal 12,7 mm por lado. Frente e vão preservados. Curso visual 400 mm. Produto FGVTN TN H45 Slow (Elias, 01/12/2026). Código, folga, fixação, capacidade e retirada a conferir em oficina.",
       "panelGroups": [
         {
           "id": "Peca367",

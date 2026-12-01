@@ -6,7 +6,7 @@ Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediça
 
 Nove caixas ajustadas para folga nominal de 12,7 mm por lado: P01 (4) 343→329,6 mm; P06 (3) 571→557,6 mm; P16 (2) 352→338,6 mm. Frentes decorativas, vãos e espessuras preservados; fundos/travessas acompanham. Bandejas G2 recentradas 7 mm, sem mudar dimensões.
 
-[Movimentos, limites e aprovação do modelo](../../../02_Modelo_3D/README.md). SKU, furação, capacidade e ensaio permanecem pendentes; os estudos abaixo são históricos.
+[Movimentos, limites e aprovação do modelo](../../../02_Modelo_3D/README.md). **Produto:** FGVTN TN H45 Slow 500/400, zincada, 35 kg/par (Elias, 01/12/2026: “FGVTN TN H45 Slow”; [página oficial](https://www.fgvtn.com.br/produto/corredica-telescopica-tn-h45-slow)). Código e largura de instalação não publicados: confirmar 12,7 mm/lado com o distribuidor. Furação, capacidade e ensaio pendentes; estudos abaixo históricos.
 
 ## Estudos anteriores — não usar como montagem vigente
 
@@ -104,9 +104,6 @@ Não foi localizado gabarito cotado completo do engate convencional. O opcional 
 3. Informar envelope do engate/guia sob o fundo e espaço para destrave simultâneo, retirada e remontagem. Confirmar o datum do ajuste +3 e as reservas necessárias em toda a faixa.
 4. Confirmar recortes e furos traseiros (Ø7 e cotas 7/11/33 do desenho), profundidades e faces de referência, além da furação da guia para **500**. Esclarecer a diferença da coluna H entre a folha antiga e Set24; D224/E64 sozinhos não constituem gabarito.
 5. Se o convencional não estiver disponível, confirmar explicitamente se **54TNOC12GAT3D** funciona com **54FGOC12500TSX0**, quais adaptações exige e fornecer seu gabarito. Não aceitar apenas “serve em corrediça oculta”.
-
-O pedido atual não inclui envio de correspondência, compra nem mudança de ferragem. Desenho e compatibilidade continuam pendentes de resposta ou documentação técnica equivalente.
-
 ## Ajuste vertical e retirada — conferência independente
 
 [132 casos / 1.078.560 pares de envelopes](Ajuste_vertical_e_retirada.md), sem abrir CAD: frente solidária em +3 encontra a prateleira nas duas superiores P01 (sobreposição 1 mm) e zera a folga da superior P06 até a bancada. Frente realinhada na altura nominal evita esses encontros no conjunto testado, mas exige fixação a detalhar. Na caixa500, C475 ainda deixa 33/23 mm dentro da carcaça P01/P06; retirada reta hipotética testada até509/499, com porta P01 correspondente deslocada600. Ferragens, mãos e levantamento excluídos. **Melhor momento para integrar no CAD:** após fechar engate/gabarito, datum, compensação da frente e desengate/retirada; recomendação detalhada no estudo.

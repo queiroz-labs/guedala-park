@@ -67,7 +67,7 @@ Planta R23 publicada: Elias,26/10/2026, "Sim, autorizo comitt push". Lixeiras: [
 - **Tecidos:** cortina da sala C2 Areia; suede areia no banco e na cabeceira; aéreo do escritório marfim claro. Códigos comerciais dependem de amostra.
 - **Cozinha:** pedra a 92 cm (Elias, 31/10/2026), forno Fischer 127 V, cooktop KE4GC a gás natural, gaveta de limpeza sobre rodízios Leão Aço.
 - **Banheiro:** ducha entre box e vaso; papeleira à esquerda do gabinete, a confirmar (imagem 29/10). Gabinete 60 cm, portas de correr/frente removível; verde em 2 paredes do box ([R55 incorporado](02_Modelo_3D/README.md)); teto/indireta 3000 K, espelho 4000 K, 3 comandos ([L02 histórico](03_Ambientes/Banheiro/Fechamento_pre_entrega/Luminarias_selecao_L02.html)); Beige Matt/Louro Freijó Poro.
-- **Ferragens:** dobradiças Blum, corrediças laterais com amortecimento 500/400 mm (Elias,02/11/2026); SKU/furação pendentes; 52 conjuntos Minifix (P10, P11, P15, P19).
+- **Ferragens:** dobradiças Blum, corrediças laterais com amortecimento 500/400 mm (Elias,02/11/2026), FGVTN TN H45 Slow (Elias, 01/12/2026); código/folga/furação pendentes; 52 conjuntos Minifix (P10, P11, P15, P19).
 
 Histórico completo: [Registro de decisões](01_Programa_e_decisoes/Registro_de_decisoes.md) e [Painel de decisões](01_Programa_e_decisoes/Painel_de_decisoes.md).
 

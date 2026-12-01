@@ -41,7 +41,10 @@ class Quantities(unittest.TestCase):
             self.assertTrue((q.ROOT/r['fonte']).is_file(),r['fonte'])
         serialized=str(rows)
         self.assertNotIn('MOVENTO',serialized)
-        self.assertNotIn('FGVTN',serialized)
+        # Superadas: FGVTN oculta 54FGOC12500TSX0. Vigente: lateral FGVTN TN H45 Slow (Elias, 01/12/2026).
+        self.assertNotIn('54FGOC12500',serialized)
+        self.assertNotIn('Oculta',serialized)
+        self.assertTrue(all('TN H45 Slow' in r['observacao'] for r in rails))
 
     def test_csv_matches_current_sources(self):
         expected=io.StringIO(newline='')
