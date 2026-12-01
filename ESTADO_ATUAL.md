@@ -90,7 +90,7 @@ Fabricação/carga de uso pendentes. Estudos nominais; hipóteses/números/pergu
 
 **Cotações:** [comparador com IDs atuais; sem propostas](05_Orcamento_e_cronograma/Orcamento/Cotacoes/README.md).
 
-**Chaves:** [JSON→cadeia; PR com datum](07_Imovel/README.md); [guia: 34 fotos/setas](ferramentas/site/Dia_das_chaves.html); sem medida real.
+**Chaves:** [JSON→cadeia; PR com datum](07_Imovel/README.md); [guia: 34 fotos/setas](ferramentas/site/Dia_das_chaves.html); [comando único](ferramentas/medidas/README.md#comando-único-para-o-dia-das-chaves-e-para-uma-ia); sem medida real.
 
 **Gás:** [rede/ventilação nominal](03_Ambientes/Gas_natural/README.md).
 

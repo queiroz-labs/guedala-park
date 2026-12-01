@@ -16,6 +16,14 @@ As fórmulas só aceitam números, constantes, soma/subtração e `m("codigo")`;
 
 Teste: `python -B ferramentas/medidas/test_recalcular.py`, também no verificar_tudo.py e CI. Confere todas as fórmulas, 72 extensões contra envelopes da exportação, nove fechamentos, referências, prumo, precedência, entradas inválidas e integração. SHA do CAD é conferido por leitura binária, sem abrir FreeCAD.
 
+## Comando único para o dia das chaves (e para uma IA)
+
+Depois de preencher a cópia externa de `ferramentas/estudos/modelos/medidas_reais_modelo.csv`:
+
+`python -B ferramentas/estudos/aplicar_medidas.py --entrada C:/Temp/Medidas_reais.csv --saida C:/Temp/Aplicacao`
+
+Roda `medidas_chaves.py` e grava `Plano_de_aplicacao.md` com diagnóstico, móveis/fichas/pranchas afetados, maiores diferenças e a ordem de aplicação (índice de campo, recálculo, FreeCAD só com pedido de Elias, regeneração de fichas/site, orçamento, documentos). Não altera nada versionado. Opções: `--modo bruto`, `--tolerancias`, `--datum`. Teste: `python -B ferramentas/estudos/test_aplicar_medidas.py`.
+
 ## Ensaio completo
 
 `python ferramentas/medidas/ensaiar.py` usa a [fixture fictícia](cenarios/ensaio_chaves.csv), cronometra comandos reais, compara relatórios, repete PDF, verifica hashes e apaga saídas. `--saida C:/Temp/ensaio` conserva resultados em pasta externa nova. [Tempos e limites manuais](../../04_Moveis/Dependencias/README.md).
