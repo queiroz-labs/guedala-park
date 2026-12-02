@@ -6,12 +6,12 @@
 
 | Peça | Face | x; y mm | Tipo | Outro | Medida mm |
 |---|---|---|---|---|---|
-| ApoioOpostoR001 | B | 34.0; 60.0 | ACESSO | ApoioComumR004 |  |
-| ApoioOpostoR001 | B | 34.0; 120.0 | ACESSO | ApoioComumR004 |  |
-| ApoioOpostoR001 | B | 238.0; 76.0 | ACESSO | ApoioComumR004 |  |
 | ApoioOpostoR001 | B | 238.0; 136.0 | ACESSO | ApoioComumR004 |  |
-| Peca213 | B | 76.0; 321.0 | ACESSO | GavetaComumR08 |  |
-| Peca213 | B | 76.0; 321.0 | ACESSO | GavetaComumR002 |  |
+| ApoioOpostoR001 | B | 238.0; 76.0 | ACESSO | ApoioComumR004 |  |
+| ApoioOpostoR001 | B | 34.0; 120.0 | ACESSO | ApoioComumR004 |  |
+| ApoioOpostoR001 | B | 34.0; 60.0 | ACESSO | ApoioComumR004 |  |
+| Peca213 | B | 308.0; 34.0 | ACESSO | GavetaComumR001 |  |
+| Peca213 | B | 308.0; 34.0 | ACESSO | GavetaComumR002 |  |
 | Peca213 | B | 324.0; 321.0 | ACESSO | GavetaComumR08 |  |
 | Peca213 | B | 324.0; 321.0 | ACESSO | GavetaComumR002 |  |
 | Peca213 | B | 60.0; 34.0 | ACESSO | GavetaComumR001 |  |
@@ -35,7 +35,7 @@ Reproduzir: `python -B ferramentas/estudos/conferir_furacao.py`. Código1 é esp
 
 Antes: 3 conflitos de distância/sobreposição +43 acessos, com2.130 posições condicionadas. Ao preencher os catálogos sem mudar posições aparecem mais20 cruzamentos internos. Depois dos parâmetros propostos: 0 conflitos geométricos e 81 restrições de ferramenta; ver Antes_depois.json. O estado continua REPROVADO enquanto a sequência não for demonstrada.
 
-P20: fase oposta16 em vez de32 move o corpo F02093 de(1730;92) para(1730;76), afastando F02062; cavilhas da junta J019 ficam20mm após o conector. Pares se movem juntos. P04 J004/J006 recebem+16mm; P07 J002 recebe−44mm e J005−28mm; P08 J001 recebe +16mm (base da gaveta baixa, R55). Envelopes das peças preservados.
+P20: fase oposta16 em vez de32 move o corpo PecaBancoR16/A/1730x76 de(1730;92) para(1730;76), afastando PecaBancoR16/A/1720x91; cavilhas da junta J019 ficam20mm após o conector. Pares se movem juntos. P04 J004/J006 recebem+16mm; P07 J002 recebe−44mm e J005−28mm; P08 J001 recebe +16mm (base da gaveta baixa, R55). Envelopes das peças preservados.
 
 P17: os oito acessos em ApoioComumR001/ApoioOpostoR18 usavam as faces coladas uma à outra; os corpos passam às faces opostas livres (centro do pino A9 preservado). Proposta de montagem: usinar e ensaiar peças soltas; unir o par de divisórias; apresentar horizontais; apertar pelas faces livres; fechar fundo; instalar frentes por último. Aparência/tampas dos corpos nessas faces precisa de confirmação. Alternativa se não se aceitar corpo aparente: Confirmat+cavilha/cola nessas quatro juntas, com acesso exterior antes do fechamento; não adotada no mapa de316 Minifix.
 

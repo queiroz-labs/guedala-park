@@ -42,6 +42,23 @@ class Conferencia(unittest.TestCase):
             self.assertEqual({r['tipo'] for r in issues},{'ACESSO'})
             self.assertFalse(any(r['movel']=='P17' for r in issues))
 
+    def test_ids_citados_existem(self):
+        """IDs de furo citados em texto precisam existir nas coordenadas vigentes."""
+        import glob,re
+        from pathlib import Path
+        from gerar_furacao import ROOT
+        from conferir_furacao import read
+        ids={h['furo'] for p in glob.glob(str(ROOT/'04_Moveis/Furacao/P??-coordenadas.csv')) for h in read(Path(p))}
+        self.assertTrue(ids and all('/' in i for i in ids))
+        novo=re.compile(r'\b[A-Za-z0-9_]+/(?:A|B|topo-[CL][01])/-?\d+(?:\.\d+)?x-?\d+(?:\.\d+)?')
+        textos=[ROOT/'04_Moveis/Furacao/README.md',ROOT/'04_Moveis/Furacao/Sequencia_e_centros.md',ROOT/'04_Moveis/Furacao/Conferencia.md',ROOT/'ferramentas/estudos/conferir_furacao.py']
+        for f in textos:
+            s=f.read_text(encoding='utf-8')
+            self.assertEqual(re.findall(r'\bF0\d{4}\b',s.replace('`F0xxxx`','')),[],f'ID sequencial antigo em {f.name}')
+            for m in novo.findall(s):
+                if m.startswith('PecaBancoR16/A/1730x92'):continue  # posição anterior citada de propósito
+                self.assertIn(m,ids,f'{f.name} cita furo inexistente {m}')
+
     def test_tolerancia_de_par(self):
         a=self.h(par='P',papel='topo');b=self.h(furo='B',par='P',papel='face',gx=50.51,nz=-1)
         self.assertIn('PAR_DESALINHADO',self.codes([a,b]))

@@ -88,18 +88,32 @@ def local(p,point,normal):
     return f'topo-{"C" if axis==a else "L"}{0 if normal[axis]>0 else 1}', point[other]-box[other], point[n]-box[n], p['l'] if axis==a else p['c'], p['t']
 
 
+def num(v):
+    s=f'{float(v):.3f}'.rstrip('0').rstrip('.')
+    return '0' if s in ('-0','') else s
+
+
+def hole_id(h):
+    """ID estável do furo: peça/face/posição local (mm). Não depende da ordem de geração;
+    furo novo em outro móvel não renumera nada, e furo deslocado ganha ID novo."""
+    return f"{h['peca']}/{h['face']}/{num(h['x'])}x{num(h['y'])}"
+
+
 def generate(folder, dest):
-    ps=panels(folder); tech=load(TECH)['modules']; holes=[]; pending=[]; joints=[]
+    ps=panels(folder); tech=load(TECH)['modules']; holes=[]; pending=[]; joints=[]; seen_ids=set()
     def pend(p,topic,reason):
         pending.append(dict(movel=p['mod'],peca=p['id'],tema=topic,situacao='parâmetro a confirmar',detalhe=reason))
     def hole(p,typ,point=None,normal=None,diam=None,depth=None,source='',pair='',role='',group='',xy=None,expr='',params=''):
-        h=dict.fromkeys(FIELDS,''); h.update(movel=p['mod'],peca=p['id'],furo=f"F{len(holes)+1:05}",tipo=typ,diametro=diam,profundidade=depth,fonte=source,par=pair,papel=role,grupo=group,expressao=expr,parametros=params)
+        h=dict.fromkeys(FIELDS,''); h.update(movel=p['mod'],peca=p['id'],furo='',tipo=typ,diametro=diam,profundidade=depth,fonte=source,par=pair,papel=role,grupo=group,expressao=expr,parametros=params)
         if point is not None:
             face,x,y,_,_=local(p,point,normal); h.update(face=face,x=round(x,3),y=round(y,3))
             h.update(zip(['gx','gy','gz'],[round(v,3) for v in point]));h.update(zip(['nx','ny','nz'],normal))
             axis=max(range(3),key=lambda i:abs(normal[i]));h['curso_material']=round(p['box'][axis+3]-p['box'][axis],3)
         else:
             h.update(face='A',x=round(xy[0],3),y=round(xy[1],3),curso_material=p['t'])
+        h['furo']=hole_id(h)
+        if h['furo'] in seen_ids:raise ValueError('ID de furo repetido (mesma peça, face e posição): '+h['furo'])
+        seen_ids.add(h['furo'])
         h['origem']=origin(p,h['face']); h['situacao']='parâmetro a confirmar' if depth is None or diam is None else 'catálogo de referência, SKU a confirmar'
         h['origem_valor']='catálogo; batentes derivados discriminados em expressao'
         holes.append(h);return h
