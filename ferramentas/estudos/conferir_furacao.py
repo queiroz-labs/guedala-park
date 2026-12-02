@@ -129,7 +129,7 @@ def execute(folder,dest,args):
     for d in load(HINGES):
         p=ps[d['partId']];w,h=d['width'],d['height'];mass=w*h*p['t']*700/1e9
         req=required_hinges(w,h,mass);existing=len(d['holes'])
-        doors.append(dict(movel=d['module'],peca=d['partId'],largura_mm=w,altura_mm=h,espessura_mm=p['t'],densidade_kg_m3=700,massa_mdf_kg=round(mass,3),dobradicas_atuais=existing,dobradicas_envelope_proposto=req or '',situacao='fora da faixa nominal' if req is None or existing<req or w>=h else 'comparacao nominal; massa acabada a confirmar',observacao='MDF sem puxador/espelho/revestimento; abaixo de 4kg: ensaio primeira folha; largura>=altura fora da orientacao Blum.',fonte=HINGE_SOURCE+'; '+DENSITY_SOURCE))
+        doors.append(dict(movel=d['module'],peca=d['partId'],largura_mm=w,altura_mm=h,espessura_mm=p['t'],densidade_kg_m3=700,massa_mdf_kg=round(mass,3),dobradicas_atuais=existing,dobradicas_envelope_proposto=req or '',situacao='fora da faixa nominal' if req is None or existing<req else 'comparacao nominal; massa acabada a confirmar',observacao='MDF sem puxador/espelho/revestimento; abaixo de 4kg: ensaio primeira folha. Blum p.718: quantidade por altura e peso, dados para largura 600 mm; sem restricao a porta mais larga que alta (Elias, 01/12/2026: remover regra largura>=altura).',fonte=HINGE_SOURCE+'; '+DENSITY_SOURCE))
     assembly=[]
     for mod in [f'P{i:02}' for i in range(1,21)]:
         module=[p for p in ps.values() if p['mod']==mod];deps=defaultdict(set)

@@ -1,6 +1,6 @@
 # Conferência da furação nominal
 
-**REPROVADO**: 81 ocorrências geométricas/acesso e 0 posições incompletas. 4 portas fora do envelope nominal de quantidade/proporção.
+**REPROVADO**: 81 ocorrências geométricas/acesso e 0 posições incompletas. 0 portas fora do envelope nominal de quantidade/proporção.
 
 ## Dez ocorrências de maior prioridade
 

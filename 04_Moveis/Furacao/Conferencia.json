@@ -8,7 +8,7 @@
   "por_tipo": {
     "ACESSO": 81
   },
-  "portas_fora_da_faixa": 4,
+  "portas_fora_da_faixa": 0,
   "criterios": {
     "margem_mm": 3,
     "tolerancia_par_mm": 0.5,

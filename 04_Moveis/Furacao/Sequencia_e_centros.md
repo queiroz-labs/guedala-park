@@ -2,7 +2,7 @@
 
 Estudo documental, regenerado na R55 em 01/12/2026: **81 restrições ordenadas, zero ciclos nos 20 móveis, mínimo de trocas no grafo = 0**. [Sequenciador](../../ferramentas/estudos/sequenciar_furacao.py): instalar ambos os painéis → apertar conjunto → instalar bloqueador. P01/P03/P04/P06/P16/P20 têm respectivamente 29/2/8/14/24/4 restrições. Demais: nenhuma restrição detectada, sem cobertura integral demonstrada. Encaixe/estabilidade/retirada da ferramenta exigem montagem em seco. Coordenadas/conectores preservados.
 
-Antes → depois: **2.370 → 2.370 centros; 0 → 0 conflitos geométricos; 81 → 81 alertas estáticos; 4 → 4 portas fora da faixa**. Auditor permanece REPROVADO. Busca exata retorna trocas mínimas propostas em ciclos; ciclo sem aresta removível informa impossibilidade.
+Antes → depois: **2.370 → 2.370 centros; 0 → 0 conflitos geométricos; 81 → 81 alertas estáticos; 4 → 0 portas fora da faixa** (regra largura ≥ altura removida, sem base no catálogo Blum). Auditor permanece REPROVADO. Busca exata retorna trocas mínimas propostas em ciclos; ciclo sem aresta removível informa impossibilidade.
 
 Novos centros continuam bloqueados pelas fontes vigentes, não por medida do apartamento:
 
