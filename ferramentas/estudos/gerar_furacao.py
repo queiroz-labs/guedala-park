@@ -26,7 +26,7 @@ DOWEL = 'https://hafelethailand.com/wp-content/uploads/2025/12/02-connector-tech
 DIVIDER_PHASE = 16
 JOINT_OFFSETS = {'P04-J004':16, 'P04-J006':16, 'P07-J002':-44, 'P07-J005':-28, 'P08-J001':16}
 DOWEL_OFFSETS = {'P20-J019':20}
-CAM_ACCESS_FLIP = {'ApoioComumR001','ApoioOpostoR18'}
+CAM_ACCESS_FLIP = {'ApoioComumR001','ApoioOpostoR18','ApoioOpostoR001'}  # P04: apoio interno Branco TX, outra face livre (Elias, 01/12/2026)
 BLUM = 'https://publications.blum.com/2024/catalogue/en/'
 FIELDS = ['movel','peca','furo','face','x','y','diametro','profundidade','tipo','situacao','parametros','origem','fonte','par','papel','gx','gy','gz','nx','ny','nz','curso_material','grupo','expressao','passante_previsto','escalonamento','origem_valor']
 

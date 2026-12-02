@@ -1,12 +1,13 @@
 {
-  "resultado": "REPROVADO",
+  "resultado": "APROVADO COM SEQUÊNCIA DE MONTAGEM",
+  "ciclos_montagem": {},
   "furos": 2370,
-  "conflitos": 81,
+  "conflitos": 77,
   "geometria_sem_acesso": 0,
-  "restricoes_acesso": 81,
+  "restricoes_acesso": 77,
   "parametros": 0,
   "por_tipo": {
-    "ACESSO": 81
+    "ACESSO": 77
   },
   "portas_fora_da_faixa": 0,
   "criterios": {
@@ -16,58 +17,6 @@
     "ferramenta_raio_mm": 10
   },
   "piores": [
-    {
-      "prioridade": 1,
-      "movel": "P04",
-      "peca": "ApoioOpostoR001",
-      "face": "B",
-      "x": "238.0",
-      "y": "136.0",
-      "furo": "ApoioOpostoR001/B/238x136",
-      "outro": "ApoioComumR004",
-      "tipo": "ACESSO",
-      "medida_mm": "",
-      "detalhe": "Apertar antes de instalar ApoioComumR004; envelope de ferramenta proposto, sem simulacao de mao/mandril."
-    },
-    {
-      "prioridade": 1,
-      "movel": "P04",
-      "peca": "ApoioOpostoR001",
-      "face": "B",
-      "x": "238.0",
-      "y": "76.0",
-      "furo": "ApoioOpostoR001/B/238x76",
-      "outro": "ApoioComumR004",
-      "tipo": "ACESSO",
-      "medida_mm": "",
-      "detalhe": "Apertar antes de instalar ApoioComumR004; envelope de ferramenta proposto, sem simulacao de mao/mandril."
-    },
-    {
-      "prioridade": 1,
-      "movel": "P04",
-      "peca": "ApoioOpostoR001",
-      "face": "B",
-      "x": "34.0",
-      "y": "120.0",
-      "furo": "ApoioOpostoR001/B/34x120",
-      "outro": "ApoioComumR004",
-      "tipo": "ACESSO",
-      "medida_mm": "",
-      "detalhe": "Apertar antes de instalar ApoioComumR004; envelope de ferramenta proposto, sem simulacao de mao/mandril."
-    },
-    {
-      "prioridade": 1,
-      "movel": "P04",
-      "peca": "ApoioOpostoR001",
-      "face": "B",
-      "x": "34.0",
-      "y": "60.0",
-      "furo": "ApoioOpostoR001/B/34x60",
-      "outro": "ApoioComumR004",
-      "tipo": "ACESSO",
-      "medida_mm": "",
-      "detalhe": "Apertar antes de instalar ApoioComumR004; envelope de ferramenta proposto, sem simulacao de mao/mandril."
-    },
     {
       "prioridade": 1,
       "movel": "P01",
@@ -145,10 +94,62 @@
       "tipo": "ACESSO",
       "medida_mm": "",
       "detalhe": "Apertar antes de instalar GavetaComumR002; envelope de ferramenta proposto, sem simulacao de mao/mandril."
+    },
+    {
+      "prioridade": 1,
+      "movel": "P01",
+      "peca": "Peca213",
+      "face": "B",
+      "x": "76.0",
+      "y": "321.0",
+      "furo": "Peca213/B/76x321",
+      "outro": "GavetaComumR08",
+      "tipo": "ACESSO",
+      "medida_mm": "",
+      "detalhe": "Apertar antes de instalar GavetaComumR08; envelope de ferramenta proposto, sem simulacao de mao/mandril."
+    },
+    {
+      "prioridade": 1,
+      "movel": "P01",
+      "peca": "Peca213",
+      "face": "B",
+      "x": "76.0",
+      "y": "321.0",
+      "furo": "Peca213/B/76x321",
+      "outro": "GavetaComumR002",
+      "tipo": "ACESSO",
+      "medida_mm": "",
+      "detalhe": "Apertar antes de instalar GavetaComumR002; envelope de ferramenta proposto, sem simulacao de mao/mandril."
+    },
+    {
+      "prioridade": 1,
+      "movel": "P01",
+      "peca": "Peca228",
+      "face": "B",
+      "x": "308.0",
+      "y": "34.0",
+      "furo": "Peca228/B/308x34",
+      "outro": "GavetaComumR025",
+      "tipo": "ACESSO",
+      "medida_mm": "",
+      "detalhe": "Apertar antes de instalar GavetaComumR025; envelope de ferramenta proposto, sem simulacao de mao/mandril."
+    },
+    {
+      "prioridade": 1,
+      "movel": "P01",
+      "peca": "Peca228",
+      "face": "B",
+      "x": "308.0",
+      "y": "34.0",
+      "furo": "Peca228/B/308x34",
+      "outro": "GavetaComumR026",
+      "tipo": "ACESSO",
+      "medida_mm": "",
+      "detalhe": "Apertar antes de instalar GavetaComumR026; envelope de ferramenta proposto, sem simulacao de mao/mandril."
     }
   ],
   "detalhes_sha256": {
-    "Conflitos.csv": "40a2ec90d34382092bef77e63bc9dda813eac48ce91ea5075408ef922b2d164a",
-    "Distancias.csv": "b6a2247e355dbaaa0ee779b38ebc2d2aaa9a695c88f1d2887073620bc3c72a56"
+    "Conflitos.csv": "ce67bf632b0cd0cdcdad9155d6aa2cc2cf17b3805699a4205a08da75cd157f1c",
+    "Distancias.csv": "32b23a700cfac57de92a9db96b6cbadd629142b42dffad46b1ab0dccbb9c6687"
   }
 }

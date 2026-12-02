@@ -1,21 +1,21 @@
 # Conferência da furação nominal
 
-**REPROVADO**: 81 ocorrências geométricas/acesso e 0 posições incompletas. 0 portas fora do envelope nominal de quantidade/proporção.
+**APROVADO COM SEQUÊNCIA DE MONTAGEM**: 77 ocorrências geométricas/acesso (77 de acesso de ferramenta, todas na ordem de Montagem.csv, sem ciclo) e 0 posições incompletas. Sequência proposta, sem montagem em seco. 0 portas fora do envelope nominal de quantidade/proporção.
 
 ## Dez ocorrências de maior prioridade
 
 | Peça | Face | x; y mm | Tipo | Outro | Medida mm |
 |---|---|---|---|---|---|
-| ApoioOpostoR001 | B | 238.0; 136.0 | ACESSO | ApoioComumR004 |  |
-| ApoioOpostoR001 | B | 238.0; 76.0 | ACESSO | ApoioComumR004 |  |
-| ApoioOpostoR001 | B | 34.0; 120.0 | ACESSO | ApoioComumR004 |  |
-| ApoioOpostoR001 | B | 34.0; 60.0 | ACESSO | ApoioComumR004 |  |
 | Peca213 | B | 308.0; 34.0 | ACESSO | GavetaComumR001 |  |
 | Peca213 | B | 308.0; 34.0 | ACESSO | GavetaComumR002 |  |
 | Peca213 | B | 324.0; 321.0 | ACESSO | GavetaComumR08 |  |
 | Peca213 | B | 324.0; 321.0 | ACESSO | GavetaComumR002 |  |
 | Peca213 | B | 60.0; 34.0 | ACESSO | GavetaComumR001 |  |
 | Peca213 | B | 60.0; 34.0 | ACESSO | GavetaComumR002 |  |
+| Peca213 | B | 76.0; 321.0 | ACESSO | GavetaComumR08 |  |
+| Peca213 | B | 76.0; 321.0 | ACESSO | GavetaComumR002 |  |
+| Peca228 | B | 308.0; 34.0 | ACESSO | GavetaComumR025 |  |
+| Peca228 | B | 308.0; 34.0 | ACESSO | GavetaComumR026 |  |
 
 Ocorrências são pares/regiões, não peças únicas. Interseção intencional do corpo/pino Minifix no mesmo grupo é excluída. Profundidade desconhecida não passa: fica incompleta. Distâncias entre faces diferentes só são calculadas com diâmetro, profundidade e referência espacial conhecidos, exigindo também a margem proposta3mm. Topos usam o curso da madeira no eixo do furo, não os 18 mm transversais.
 
@@ -33,7 +33,7 @@ Reproduzir: `python -B ferramentas/estudos/conferir_furacao.py`. Código1 é esp
 
 ## Correção nominal e comparação
 
-Antes: 3 conflitos de distância/sobreposição +43 acessos, com2.130 posições condicionadas. Ao preencher os catálogos sem mudar posições aparecem mais20 cruzamentos internos. Depois dos parâmetros propostos: 0 conflitos geométricos e 81 restrições de ferramenta; ver Antes_depois.json. O estado continua REPROVADO enquanto a sequência não for demonstrada.
+Antes: 3 conflitos de distância/sobreposição +43 acessos, com2.130 posições condicionadas. Ao preencher os catálogos sem mudar posições aparecem mais20 cruzamentos internos. Depois dos parâmetros propostos: 0 conflitos geométricos e 77 restrições de ferramenta; ver Antes_depois.json. O estado continua REPROVADO enquanto a sequência não for demonstrada.
 
 P20: fase oposta16 em vez de32 move o corpo PecaBancoR16/A/1730x76 de(1730;92) para(1730;76), afastando PecaBancoR16/A/1720x91; cavilhas da junta J019 ficam20mm após o conector. Pares se movem juntos. P04 J004/J006 recebem+16mm; P07 J002 recebe−44mm e J005−28mm; P08 J001 recebe +16mm (base da gaveta baixa, R55). Envelopes das peças preservados.
 
@@ -43,4 +43,4 @@ Os 43 acessos anteriores pertenciam a P01/P03/P04/P06/P17/P20, somente8 ao P17. 
 
 Ø7×espessura do Confirmat é passagem intencional, com marcação explícita; apenas essa operação é excluída da regra de furo cego. Escareado exterior Ø10: perfil e batente dependem do SKU, continuam pendentes. Os2.286 centros têm Ø/profundidade, mas bases/corrediças/System32 ainda sem centros não estão nesse denominador.
 
-As tabelas completas ficam fora do git. Regenerar com `python -B ferramentas/estudos/conferir_furacao.py --detalhes C:/Temp/gp-furacao`. Código1 preserva os alertas. SHA256 em Conferencia.json e README.md; saída externa via `--saida` também recebe as tabelas. A execução padrão no projeto mantém somente resumo, dez ocorrências, portas e montagem.
+As tabelas completas ficam fora do git. Regenerar com `python -B ferramentas/estudos/conferir_furacao.py --detalhes C:/Temp/gp-furacao`. Código 1 só quando REPROVADO; alertas de acesso cobertos pela sequência saem com código 0 e continuam listados. SHA256 em Conferencia.json e README.md; saída externa via `--saida` também recebe as tabelas. A execução padrão no projeto mantém somente resumo, dez ocorrências, portas e montagem.

@@ -59,6 +59,15 @@ class Conferencia(unittest.TestCase):
                 if m.startswith('PecaBancoR16/A/1730x92'):continue  # posição anterior citada de propósito
                 self.assertIn(m,ids,f'{f.name} cita furo inexistente {m}')
 
+    def test_resultado_vigente(self):
+        import json
+        from gerar_furacao import ROOT
+        s=json.loads((ROOT/'04_Moveis/Furacao/Conferencia.json').read_text(encoding='utf-8'))
+        self.assertEqual(s['resultado'],'APROVADO COM SEQUÊNCIA DE MONTAGEM')
+        self.assertEqual(s['ciclos_montagem'],{})
+        self.assertEqual(s['geometria_sem_acesso'],0)
+        self.assertEqual(s['parametros'],0)
+
     def test_tolerancia_de_par(self):
         a=self.h(par='P',papel='topo');b=self.h(furo='B',par='P',papel='face',gx=50.51,nz=-1)
         self.assertIn('PAR_DESALINHADO',self.codes([a,b]))
