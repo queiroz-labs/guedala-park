@@ -62,6 +62,8 @@ for nome, ((p0, a0), (p1, a1)) in TOMADAS.items():
         st.elements.append(a)
     ed.frame_start, ed.frame_end = 1, len(arquivos)
     ed.view_settings.view_transform = "Standard"
+    if hasattr(ed.render.image_settings, "media_type"):  # Blender 5: escolher video antes do formato
+        ed.render.image_settings.media_type = "VIDEO"
     ed.render.image_settings.file_format = "FFMPEG"
     ed.render.ffmpeg.format = "MPEG4"; ed.render.ffmpeg.codec = "H264"
     ed.render.ffmpeg.constant_rate_factor = "HIGH"
