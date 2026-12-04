@@ -29,6 +29,7 @@ Interiores/marcenaria: Cury Guedala Park III (Torre 2, final 06, 8º andar, 40,1
 | Cronograma | R00; escopo 29/10: 29 nós/7 marcos; faltam prazos, sem probabilidades | [Rede e limites de compra](05_Orcamento_e_cronograma/README.md) |
 | Pranchas A3 | R02: 20 folhas; 1:50/1:25; R55; alturas2,55/2,30m | [Caderno de pranchas](06_Entregas/Caderno_pranchas/index.html) · [PDF R02](06_Entregas/Caderno_pranchas/Guedala_Park_Pranchas_R02.pdf) |
 | Site/pacote do montador | R55/R32; Geometria atual; medidas internas e foco animado; Obra em Mais; pub. autorizada: Elias,02/11/26, “ok, pode publicar” | [Site online](https://queiroz-labs.github.io/guedala-park/) · [gerador](ferramentas/site/README.md) · [entregas](06_Entregas/README.md) |
+| Vídeo realista | Teste sala 04/12; R55 intacto | [Render](ferramentas/render/README.md) |
 
 Planta R23 publicada: Elias,26/10/2026, "Sim, autorizo comitt push". Lixeiras: [encaixe](03_Ambientes/Cozinha/Encaixe_lixeiras.md) +7/+6 cm, LIX=A (Elias27/10/2026, “A”), nominal na R53/site; testar pedal/tampa, passagem, varal e destino da Loop. ZIP não comprova compatibilização nem ensaios.
 
@@ -109,7 +110,7 @@ Fabricação/carga de uso pendentes. Estudos nominais; hipóteses/números/pergu
 **Uso:** [16 tarefas de rotina/manutenção e faseamento, 04/11](03_Ambientes/README.md#revisão-de-uso-e-manutenção--04112026); campo pendente. [35 conferências geométricas](02_Modelo_3D/Conferencia_uso.csv).
 
 **Site:** índices/HTML recompostos 05/11; [capa, Cômodos e medidas](ferramentas/site/README.md#como-usar).
-Busca: sinônimos e erros de digitação.
+Busca tolera sinônimos/erros.
 
 **Responsáveis a contratar:** projeto: juntas/interfaces; oficina: ferragens/ensaios; RT: campo/ancoragens/piso. Elias: aparência.
 

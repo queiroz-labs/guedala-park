@@ -1,0 +1,39 @@
+# MEDIDAS: nao se aplica - exporta a geometria vigente sem calcular nem alterar nada
+"""Exporta o CAD vigente (current_release.json) para GLB, somente leitura.
+
+Rodar com a interface (cores ficam no GuiDocument.xml):
+  & "$env:LOCALAPPDATA/Programs/FreeCAD-1.1.4/bin/freecad.exe" ferramentas/render/exportar_glb.FCMacro
+Saida: pasta GUEDALA_RENDER_SAIDA ou %TEMP%/guedala_render (nunca dentro do repositorio).
+Confere o SHA do .FCStd antes/depois e fecha sem salvar.
+"""
+import FreeCAD as App, FreeCADGui as Gui, hashlib, json, os, tempfile, time, traceback
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+REL = json.loads((REPO / "ferramentas/site/current_release.json").read_text(encoding="utf-8"))
+SRC = REPO / REL["cadPath"]
+OUT = Path(os.environ.get("GUEDALA_RENDER_SAIDA", Path(tempfile.gettempdir()) / "guedala_render"))
+assert REPO not in OUT.resolve().parents, "saida nao pode ficar dentro do repositorio"
+OUT.mkdir(parents=True, exist_ok=True)
+st = {"cad": REL["cadPath"], "inicio": time.time()}
+
+
+def sha():
+    return hashlib.sha256(SRC.read_bytes()).hexdigest()
+
+
+try:
+    st["sha_antes"] = sha()
+    st["sha_release_confere"] = st["sha_antes"] == REL.get("cadSHA256")
+    d = App.openDocument(str(SRC))
+    Gui.updateGui()
+    raizes = [o for o in d.Objects if not o.InList and o.ViewObject and o.ViewObject.Visibility]
+    import ImportGui
+    ImportGui.export(raizes, str(OUT / f"{REL['cadRevision']}.glb"))
+    App.closeDocument(d.Name)
+    st["sha_depois"] = sha()
+    st["intacto"] = st["sha_antes"] == st["sha_depois"]
+except Exception:
+    st["erro"] = traceback.format_exc()
+(OUT / "exportacao_status.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+Gui.getMainWindow().close()
