@@ -464,7 +464,7 @@ manta.modifiers.new("Esp", "SOLIDIFY").thickness = 0.009
 manta.modifiers.new("Sub", "SUBSURF").render_levels = 1
 for pg in manta.data.polygons:
     pg.use_smooth = True
-por("potted_plant_01", (1.80, 2.20, 0.008), 20)
+por("potted_plant_04", (2.31, 2.40, 1.65), 20)  # suculenta pequena na prateleira alta (Elias, 04/12/2026: "bem pequeno")
 por("ceramic_vase_03", (2.31, 2.08, 1.65))
 por("decorative_book_set_01", (2.31, 2.72, 1.65))
 por("standing_picture_frame_01", (2.30, 2.86, 0.35), 0)

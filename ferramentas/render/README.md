@@ -5,7 +5,7 @@ Objetivo: vídeo fotorrealista do projeto R55, sem custo de ferramentas. Estado 
 | O quê | Vigente |
 |---|---|
 | Motor | Blender 5.2.5 LTS portátil, Cycles + OptiX (RTX 4070), denoise; fora do repositório em `../ferramentas_locais/blender_dl/` |
-| Recursos grátis (CC0) | Poly Haven, em `../ferramentas_locais/texturas` e `modelos`: piso `laminate_floor_02`, linho `rough_linen`, tapete `polar_fleece`, manta `knitted_fleece`, vista `homecoming_center_rooftop`; modelos de plantas, almofadas, livros, vasos, porta-retrato, bowl e maçãs |
+| Recursos grátis (CC0) | Poly Haven, em `../ferramentas_locais/texturas` e `modelos`: piso `laminate_floor_02`, linho `rough_linen`, tapete `polar_fleece`, manta `knitted_fleece`, vista `homecoming_center_rooftop`; modelos de suculenta pequena (`potted_plant_04`), almofadas, livros, vasos, porta-retrato, bowl e maçãs |
 | Geometria | GLB do CAD vigente por [exportar_glb.FCMacro](exportar_glb.FCMacro), somente leitura; SHA do `.FCStd` igual antes/depois (04/12: `4a9026…216c`) |
 | Cena | [cena_sala.py](cena_sala.py): materiais, estofados, decoração, luz, quatro câmeras fixas |
 | Movimento | [animar_sala.py](animar_sala.py): quadros PNG retomáveis + MP4 H.264 montado no próprio Blender |
@@ -33,7 +33,7 @@ Saídas (`.glb`, `.blend`, PNG, MP4) ficam fora do git. Só imagem ou vídeo apr
 | Mesa Berlin: tampo a 79 cm | Espessura visual de 25 mm (no CAD o tampo é plano, espessura desconhecida) |
 | Janela: caixilho e vidro do CAD | Travessa central de correr e cor do alumínio |
 | Fita 3000 K da TV | Sol de fim de tarde de dezembro (azimute 250°, 14°), vista de cidade genérica; paredes em off-white aproximado de Algodão Egípcio |
-| — | Decoração: almofadas de linho, manta (simulação de tecido), planta, livros, vaso, porta-retrato, quadro abstrato, bowl com maçãs |
+| — | Decoração: almofadas de linho, manta (simulação de tecido), suculenta pequena na prateleira alta da TV (Elias, 04/12/2026: “quero q ele seja bem pequeno”), livros, vaso, porta-retrato, quadro abstrato, bowl com maçãs |
 
 Eixos do modelo: −Y ≈ 243° (janela da sala), +X ≈ 153° (banheiro). O vidro deixa passar a sombra do sol (vidro fino). Na iluminação, o sol de meio-dia do HDRI é cortado (valores acima de 2); a câmera vê a cidade inteira.
 
