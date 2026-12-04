@@ -1,8 +1,8 @@
-# MEDIDAS: nao se aplica - so trajetoria de camera sobre a cena ja montada por cena_sala.py
+# MEDIDAS: nao se aplica - so trajetoria de camera sobre a cena ja montada por cena_apartamento.py
 """Tomada em movimento da sala: renderiza quadros PNG e monta um MP4 (H.264).
 
-Uso: blender -b <Sala_R55.blend> -P animar_sala.py -- <pasta_saida> [preview|final]
-O .blend vem de cena_sala.py. Quadros ja renderizados sao pulados (pode retomar).
+Uso: blender -b <Apartamento_R55.blend> -P animar_sala.py -- <pasta_saida> [preview|final]
+O .blend (Apartamento_R55.blend) vem de cena_apartamento.py. Quadros ja renderizados sao pulados (pode retomar).
 """
 import bpy, math, os, sys, glob
 from mathutils import Vector
@@ -23,6 +23,12 @@ def suave(t):
     return t * t * (3 - 2 * t)
 
 
+# As preferencias de GPU nao ficam no .blend: sem isto o Cycles cai na CPU.
+prefs = bpy.context.preferences.addons["cycles"].preferences
+prefs.compute_device_type = "OPTIX"; prefs.get_devices()
+for dv in prefs.devices:
+    dv.use = dv.type == "OPTIX"
+sc.cycles.device = "GPU"
 sc.render.fps = FPS
 sc.cycles.samples = 48 if MODO == "preview" else 256
 sc.render.resolution_x, sc.render.resolution_y = (960, 540) if MODO == "preview" else (1920, 1080)

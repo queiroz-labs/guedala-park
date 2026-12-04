@@ -1,7 +1,7 @@
 # MEDIDAS: nao se aplica - aparencia sobre a geometria R55 exportada; deslocamentos so do ensaio documentado de 7 cm (Ajustes_integrados.md)
-"""Monta a cena realista da sala no Blender a partir do GLB do CAD vigente e renderiza vistas.
+"""Monta a cena realista do apartamento (sala e cozinha) no Blender a partir do GLB do CAD vigente e renderiza vistas.
 
-Uso: blender -b -P cena_sala.py -- <glb> <ferramentas_locais> <pasta_saida> [preview|final] [cameras,separadas]
+Uso: blender -b -P cena_apartamento.py -- <glb> <ferramentas_locais> <pasta_saida> [preview|final] [cameras,separadas]
 <ferramentas_locais> contem texturas/ e modelos/ (Poly Haven, CC0).
 
 Tudo que nao vem do CAD e ilustrativo e esta marcado como tal no README desta pasta:
@@ -183,7 +183,7 @@ for o in malhas():
                 "tela" if o.name.startswith("Sala_TV_") else
                 "tecido" if TECIDO.search(o.name) or "gabarito Lina" in o.name and lum(c) > 0.3 else
                 "pedra" if PEDRA.search(o.name) and abs(c[0] - 0.73) < 0.05 else
-                "metal" if METAL.search(o.name) else
+                "metal" if METAL.search(o.name) and "porta" not in o.name else
                 "preto" if lum(c) < 0.03 else "chapa")
         k = (m.name, tipo)
         if k not in cache:
@@ -214,13 +214,21 @@ for o in malhas():
                 nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 900
                 bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.15
                 nt.links.new(nz.outputs[0], bp.inputs["Height"]); nt.links.new(bp.outputs[0], p.inputs["Normal"])
-            elif tipo == "pedra":
-                nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 220; nz.inputs["Detail"].default_value = 6
-                cr = nt.nodes.new("ShaderNodeValToRGB")
-                cr.color_ramp.elements[0].position = 0.45; cr.color_ramp.elements[0].color = (0.25, 0.24, 0.22, 1)
-                cr.color_ramp.elements[1].position = 0.62; cr.color_ramp.elements[1].color = (c[0] * 1.15, c[1] * 1.15, c[2] * 1.15, 1)
-                nt.links.new(nz.outputs[0], cr.inputs[0]); nt.links.new(cr.outputs[0], p.inputs["Base Color"])
-                p.inputs["Roughness"].default_value = 0.18
+            elif tipo == "pedra":  # Branco Itaunas: fundo claro quente, graos cinza, bege e poucos pretos
+                vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 240
+                nzv = nt.nodes.new("ShaderNodeTexNoise"); nzv.inputs["Scale"].default_value = 30; nzv.inputs["Detail"].default_value = 4
+                tcp = nt.nodes.new("ShaderNodeTexCoord"); mixv = nt.nodes.new("ShaderNodeMix"); mixv.data_type = "VECTOR"
+                mixv.inputs["Factor"].default_value = 0.04
+                nt.links.new(tcp.outputs["Object"], mixv.inputs["A"]); nt.links.new(nzv.outputs["Color"], mixv.inputs["B"])
+                nt.links.new(mixv.outputs["Result"], vo.inputs["Vector"])
+                bw = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(vo.outputs["Color"], bw.inputs[0])
+                cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.interpolation = "CONSTANT"; els = cr.color_ramp.elements
+                els[0].position = 0.0; els[0].color = (0.10, 0.10, 0.10, 1)
+                els[1].position = 0.04; els[1].color = (0.50, 0.49, 0.47, 1)
+                for pos_, cor_ in ((0.16, (0.70, 0.64, 0.55, 1)), (0.30, (0.80, 0.78, 0.74, 1)), (0.75, (0.86, 0.85, 0.82, 1))):
+                    e_ = els.new(pos_); e_.color = cor_
+                nt.links.new(bw.outputs[0], cr.inputs[0]); nt.links.new(cr.outputs[0], p.inputs["Base Color"])
+                p.inputs["Roughness"].default_value = 0.16
                 bevel_shader(nt, p, 0.003)
             elif tipo == "metal":
                 p.inputs["Metallic"].default_value = 1.0; p.inputs["Roughness"].default_value = 0.25
@@ -488,6 +496,120 @@ por("wooden_bowl_01", (cx_, cy_, tampo_b.z))
 for i, (dx, dy) in enumerate([(-0.04, -0.02), (0.045, 0.0), (0.0, 0.045)]):
     por("food_apple_01", (cx_ + dx, cy_ + dy, tampo_b.z + 0.02 + 0.02 * (i == 2)), 40 * i)
 
+# ---------------------------------------------------------------- 6b. cozinha
+def prisma_arredondado(nome, cx, cy, lx, ly, z0, z1, raio, raio_fundo=0.0, aberto=False):
+    """Caixa com cantos verticais de raio dado; aberta em cima vira cuba."""
+    bm_ = bmesh.new()
+    bmesh.ops.create_cube(bm_, size=1.0)
+    for v in bm_.verts:
+        v.co = Vector((cx + v.co.x * lx, cy + v.co.y * ly, z0 + (v.co.z + 0.5) * (z1 - z0)))
+    verticais = [e for e in bm_.edges if abs(e.verts[0].co.z - e.verts[1].co.z) > 1e-6]
+    bmesh.ops.bevel(bm_, geom=verticais, offset=raio, segments=10, profile=0.5, affect="EDGES")
+    if raio_fundo:
+        fundo = [e for e in bm_.edges if all(abs(v.co.z - z0) < 1e-6 for v in e.verts)]
+        bmesh.ops.bevel(bm_, geom=fundo, offset=raio_fundo, segments=5, profile=0.5, affect="EDGES")
+    if aberto:
+        topo = [f for f in bm_.faces if all(abs(v.co.z - z1) < 1e-6 for v in f.verts)]
+        bmesh.ops.delete(bm_, geom=topo, context="FACES")
+    me_ = bpy.data.meshes.new(nome); bm_.to_mesh(me_); bm_.free()
+    o_ = bpy.data.objects.new(nome, me_); sc.collection.objects.link(o_)
+    for pg in me_.polygons:
+        pg.use_smooth = True
+    return o_
+
+
+inox, _, pin = novo("Inox_escovado")
+pin.inputs["Base Color"].default_value = (0.80, 0.80, 0.79, 1); pin.inputs["Metallic"].default_value = 1.0
+pin.inputs["Roughness"].default_value = 0.28; pin.inputs["Anisotropic"].default_value = 0.6
+
+# Cuba Dora 40 BL R6, instalacao por baixo da pedra: 40 x 34 cm, 18,5 cm de fundo, raio interno 60 mm
+# (ficha Tramontina citada em 03_Ambientes/Cozinha/Cuba_torneira_e_tabua.md). Centro = caixa da cuba no CAD.
+cuba_cad = obj("Cozinha_Cuba_Dora_torneira_Apurema_1")
+ca, cb = bbox(cuba_cad)
+ccx, ccy = (ca.x + cb.x) / 2, (ca.y + cb.y) / 2
+pedra_coz = obj("Cozinha_Bancada_cozinha_reserva_de_recortes")
+pa_, pb_ = bbox(pedra_coz)
+bpy.data.objects.remove(cuba_cad)
+cuba = prisma_arredondado("Cuba_Dora40", ccx, ccy, 0.40, 0.34, pa_.z - 0.185, pa_.z - 0.0005, 0.06, 0.02, aberto=True)
+cuba.data.materials.append(inox)
+sol_ = cuba.modifiers.new("Chapa", "SOLIDIFY"); sol_.thickness = 0.0008; sol_.offset = 1.0
+ralo, _, pr_ = novo("Ralo"); pr_.inputs["Base Color"].default_value = (0.55, 0.55, 0.55, 1); pr_.inputs["Metallic"].default_value = 1.0
+bpy.ops.mesh.primitive_cylinder_add(radius=0.045, depth=0.004, location=(ccx, ccy + 0.06, pa_.z - 0.183), vertices=48)
+bpy.context.active_object.data.materials.append(ralo)
+cortador = prisma_arredondado("Recorte_cuba", ccx, ccy, 0.40, 0.34, pa_.z - 0.05, pb_.z + 0.05, 0.06)
+cortador.hide_render = True; cortador.hide_viewport = True
+bo = pedra_coz.modifiers.new("Recorte_cuba", "BOOLEAN"); bo.operation = "DIFFERENCE"; bo.object = cortador; bo.solver = "EXACT"
+
+# Cooktop KE4GC: vidro preto e grelhas de ferro (desenho das grelhas e queimadores ilustrativo).
+ck = obj("Cozinha_Cooktop_Electrolux_KE4GC")
+ka, kb = bbox(ck)
+vidro_preto, _, pv = novo("Vidro_preto_cooktop")
+pv.inputs["Base Color"].default_value = (0.004, 0.004, 0.005, 1); pv.inputs["Roughness"].default_value = 0.03
+pv.inputs["Coat Weight"].default_value = 1.0
+ck.data.materials.clear(); ck.data.materials.append(vidro_preto)
+ferro, _, pf = novo("Ferro_fundido"); pf.inputs["Base Color"].default_value = (0.012, 0.012, 0.012, 1); pf.inputs["Roughness"].default_value = 0.65
+alu, _, pa2 = novo("Queimador_aluminio"); pa2.inputs["Base Color"].default_value = (0.35, 0.35, 0.34, 1)
+pa2.inputs["Metallic"].default_value = 1.0; pa2.inputs["Roughness"].default_value = 0.5
+ztopo = kb.z
+xm, ym = (ka.x + kb.x) / 2, (ka.y + kb.y) / 2
+for i_, (fx, fy, rq) in enumerate([(-0.15, -0.11, 0.040), (0.15, -0.11, 0.035), (-0.15, 0.11, 0.030), (0.15, 0.11, 0.045)]):
+    bpy.ops.mesh.primitive_cylinder_add(radius=rq + 0.012, depth=0.010, location=(xm + fx, ym + fy, ztopo + 0.005), vertices=48)
+    bpy.context.active_object.data.materials.append(alu)
+    bpy.ops.mesh.primitive_cylinder_add(radius=rq, depth=0.008, location=(xm + fx, ym + fy, ztopo + 0.014), vertices=48)
+    bpy.context.active_object.data.materials.append(ferro)
+b_, h_, zg = 0.009, 0.022, ztopo + 0.004
+for lado in (-1, 1):
+    x0_, x1_ = (ka.x + 0.02, xm - 0.005) if lado < 0 else (xm + 0.005, kb.x - 0.02)
+    y0_, y1_ = ka.y + 0.02, kb.y - 0.02
+    for (a0, a1) in (((x0_, y0_), (x1_, y0_ + b_)), ((x0_, y1_ - b_), (x1_, y1_)), ((x0_, y0_), (x0_ + b_, y1_)),
+                     ((x1_ - b_, y0_), (x1_, y1_)), ((x0_, ym - b_ / 2), (x1_, ym + b_ / 2))):
+        caixa("Grelha", a0[0], a0[1], zg, a1[0], a1[1], zg + h_, ferro, 0.002)
+    xc_ = (x0_ + x1_) / 2
+    for yy in (ym - 0.11, ym + 0.11):  # dedos que apoiam a panela sobre cada queimador
+        caixa("Grelha", xc_ - b_ / 2, yy - 0.075, zg + 0.008, xc_ + b_ / 2, yy + 0.075, zg + h_, ferro, 0.002)
+        caixa("Grelha", xc_ - 0.075, yy - b_ / 2, zg + 0.008, xc_ + 0.075, yy + b_ / 2, zg + h_, ferro, 0.002)
+
+# Luz: plafon Stella EVO 3000 K (difusor emissivo + area) e fita COB 3000 K sob os aereos (posicao ilustrativa).
+plaf = obj("Cozinha_Plafon_quadrado_branco001")
+qa, qb = bbox(plaf)
+emis, nt_e, pe = novo("Difusor_3000K"); pe.inputs["Base Color"].default_value = (0.95, 0.95, 0.95, 1)
+pe.inputs["Emission Color"].default_value = (1.0, 0.80, 0.58, 1); pe.inputs["Emission Strength"].default_value = 6.0
+plaf.data.materials.clear(); plaf.data.materials.append(emis)
+pl = bpy.data.lights.new("Plafon_cozinha_3000K", "AREA"); pl.shape = "SQUARE"; pl.size = qb.x - qa.x
+pl.energy = 45; pl.color = (1.0, 0.80, 0.58)
+plo = bpy.data.objects.new("Plafon_cozinha_3000K", pl); sc.collection.objects.link(plo)
+plo.location = ((qa.x + qb.x) / 2, (qa.y + qb.y) / 2, qa.z - 0.005)
+for nome_, base_ in (("Fita_COB_pia", "P10_Base"), ("Fita_COB_micro", "P13_Prateleira_de_apoio_topo")):
+    ba, bb_ = bbox(obj(base_))
+    fl = bpy.data.lights.new(nome_, "AREA"); fl.shape = "RECTANGLE"; fl.size = bb_.x - ba.x - 0.03; fl.size_y = 0.012
+    fl.energy = 12 * fl.size; fl.color = (1.0, 0.80, 0.58)
+    flo = bpy.data.objects.new(nome_, fl); sc.collection.objects.link(flo)
+    flo.location = ((ba.x + bb_.x) / 2, 6.73, ba.z - 0.004)
+
+# Decoracao da cozinha (ilustrativa): panela esmaltada no cooktop, tabua encostada na parede, limoes Tahiti.
+panela = por("pot_enamel_01", (xm - 0.15, ym + 0.11, zg + h_), 30)
+esmalte, _, pe2 = novo("Esmalte_grafite"); pe2.inputs["Base Color"].default_value = (0.05, 0.055, 0.06, 1)
+pe2.inputs["Roughness"].default_value = 0.22; pe2.inputs["Coat Weight"].default_value = 0.6
+for o_ in panela.children_recursive:  # a textura original tem chamas vermelhas pintadas; fica grafite liso
+    if o_.type == "MESH":
+        o_.data.materials.clear(); o_.data.materials.append(esmalte)
+madeira, nt_m, pm = novo("Madeira_tabua")
+wv_ = nt_m.nodes.new("ShaderNodeTexWave"); wv_.inputs["Scale"].default_value = 3; wv_.inputs["Distortion"].default_value = 8
+wv_.bands_direction = "X"; wv_.inputs["Detail"].default_value = 4
+crm = nt_m.nodes.new("ShaderNodeValToRGB"); crm.color_ramp.elements[0].color = (0.42, 0.26, 0.13, 1)
+crm.color_ramp.elements[1].color = (0.52, 0.34, 0.18, 1)
+nt_m.links.new(wv_.outputs["Fac"], crm.inputs[0]); nt_m.links.new(crm.outputs[0], pm.inputs["Base Color"])
+pm.inputs["Roughness"].default_value = 0.55
+tab = prisma_arredondado("Tabua_ilustrativa", 0, 0, 0.26, 0.018, 0.0, 0.38, 0.008)
+tab.data.materials.append(madeira)
+for pg in tab.data.polygons:
+    pg.use_smooth = False
+mod_bevel(tab, 0.004)
+tab.rotation_euler = (math.radians(-12), 0, 0); tab.location = (2.12, pb_.y - 0.11, pb_.z + 0.002)
+for i_, (dx, dy) in enumerate([(0.0, 0.0), (0.035, 0.05)]):
+    por("food_lime_01", (ccx + 0.27 + dx, ka.y + 0.03 + dy, pb_.z), 70 * i_)
+
+
 # ---------------------------------------------------------------- 7. ceu, vista e sol
 w = bpy.data.worlds.new("Ceu"); sc.world = w
 nt = w.node_tree; bg = nt.nodes["Background"]
@@ -539,6 +661,9 @@ CAMS = {
     "02_janela_para_jantar": ((2.00, 2.50, 1.45), (0.70, 4.90, 0.80), 16, None),
     "03_sofa_para_tv": ((0.30, 3.45, 1.15), (2.35, 2.40, 1.00), 20, None),
     "04_detalhe_sofa": ((1.55, 3.35, 0.78), (0.35, 2.60, 0.68), 50, 2.0),
+    "11_cozinha_frontal": ((2.25, 5.05, 1.55), (2.20, 7.00, 1.15), 16, None),
+    "12_cozinha_diagonal": ((3.40, 5.70, 1.45), (1.40, 6.80, 1.20), 18, None),
+    "13_detalhe_pia": ((2.10, 6.05, 1.30), (2.75, 6.75, 0.95), 35, 2.8),
 }
 for nome, (pos, alvo, mm, fstop) in CAMS.items():
     cd = bpy.data.cameras.new(nome); cd.lens = mm; cd.sensor_width = 36; cd.clip_start = 0.05
@@ -560,7 +685,7 @@ sc.cycles.max_bounces = 10; sc.cycles.transparent_max_bounces = 12
 sc.render.resolution_x, sc.render.resolution_y = (960, 540) if MODO == "preview" else (1920, 1080)
 sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
 sc.view_settings.exposure = 1.0
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "Sala_R55.blend"))
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "Apartamento_R55.blend"))
 for nome in CAMS:
     if SO_CAMS and nome not in SO_CAMS:
         continue
