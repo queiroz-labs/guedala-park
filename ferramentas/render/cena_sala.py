@@ -1,20 +1,30 @@
-# MEDIDAS: nao se aplica - so aparencia (materiais, luz, camera) sobre a geometria R55 exportada; nenhuma cota nova
-"""Monta a cena realista da sala no Blender a partir do R55.glb e renderiza as vistas de teste.
+# MEDIDAS: nao se aplica - aparencia sobre a geometria R55 exportada; deslocamentos so do ensaio documentado de 7 cm (Ajustes_integrados.md)
+"""Monta a cena realista da sala no Blender a partir do GLB do CAD vigente e renderiza vistas.
 
-Uso: blender -b -P cena_sala.py -- <glb> <pasta_texturas> <pasta_saida> [preview|final]
+Uso: blender -b -P cena_sala.py -- <glb> <ferramentas_locais> <pasta_saida> [preview|final] [cameras,separadas]
+<ferramentas_locais> contem texturas/ e modelos/ (Poly Haven, CC0).
+
+Tudo que nao vem do CAD e ilustrativo e esta marcado como tal no README desta pasta:
+decoracao, espessura visual do tampo Berlin, tapete, cortina, travessa da janela, sol e vista.
 """
-import bpy, bmesh, math, sys, mathutils, re, os
-from mathutils import Vector
+import bpy, bmesh, math, sys, re, os, glob
+import numpy as np
+from mathutils import Vector, Matrix
 
 argv = sys.argv[sys.argv.index("--") + 1:]
-GLB, TEX, OUT = argv[0], argv[1], argv[2]
+GLB, LOCAIS, OUT = argv[0], argv[1], argv[2]
 MODO = argv[3] if len(argv) > 3 else "preview"
+SO_CAMS = argv[4].split(",") if len(argv) > 4 else None
+TEX, MOD = os.path.join(LOCAIS, "texturas"), os.path.join(LOCAIS, "modelos")
 os.makedirs(OUT, exist_ok=True)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=GLB)
 sc = bpy.context.scene
-meshes = [o for o in sc.objects if o.type == "MESH"]
+
+
+def malhas():
+    return [o for o in sc.objects if o.type == "MESH"]
 
 
 def bbox(o):
@@ -22,20 +32,23 @@ def bbox(o):
     return Vector([min(p[i] for p in ps) for i in range(3)]), Vector([max(p[i] for p in ps) for i in range(3)])
 
 
-# 1. Copias identicas exportadas duas vezes (mesmo nome base e mesma caixa): ficam so uma, evita z-fighting.
+def obj(prefixo):
+    return next(o for o in malhas() if o.name.startswith(prefixo))
+
+
+# ---------------------------------------------------------------- 1. limpeza
 vistos = {}
-for o in list(meshes):
+for o in malhas():
     a, b = bbox(o)
     chave = (re.sub(r"\.\d{3}$", "", o.name), tuple(round(v, 4) for v in (*a, *b)), len(o.data.vertices))
     if chave in vistos:
         bpy.data.objects.remove(o)
     else:
         vistos[chave] = o
-meshes = [o for o in sc.objects if o.type == "MESH"]
 
-# 2. Marcadores tecnicos, gabaritos e reservas transparentes nao aparecem no video.
-OCULTAR = re.compile(r"Minifix|marcador|Trava T51|gabarito|Ponta_sofa|Reserva hidr|Vazio útil|Corpo carregado|reserva371|"
-                     r"Freio superior|Faixa de suporte|Contenção removível", re.I)
+# Cadeiras Lina sao "gabarito Lina" no CAD e ficam; demais gabaritos/marcadores/reservas saem do video.
+OCULTAR = re.compile(r"Minifix|marcador|Trava T51|Reserva hidr|Vazio útil|Corpo carregado|reserva371|"
+                     r"Freio superior|Faixa de suporte|Contenção removível|Sapata - projecao", re.I)
 VIDRO = re.compile(r"Folha_Vidro|vidro|Box_transparente|Espelho", re.I)
 
 
@@ -44,37 +57,36 @@ def cor_alpha(m):
     return tuple(n.inputs["Base Color"].default_value), n.inputs["Alpha"].default_value
 
 
-for o in list(meshes):
-    mats = [m for m in o.data.materials if m]
-    transp = any(cor_alpha(m)[1] < 0.6 for m in mats)
-    if OCULTAR.search(o.name) or (transp and not VIDRO.search(o.name)):
+for o in malhas():
+    lina = "gabarito Lina" in o.name
+    gab = "gabarito" in o.name and not lina
+    transp = any(m and cor_alpha(m)[1] < 0.6 for m in o.data.materials)
+    if OCULTAR.search(o.name) or gab or (transp and not VIDRO.search(o.name) and not lina):
         bpy.data.objects.remove(o)
-meshes = [o for o in sc.objects if o.type == "MESH"]
 
-# 3. Corte da construcao ("PI"): separa piso, paredes e topo pelas normais das faces.
-pi = next(o for o in meshes if o.name.startswith("PI - corte"))
+# Ensaio de 7 cm (03_Ambientes/Sala_e_jantar/Ajustes_integrados.md): sofa avanca 7 cm em direcao ao banco
+# para a cortina caber junto a parede da janela. Cenario condicionado, nao altera o CAD.
+SOFA_DY = 0.07
+for o in malhas():
+    if o.name.startswith("Sala_Sofa_Bonnie"):
+        o.matrix_world = Matrix.Translation((0, SOFA_DY, 0)) @ o.matrix_world  # deslocamento no mundo
+
+# ---------------------------------------------------------------- 2. corte da construcao
+pi = obj("PI - corte")
 me = pi.data
-for nome in ("Parede_AlgodaoEgipcio", "Piso_vinilico", "Topo_parede"):
+for nome in ("Parede", "PisoCorte", "Topo_parede"):
     me.materials.append(bpy.data.materials.new(nome))
+iP, iF, iT = len(me.materials) - 3, len(me.materials) - 2, len(me.materials) - 1
 bm = bmesh.new(); bm.from_mesh(me)
 mw = pi.matrix_world
 for f in bm.faces:
     n = (mw.to_3x3() @ f.normal).normalized()
     z = (mw @ f.calc_center_median()).z
-    if n.z > 0.9 and z < 0.05:
-        f.material_index = len(me.materials) - 2  # mesmo material do vinilico; o solido proprio fica por cima
-    elif n.z > 0.9:
-        f.material_index = len(me.materials) - 1
-    else:
-        f.material_index = len(me.materials) - 3
-for f in bm.faces:
-    if f.material_index == len(me.materials) - 2:
-        for v in f.verts:
-            v.co.z -= 0.001 / max(pi.matrix_world.to_scale().z, 1e-9)
+    f.material_index = iF if (n.z > 0.9 and z < 0.05) else iT if n.z > 0.9 else iP
 bm.to_mesh(me); bm.free()
 
 
-# 4. Materiais
+# ---------------------------------------------------------------- 3. materiais
 def novo(nome):
     m = bpy.data.materials.new(nome)
     nt = m.node_tree
@@ -86,43 +98,90 @@ def novo(nome):
     return m, nt, p
 
 
-def bevel(nt, p, raio=0.003):
+def bevel_shader(nt, p, raio):
     b = nt.nodes.new("ShaderNodeBevel"); b.inputs["Radius"].default_value = raio
     nt.links.new(b.outputs[0], p.inputs["Normal"])
+    return b
 
 
 def textura(nt, arquivo, cs="sRGB", escala=1.0):
     tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping")
     mp.inputs["Scale"].default_value = (escala, escala, escala)
     nt.links.new(tc.outputs["Object"], mp.inputs[0])
-    t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(os.path.join(TEX, arquivo))
-    t.image.colorspace_settings.name = cs; t.projection = "BOX"; t.projection_blend = 0.2
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(os.path.join(TEX, arquivo), check_existing=True)
+    t.image.colorspace_settings.name = cs; t.projection = "BOX"; t.projection_blend = 0.3
     nt.links.new(mp.outputs[0], t.inputs[0])
     return t
+
+
+def tecido_tex(nome, cor, base, escala, sheen=0.6, normal=0.6, translucido=0.0):
+    """Tecido com textura Poly Haven: variacao de luminancia da foto sobre a cor do projeto."""
+    m, nt, p = novo(nome)
+    d = textura(nt, f"{base}_diff_2k.jpg", "sRGB", escala)
+    bw = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(d.outputs[0], bw.inputs[0])
+    k = nt.nodes.new("ShaderNodeMath"); k.operation = "MULTIPLY"; k.inputs[1].default_value = 1.7
+    nt.links.new(bw.outputs[0], k.inputs[0])
+    mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "MULTIPLY"
+    mix.inputs["Factor"].default_value = 1.0
+    mix.inputs["A"].default_value = cor
+    nt.links.new(k.outputs[0], mix.inputs["B"]); nt.links.new(mix.outputs["Result"], p.inputs["Base Color"])
+    r = textura(nt, f"{base}_rough_2k.jpg", "Non-Color", escala); nt.links.new(r.outputs[0], p.inputs["Roughness"])
+    nn = textura(nt, f"{base}_nor_gl_2k.jpg", "Non-Color", escala)
+    nm_ = nt.nodes.new("ShaderNodeNormalMap"); nm_.inputs["Strength"].default_value = normal
+    nt.links.new(nn.outputs[0], nm_.inputs["Color"]); nt.links.new(nm_.outputs[0], p.inputs["Normal"])
+    p.inputs["Sheen Weight"].default_value = sheen; p.inputs["Sheen Roughness"].default_value = 0.4
+    if translucido:
+        p.inputs["Transmission Weight"].default_value = translucido
+    return m
 
 
 def lum(c):
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
 
 
-TECIDO = re.compile(r"Bonnie|Sofa|estof|Almofada|Cabeceira|Queen|Encosto|Assento|Daiane", re.I)
+TECIDO = re.compile(r"estof|Almofada|Cabeceira|Queen|Encosto|Assento|Daiane", re.I)
 PEDRA = re.compile(r"Bancada|Pedra|Itaunas|Itaúnas", re.I)
 METAL = re.compile(r"inox|Depurador|Lixeira|torneira|Arion|Ducha", re.I)
 
+def boucle_proc(nome, cor):
+    """Boucle: base lisa com laçadas miudas (voronoi) em relevo; sem estampa."""
+    m, nt, p = novo(nome)
+    p.inputs["Base Color"].default_value = cor
+    p.inputs["Roughness"].default_value = 1.0
+    p.inputs["Sheen Weight"].default_value = 1.0; p.inputs["Sheen Roughness"].default_value = 0.35
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 260; vo.feature = "SMOOTH_F1"
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 60; nz.inputs["Detail"].default_value = 4
+    nt.links.new(tc.outputs["Object"], vo.inputs["Vector"]); nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    ad = nt.nodes.new("ShaderNodeMath"); ad.operation = "ADD"
+    nt.links.new(vo.outputs["Distance"], ad.inputs[0]); nt.links.new(nz.outputs["Fac"], ad.inputs[1])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.55; bp.inputs["Distance"].default_value = 0.002
+    nt.links.new(ad.outputs[0], bp.inputs["Height"]); nt.links.new(bp.outputs[0], p.inputs["Normal"])
+    # leve variacao de tom entre lacadas
+    cr = nt.nodes.new("ShaderNodeMix"); cr.data_type = "RGBA"; cr.blend_type = "MULTIPLY"
+    cr.inputs["A"].default_value = cor; cr.inputs["B"].default_value = (0.82, 0.80, 0.78, 1)
+    nt.links.new(vo.outputs["Distance"], cr.inputs["Factor"]); nt.links.new(cr.outputs["Result"], p.inputs["Base Color"])
+    return m
+
+
+boucle = boucle_proc("Bonnie_boucle", (0.66, 0.60, 0.50, 1))
+
 cache = {}
-for o in meshes:
+for o in malhas():
     for i, m in enumerate(o.data.materials):
-        if m is None:
-            continue
-        if o is pi:
+        if m is None or o is pi:
             continue
         if o.name.startswith("Vinilico_continuo"):
-            o.data.materials[i] = bpy.data.materials["Piso_vinilico"]
+            continue
+        if o.name.startswith("Sala_Sofa_Bonnie"):
+            o.data.materials[i] = boucle
             continue
         c, a = cor_alpha(m)
         tipo = ("vidro" if VIDRO.search(o.name) and "Espelho" not in o.name else
                 "espelho" if "Espelho" in o.name else
-                "tecido" if TECIDO.search(o.name) else
+                "aluminio" if o.name.startswith("Caixilho") else
+                "tela" if o.name.startswith("Sala_TV_") else
+                "tecido" if TECIDO.search(o.name) or "gabarito Lina" in o.name and lum(c) > 0.3 else
                 "pedra" if PEDRA.search(o.name) and abs(c[0] - 0.73) < 0.05 else
                 "metal" if METAL.search(o.name) else
                 "preto" if lum(c) < 0.03 else "chapa")
@@ -131,7 +190,7 @@ for o in meshes:
             nm, nt, p = novo(f"{tipo}_{m.name}")
             p.inputs["Base Color"].default_value = c
             if tipo == "vidro":
-                p.inputs["Base Color"].default_value = (0.92, 0.96, 0.95, 1)
+                p.inputs["Base Color"].default_value = (0.93, 0.96, 0.95, 1)
                 p.inputs["Transmission Weight"].default_value = 1.0
                 p.inputs["Roughness"].default_value = 0.0
                 p.inputs["IOR"].default_value = 1.5
@@ -142,10 +201,19 @@ for o in meshes:
             elif tipo == "espelho":
                 p.inputs["Base Color"].default_value = (0.9, 0.9, 0.9, 1)
                 p.inputs["Metallic"].default_value = 1.0; p.inputs["Roughness"].default_value = 0.02
+            elif tipo == "aluminio":  # pintura eletrostatica clara (cor do produto pendente)
+                p.inputs["Base Color"].default_value = (0.82, 0.82, 0.80, 1)
+                p.inputs["Roughness"].default_value = 0.3; p.inputs["Metallic"].default_value = 0.2
+                bevel_shader(nt, p, 0.002)
+            elif tipo == "tela":
+                p.inputs["Base Color"].default_value = (0.005, 0.006, 0.007, 1)
+                p.inputs["Roughness"].default_value = 0.06; p.inputs["Coat Weight"].default_value = 0.5
             elif tipo == "tecido":
                 p.inputs["Roughness"].default_value = 0.95
                 p.inputs["Sheen Weight"].default_value = 0.6; p.inputs["Sheen Roughness"].default_value = 0.4
-                bevel(nt, p, 0.02)
+                nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 900
+                bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.15
+                nt.links.new(nz.outputs[0], bp.inputs["Height"]); nt.links.new(bp.outputs[0], p.inputs["Normal"])
             elif tipo == "pedra":
                 nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 220; nz.inputs["Detail"].default_value = 6
                 cr = nt.nodes.new("ShaderNodeValToRGB")
@@ -153,27 +221,33 @@ for o in meshes:
                 cr.color_ramp.elements[1].position = 0.62; cr.color_ramp.elements[1].color = (c[0] * 1.15, c[1] * 1.15, c[2] * 1.15, 1)
                 nt.links.new(nz.outputs[0], cr.inputs[0]); nt.links.new(cr.outputs[0], p.inputs["Base Color"])
                 p.inputs["Roughness"].default_value = 0.18
-                bevel(nt, p, 0.003)
+                bevel_shader(nt, p, 0.003)
             elif tipo == "metal":
                 p.inputs["Metallic"].default_value = 1.0; p.inputs["Roughness"].default_value = 0.25
                 if lum(c) > 0.05:
                     p.inputs["Base Color"].default_value = (0.75, 0.75, 0.74, 1)
             elif tipo == "preto":
-                p.inputs["Roughness"].default_value = 0.3
-                bevel(nt, p, 0.002)
-            else:  # chapa de MDF / pintura de peca: fosco, aresta levemente quebrada
-                p.inputs["Roughness"].default_value = 0.55
+                p.inputs["Roughness"].default_value = 0.35
+            else:  # MDF / pintura de peca: fosco, leve variacao para nao parecer plastico
+                p.inputs["Roughness"].default_value = 0.5
                 p.inputs["Specular IOR Level"].default_value = 0.4
-                bevel(nt, p, 0.0015)
+                nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 400
+                rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs["To Min"].default_value = 0.42; rr.inputs["To Max"].default_value = 0.58
+                nt.links.new(nz.outputs[0], rr.inputs[0]); nt.links.new(rr.outputs[0], p.inputs["Roughness"])
             cache[k] = nm
         o.data.materials[i] = cache[k]
 
 # Construcao
-m = bpy.data.materials["Parede_AlgodaoEgipcio"]; nt = m.node_tree; p = nt.nodes["Principled BSDF"]
-p.inputs["Base Color"].default_value = (0.80, 0.76, 0.68, 1)  # tom aproximado de off-white quente; amostra de tinta pendente
-p.inputs["Roughness"].default_value = 0.9
-m = bpy.data.materials["Topo_parede"]; m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.85, 0.85, 0.85, 1)
-m = bpy.data.materials["Piso_vinilico"]; nt = m.node_tree; p = nt.nodes["Principled BSDF"]
+p = bpy.data.materials["Parede"].node_tree.nodes["Principled BSDF"]
+p.inputs["Base Color"].default_value = (0.80, 0.76, 0.68, 1)  # off-white quente aproximado (Algodao Egipcio; amostra pendente)
+p.inputs["Roughness"].default_value = 0.92
+ntp = bpy.data.materials["Parede"].node_tree  # textura leve de rolo de pintura
+nzp = ntp.nodes.new("ShaderNodeTexNoise"); nzp.inputs["Scale"].default_value = 350; nzp.inputs["Detail"].default_value = 8
+bpp = ntp.nodes.new("ShaderNodeBump"); bpp.inputs["Strength"].default_value = 0.04
+ntp.links.new(nzp.outputs[0], bpp.inputs["Height"]); ntp.links.new(bpp.outputs[0], p.inputs["Normal"])
+bpy.data.materials["Topo_parede"].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.85, 0.85, 0.85, 1)
+
+piso, nt, p = novo("Piso_vinilico")
 d = textura(nt, "laminate_floor_02_diff_2k.jpg", "sRGB", 0.45)
 hsv = nt.nodes.new("ShaderNodeHueSaturation"); hsv.inputs["Saturation"].default_value = 0.75; hsv.inputs["Value"].default_value = 1.15
 nt.links.new(d.outputs[0], hsv.inputs["Color"]); nt.links.new(hsv.outputs[0], p.inputs["Base Color"])
@@ -183,52 +257,297 @@ nt.links.new(r.outputs[0], mr.inputs[0]); nt.links.new(mr.outputs[0], p.inputs["
 nn = textura(nt, "laminate_floor_02_nor_gl_2k.jpg", "Non-Color", 0.45)
 nm_ = nt.nodes.new("ShaderNodeNormalMap"); nm_.inputs["Strength"].default_value = 0.5
 nt.links.new(nn.outputs[0], nm_.inputs["Color"]); nt.links.new(nm_.outputs[0], p.inputs["Normal"])
+for o in malhas():
+    if o.name.startswith("Vinilico_continuo"):
+        o.data.materials.clear(); o.data.materials.append(piso)
+me.materials[iF] = piso
+# piso do corte fica 1 mm abaixo do vinilico (evita disputa de superficie)
+bm = bmesh.new(); bm.from_mesh(me)
+vs = {v for f in bm.faces if f.material_index == iF for v in f.verts}
+for v in vs:
+    v.co.z -= 0.001 / max(pi.matrix_world.to_scale().z, 1e-9)
+bm.to_mesh(me); bm.free()
 
-# 5. Teto (2,55 m vigente no ESTADO_ATUAL) so para fechar a luz; a laje nao esta no CAD.
+
+# ---------------------------------------------------------------- 4. arestas e estofados
+def soldar(o):
+    """O GLB do FreeCAD traz cada face solta; sem soldar, o bevel nao arredonda as arestas."""
+    if o.data.users > 1:
+        o.data = o.data.copy()
+    bm_ = bmesh.new(); bm_.from_mesh(o.data)
+    bmesh.ops.remove_doubles(bm_, verts=bm_.verts, dist=1e-5)
+    bm_.to_mesh(o.data); bm_.free()
+
+
+def mod_bevel(o, largura, seg=3):
+    b = o.modifiers.new("Bevel", "BEVEL"); b.width = largura; b.segments = seg
+    b.limit_method = "ANGLE"; b.angle_limit = math.radians(40)
+    return b
+
+
+def macio(o, largura, rugas=0.003):
+    """Estofado: aresta arredondada + subdivisao + leve irregularidade."""
+    soldar(o)
+    b = mod_bevel(o, largura, 8); b.harden_normals = True; b.profile = 0.6
+    if rugas and False:
+        tx = bpy.data.textures.get("rugas") or bpy.data.textures.new("rugas", "CLOUDS")
+        tx.noise_scale = 0.12
+        dp = o.modifiers.new("Rugas", "DISPLACE"); dp.texture = tx; dp.strength = rugas; dp.mid_level = 0.5
+        dp.texture_coords = "GLOBAL"
+    for pg in o.data.polygons:
+        pg.use_smooth = True
+
+
+ESTOFADO = {"077": 0.02, "078": 0.0, "079": 0.045, "080": 0.045, "081": 0.05, "082": 0.04, "083": 0.04}
+for o in malhas():
+    if o.name.startswith("Sala_Sofa_Bonnie"):
+        k = re.search(r"_(\d{3})$", re.sub(r"\.\d{3}$", "", o.name)).group(1)
+        if ESTOFADO.get(k):
+            macio(o, ESTOFADO[k], 0.004 if k in ("079", "080", "081") else 0.002)
+    elif re.match(r"Almofada \d", o.name) or o.name.startswith("Sala_Encosto_do_banco"):
+        macio(o, 0.018, 0.002)
+
+# Tampo Berlin: no CAD e um plano (espessura desconhecida). Espessura visual de 25 mm para baixo, ilustrativa.
+tampo = obj("Berlin - superficie superior")
+sol_ = tampo.modifiers.new("EspessuraVisual", "SOLIDIFY"); sol_.thickness = 0.025
+sol_.offset = -1.0 if (tampo.matrix_world.to_3x3() @ tampo.data.polygons[0].normal).z > 0 else 1.0
+mod_bevel(tampo, 0.004, 3)
+
+# Demais pecas do CAD (caixas simples): aresta quebrada de 1,5-2,5 mm.
+for o in malhas():
+    if o is pi or o.name.startswith(("Vinilico", "Sala_Sofa_Bonnie", "Berlin - superficie")) or o.modifiers:
+        continue
+    if len(o.data.vertices) <= 600:
+        soldar(o)
+        a, b = bbox(o)
+        dmin = min(b - a)
+        if dmin > 0.006:
+            bv = mod_bevel(o, min(0.004 if "gabarito Lina" in o.name else 0.0025, dmin * 0.2), 3)
+            bv.harden_normals = True
+            for pg in o.data.polygons:
+                pg.use_smooth = True
+
+# ---------------------------------------------------------------- 5. teto, janela, cortina, tapete
 amin, amax = bbox(pi)
 bpy.ops.mesh.primitive_plane_add(size=1, location=((amin.x + amax.x) / 2, (amin.y + amax.y) / 2, 2.55))
 teto = bpy.context.active_object; teto.name = "Teto_ilustrativo"
 teto.scale = (amax.x - amin.x, amax.y - amin.y, 1)
-mt, nt, p = novo("Teto_branco"); p.inputs["Base Color"].default_value = (0.86, 0.86, 0.85, 1); p.inputs["Roughness"].default_value = 0.9
+mt, nt, p = novo("Teto_branco"); p.inputs["Base Color"].default_value = (0.86, 0.86, 0.85, 1); p.inputs["Roughness"].default_value = 0.92
 teto.data.materials.append(mt)
 
-# 6. Ceu e sol. Eixos do modelo: -Y aponta ~243 graus (janela da sala), +X ~153 graus (banheiro).
+
+def caixa(nome, x0, y0, z0, x1, y1, z1, mat, bev=0.0):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
+    o = bpy.context.active_object; o.name = nome; o.scale = (x1 - x0, y1 - y0, z1 - z0)
+    bpy.ops.object.transform_apply(scale=True)
+    o.data.materials.append(mat)
+    if bev:
+        mod_bevel(o, bev, 3)
+    return o
+
+
+jan = obj("Caixilho_Sala"); ja, jb = bbox(jan)
+alu = next(m for m in bpy.data.materials if m.name.startswith("aluminio_"))
+# Travessa central de janela de correr: ilustrativa (perfil real da esquadria nao especificado).
+xm = (ja.x + jb.x) / 2
+caixa("Janela_travessa_ilustrativa", xm - 0.02, ja.y + 0.03, ja.z + 0.02, xm + 0.02, jb.y - 0.03, jb.z - 0.02, alu, 0.003)
+
+# Cortina C2 Areia (aspecto linho), aberta e recolhida para o lado do sofa, na faixa de 7 cm do ensaio.
+Y_PAREDE = 1.85
+trilho_m, _, tp = novo("Trilho_branco"); tp.inputs["Base Color"].default_value = (0.85, 0.85, 0.84, 1); tp.inputs["Roughness"].default_value = 0.4
+caixa("Trilho_cortina_ilustrativo", 0.0, Y_PAREDE + 0.012, 2.525, jb.x + 0.30, Y_PAREDE + 0.032, 2.55, trilho_m, 0.002)
+linho = tecido_tex("Cortina_C2_areia", (0.80, 0.70, 0.56, 1), "rough_linen", 3.0, sheen=0.4, normal=0.5, translucido=0.25)
+bm = bmesh.new()
+LARG, ALT, NX, NZ = 0.58, 2.50, 120, 50
+onda, amp = 0.075, 0.018
+grid = []
+for iz in range(NZ + 1):
+    z = 0.015 + ALT * iz / NZ
+    linha = []
+    for ix in range(NX + 1):
+        x = 0.01 + LARG * ix / NX
+        y = Y_PAREDE + 0.035 + amp * math.sin(2 * math.pi * x / onda) * (0.85 + 0.15 * math.sin(z * 3.1 + x * 7))
+        linha.append(bm.verts.new((x, y, z)))
+    grid.append(linha)
+for iz in range(NZ):
+    for ix in range(NX):
+        bm.faces.new((grid[iz][ix], grid[iz][ix + 1], grid[iz + 1][ix + 1], grid[iz + 1][ix]))
+mc = bpy.data.meshes.new("Cortina"); bm.to_mesh(mc); bm.free()
+cort = bpy.data.objects.new("Cortina_C2_ilustrativa", mc); sc.collection.objects.link(cort)
+cort.data.materials.append(linho)
+sd = cort.modifiers.new("Esp", "SOLIDIFY"); sd.thickness = 0.0012
+for pg in mc.polygons:
+    pg.use_smooth = True
+
+# Tapete Almeidas 140x200 off-white, pelo baixo (escolha de 20/09/2026); implantacao ilustrativa, encaixe pendente.
+tap_m = tecido_tex("Tapete_offwhite", (0.66, 0.61, 0.52, 1), "polar_fleece", 4.0, sheen=0.9, normal=1.4)
+caixa("Tapete_ilustrativo", 0.75, 1.88, 0.0, 2.15, 3.88, 0.008, tap_m, 0.003)
+
+
+# ---------------------------------------------------------------- 6. decoracao ilustrativa (Poly Haven, CC0)
+def importar(nome, filtro=None):
+    antes = set(sc.objects)
+    g = glob.glob(os.path.join(MOD, nome, "*.gltf"))
+    if g:
+        bpy.ops.import_scene.gltf(filepath=g[0])
+    else:
+        with bpy.data.libraries.load(glob.glob(os.path.join(MOD, nome, "*.blend"))[0]) as (src, dst):
+            dst.objects = src.objects
+        for o in dst.objects:
+            if o and o.type == "MESH":
+                sc.collection.objects.link(o)
+    novos = [o for o in sc.objects if o not in antes]
+    for o in novos:
+        if o.type == "MESH" and filtro and not re.search(filtro, o.name):
+            bpy.data.objects.remove(o)
+    novos = [o for o in sc.objects if o not in antes and o.type in ("MESH", "EMPTY")]
+    raiz = bpy.data.objects.new(f"DECOR_{nome}", None); sc.collection.objects.link(raiz)
+    ms = [o for o in novos if o.type == "MESH"]
+    ps = [o.matrix_world @ Vector(c) for o in ms for c in o.bound_box]
+    cx = sum(p.x for p in ps) / len(ps); cy = sum(p.y for p in ps) / len(ps); z0 = min(p.z for p in ps)
+    for o in novos:
+        if o.parent is None:
+            mwo = o.matrix_world.copy()
+            o.parent = raiz
+            o.matrix_world = mwo
+    for o in novos:
+        if o.parent is raiz:
+            o.location -= Vector((cx, cy, z0))
+    return raiz
+
+
+def por(nome, local, rot_z=0.0, filtro=None, escala=1.0):
+    r = importar(nome, filtro)
+    r.location = local; r.rotation_euler = (0, 0, math.radians(rot_z)); r.scale = (escala,) * 3
+    return r
+
+
+sofa_assento_z = 0.51
+alm1 = tecido_tex("Almofada_linho_offwhite", (0.80, 0.76, 0.68, 1), "rough_linen", 4.0, sheen=0.6)
+alm2 = tecido_tex("Almofada_linho_terracota", (0.45, 0.20, 0.11, 1), "rough_linen", 4.0, sheen=0.6)
+for filtro, y, mat in ((r"pillow01", 2.45, alm1), (r"pillow02", 3.10, alm2)):
+    r_ = por("throw_pillows_01", (0.36, y + SOFA_DY, sofa_assento_z), 90, filtro)
+    for o in r_.children_recursive:
+        if o.type == "MESH":
+            o.data.materials.clear(); o.data.materials.append(mat)
+manta_m = tecido_tex("Manta_caramelo", (0.80, 0.46, 0.20, 1), "knitted_fleece", 5.0, sheen=0.7, normal=1.2)
+# Manta: simulacao de tecido caindo sobre o assento e a frente do sofa (forma natural, ilustrativa).
+bpy.ops.mesh.primitive_grid_add(x_subdivisions=60, y_subdivisions=32, size=1, location=(0.70, 3.28 + SOFA_DY, 0.70))
+manta = bpy.context.active_object; manta.name = "Manta_ilustrativa"
+manta.scale = (0.90, 0.40, 1); manta.rotation_euler = (0, 0, math.radians(6))
+bpy.ops.object.transform_apply(scale=True, rotation=True)
+manta.data.materials.append(manta_m)
+# Colisores proprios (caixas no mundo, fora do render): as malhas do GLB vem com escala herdada.
+colisores = []
+for o in [o for o in malhas() if o.name.startswith("Sala_Sofa_Bonnie")]:
+    a, b = bbox(o)
+    cx = caixa("COL_" + o.name, a.x, a.y, a.z, b.x, b.y, b.z, boucle)
+    cx.hide_render = True
+    cx.modifiers.new("Col", "COLLISION"); cx.collision.thickness_outer = 0.004; cx.collision.cloth_friction = 10
+    colisores.append(cx)
+chao = caixa("COL_piso", 0.0, 1.85, -0.05, 2.45, 5.6, 0.0, boucle); chao.hide_render = True
+chao.modifiers.new("Col", "COLLISION"); chao.collision.cloth_friction = 10; colisores.append(chao)
+cl_ = manta.modifiers.new("Cloth", "CLOTH"); cs = cl_.settings
+cs.quality = 8; cs.mass = 0.35; cs.tension_stiffness = 8; cs.compression_stiffness = 8; cs.bending_stiffness = 0.8
+cl_.collision_settings.distance_min = 0.004; cl_.collision_settings.friction = 80; cs.air_damping = 5; cl_.collision_settings.use_self_collision = False
+cl_.point_cache.frame_start = 1; cl_.point_cache.frame_end = 45
+for f in range(1, 46):
+    sc.frame_set(f)
+bpy.context.view_layer.objects.active = manta
+for o in sc.objects:
+    o.select_set(o is manta)
+bpy.ops.object.modifier_apply(modifier="Cloth")
+for o in colisores:
+    bpy.data.objects.remove(o)
+sc.frame_set(1)
+manta.modifiers.new("Esp", "SOLIDIFY").thickness = 0.009
+manta.modifiers.new("Sub", "SUBSURF").render_levels = 1
+for pg in manta.data.polygons:
+    pg.use_smooth = True
+por("potted_plant_01", (1.80, 2.20, 0.008), 20)
+por("ceramic_vase_03", (2.31, 2.08, 1.65))
+por("decorative_book_set_01", (2.31, 2.72, 1.65))
+por("standing_picture_frame_01", (2.30, 2.86, 0.35), 0)
+# Quadro ilustrativo 60x80: moldura preta fina, passe-partout e gravura abstrata em tons terrosos.
+yq, zq = 2.82 + SOFA_DY / 2, 1.55
+mold, _, mp_ = novo("Moldura_preta"); mp_.inputs["Base Color"].default_value = (0.02, 0.02, 0.02, 1); mp_.inputs["Roughness"].default_value = 0.4
+caixa("Quadro_moldura", 0.0, yq - 0.30, zq - 0.40, 0.025, yq + 0.30, zq + 0.40, mold, 0.002)
+pp, _, pp_ = novo("Passepartout"); pp_.inputs["Base Color"].default_value = (0.83, 0.81, 0.76, 1); pp_.inputs["Roughness"].default_value = 0.9
+caixa("Quadro_passepartout", 0.0, yq - 0.28, zq - 0.38, 0.027, yq + 0.28, zq + 0.38, pp)
+arte, nt_a, pa = novo("Gravura_abstrata"); pa.inputs["Roughness"].default_value = 0.8
+wv = nt_a.nodes.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 1.2; wv.inputs["Distortion"].default_value = 6
+wv.inputs["Detail"].default_value = 3; wv.wave_profile = "SIN"
+cr_ = nt_a.nodes.new("ShaderNodeValToRGB"); el = cr_.color_ramp.elements
+el[0].position = 0.25; el[0].color = (0.42, 0.20, 0.10, 1); el[1].position = 0.75; el[1].color = (0.78, 0.70, 0.58, 1)
+e2 = el.new(0.5); e2.color = (0.20, 0.26, 0.22, 1)
+nt_a.links.new(wv.outputs["Fac"], cr_.inputs[0]); nt_a.links.new(cr_.outputs[0], pa.inputs["Base Color"])
+caixa("Quadro_gravura", 0.0, yq - 0.20, zq - 0.28, 0.028, yq + 0.20, zq + 0.28, arte)
+tampo_a, tampo_b = bbox(tampo)
+cx_, cy_ = (tampo_a.x + tampo_b.x) / 2, (tampo_a.y + tampo_b.y) / 2
+por("wooden_bowl_01", (cx_, cy_, tampo_b.z))
+for i, (dx, dy) in enumerate([(-0.04, -0.02), (0.045, 0.0), (0.0, 0.045)]):
+    por("food_apple_01", (cx_ + dx, cy_ + dy, tampo_b.z + 0.02 + 0.02 * (i == 2)), 40 * i)
+
+# ---------------------------------------------------------------- 7. ceu, vista e sol
 w = bpy.data.worlds.new("Ceu"); sc.world = w
 nt = w.node_tree; bg = nt.nodes["Background"]
-env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(os.path.join(TEX, "kloofendal_48d_partly_cloudy_puresky_2k.hdr"))
-nt.links.new(env.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 0.6
+hdr = bpy.data.images.load(os.path.join(TEX, "homecoming_center_rooftop_4k.hdr"))
+env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = hdr
+tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping")
+nt.links.new(tc.outputs["Generated"], mp.inputs[0]); nt.links.new(mp.outputs[0], env.inputs[0])
+lp = nt.nodes.new("ShaderNodeLightPath")
+cl = nt.nodes.new("ShaderNodeMix"); cl.data_type = "RGBA"; cl.clamp_result = False
+mn = nt.nodes.new("ShaderNodeVectorMath"); mn.operation = "MINIMUM"; mn.inputs[1].default_value = (2.0, 2.0, 2.0)
+nt.links.new(env.outputs[0], mn.inputs[0])
+nt.links.new(lp.outputs["Is Camera Ray"], cl.inputs["Factor"])
+nt.links.new(mn.outputs[0], cl.inputs["A"]); nt.links.new(env.outputs[0], cl.inputs["B"])
+nt.links.new(cl.outputs["Result"], bg.inputs[0]); bg.inputs[1].default_value = 0.8
+
+# Sol do HDRI (pixel mais brilhante) -> direcao em coordenadas do Blender.
+W, H = hdr.size
+px = np.empty(W * H * 4, dtype=np.float32); hdr.pixels.foreach_get(px)
+lumv = px.reshape(H, W, 4)[:, :, :3] @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+iy, ix = np.unravel_index(int(np.argmax(lumv)), lumv.shape)
+u, v = (ix + 0.5) / W, (iy + 0.5) / H
+phi, el_hdr = (u - 0.5) * 2 * math.pi, (v - 0.5) * math.pi
+az_hdr = math.atan2(math.sin(phi), -math.cos(phi))  # angulo no plano XY do vetor (-cos(phi), sin(phi))
 
 
 def azimute(az_graus):
-    t = math.radians(az_graus - 63.0)
+    t = math.radians(az_graus - 63.0)  # -Y do modelo ~243 graus; +X ~153 graus
     return Vector((math.sin(t), math.cos(t), 0))
 
 
 SOL_AZ, SOL_EL = 250.0, 14.0  # fim de tarde de dezembro, ilustrativo
-dir_sol = azimute(SOL_AZ) * math.cos(math.radians(SOL_EL)) + Vector((0, 0, math.sin(math.radians(SOL_EL))))
-sol = bpy.data.lights.new("Sol", "SUN"); sol.energy = 6.0; sol.angle = math.radians(1.0)
-sol.color = (1.0, 0.86, 0.70)
+d_des = azimute(SOL_AZ)
+mp.inputs["Rotation"].default_value = (0, 0, az_hdr - math.atan2(d_des.y, d_des.x))
+print(f"HDRI sol: u={u:.3f} v={v:.3f} elev={math.degrees(el_hdr):.1f}")
+dir_sol = d_des * math.cos(math.radians(SOL_EL)) + Vector((0, 0, math.sin(math.radians(SOL_EL))))
+sol = bpy.data.lights.new("Sol", "SUN"); sol.energy = 6.0; sol.angle = math.radians(1.2)
+sol.color = (1.0, 0.85, 0.68)
 so = bpy.data.objects.new("Sol", sol); sc.collection.objects.link(so)
 so.rotation_euler = (-dir_sol).to_track_quat("-Z", "Y").to_euler()
 
-# Fita COB 3000 K atras do painel da TV (luz decorativa da sala).
 fita = bpy.data.lights.new("Fita_TV_3000K", "AREA"); fita.shape = "RECTANGLE"; fita.size = 1.0; fita.size_y = 0.02
 fita.energy = 25; fita.color = (1.0, 0.80, 0.58)
 fo = bpy.data.objects.new("Fita_TV_3000K", fita); sc.collection.objects.link(fo)
 fo.location = (2.40, 2.45, 1.60)  # sob a prateleira alta, lavando o painel para baixo
 
-# 7. Cameras de teste
+# ---------------------------------------------------------------- 8. cameras e render
 CAMS = {
-    "01_jantar_para_janela": ((2.30, 5.35, 1.40), (0.55, 2.10, 0.85), 16),
-    "02_janela_para_jantar": ((1.75, 2.00, 1.45), (0.80, 4.90, 0.80), 16),
-    "03_sofa_para_tv": ((0.30, 3.35, 1.15), (2.35, 2.40, 1.00), 20),
+    "01_jantar_para_janela": ((2.30, 5.35, 1.40), (0.55, 2.10, 0.85), 16, None),
+    "02_janela_para_jantar": ((2.00, 2.50, 1.45), (0.70, 4.90, 0.80), 16, None),
+    "03_sofa_para_tv": ((0.30, 3.45, 1.15), (2.35, 2.40, 1.00), 20, None),
+    "04_detalhe_sofa": ((1.55, 3.35, 0.78), (0.35, 2.60, 0.68), 50, 2.0),
 }
-for nome, (pos, alvo, mm) in CAMS.items():
+for nome, (pos, alvo, mm, fstop) in CAMS.items():
     cd = bpy.data.cameras.new(nome); cd.lens = mm; cd.sensor_width = 36; cd.clip_start = 0.05
     co = bpy.data.objects.new(nome, cd); sc.collection.objects.link(co)
     co.location = pos; co.rotation_euler = (Vector(alvo) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
+    if fstop:
+        cd.dof.use_dof = True; cd.dof.aperture_fstop = fstop
+        cd.dof.focus_distance = (Vector(alvo) - Vector(pos)).length
 
-# 8. Render
 sc.render.engine = "CYCLES"
 prefs = bpy.context.preferences.addons["cycles"].preferences
 prefs.compute_device_type = "OPTIX"; prefs.get_devices()
@@ -237,12 +556,14 @@ for dv in prefs.devices:
 sc.cycles.device = "GPU"
 sc.cycles.samples = 64 if MODO == "preview" else 512
 sc.cycles.use_denoising = True
-sc.cycles.max_bounces = 8; sc.cycles.transparent_max_bounces = 8
+sc.cycles.max_bounces = 10; sc.cycles.transparent_max_bounces = 12
 sc.render.resolution_x, sc.render.resolution_y = (960, 540) if MODO == "preview" else (1920, 1080)
 sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
 sc.view_settings.exposure = 1.0
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "Sala_R55.blend"))
 for nome in CAMS:
+    if SO_CAMS and nome not in SO_CAMS:
+        continue
     sc.camera = bpy.data.objects[nome]
     sc.render.filepath = os.path.join(OUT, f"{nome}_{MODO}.png")
     bpy.ops.render.render(write_still=True)

@@ -1,38 +1,50 @@
 # Render realista (vídeo do apartamento)
 
-Objetivo: vídeo fotorrealista do projeto R55, sem custo de ferramentas. Estado: **teste da sala feito em 04/12/2026** (três imagens 1080p), aguardando a opinião de Elias sobre o visual antes de câmeras em movimento.
+Objetivo: vídeo fotorrealista do projeto R55, sem custo de ferramentas. Estado em 04/12/2026: **sala com estofados arredondados, decoração, janela, cortina e tapete** (quatro imagens 1080p) e **primeira tomada em movimento** (T01, 6 s). Elias aprovou o rumo em 04/12/2026: “gostei, mas espero que os limites do teste no projeto final nao existam”.
 
 | O quê | Vigente |
 |---|---|
 | Motor | Blender 5.2.5 LTS portátil, Cycles + OptiX (RTX 4070), denoise; fora do repositório em `../ferramentas_locais/blender_dl/` |
-| Texturas | Poly Haven CC0: `laminate_floor_02` (vinílico), céu `kloofendal_48d_partly_cloudy_puresky`; em `../ferramentas_locais/texturas/` |
-| Geometria | GLB exportado do CAD vigente por [exportar_glb.FCMacro](exportar_glb.FCMacro), somente leitura; SHA do `.FCStd` igual antes/depois (04/12: `4a9026…216c`) |
-| Cena | [cena_sala.py](cena_sala.py): materiais, luz, teto e três câmeras da sala |
-| Tempo | ~30 s por quadro 1080p/512 amostras; prévia 960×540/64 amostras ~3 s |
+| Recursos grátis (CC0) | Poly Haven, em `../ferramentas_locais/texturas` e `modelos`: piso `laminate_floor_02`, linho `rough_linen`, tapete `polar_fleece`, manta `knitted_fleece`, vista `homecoming_center_rooftop`; modelos de plantas, almofadas, livros, vasos, porta-retrato, bowl e maçãs |
+| Geometria | GLB do CAD vigente por [exportar_glb.FCMacro](exportar_glb.FCMacro), somente leitura; SHA do `.FCStd` igual antes/depois (04/12: `4a9026…216c`) |
+| Cena | [cena_sala.py](cena_sala.py): materiais, estofados, decoração, luz, quatro câmeras fixas |
+| Movimento | [animar_sala.py](animar_sala.py): quadros PNG retomáveis + MP4 H.264 montado no próprio Blender |
+| Tempo | imagem 1080p/512 amostras ~0,5–1 min; quadro de vídeo 1080p/256 amostras ~15–30 s |
 
 ## Como rodar
 
 ```powershell
 & "$env:LOCALAPPDATA/Programs/FreeCAD-1.1.4/bin/freecad.exe" ferramentas/render/exportar_glb.FCMacro
-& "..\ferramentas_locais\blender_dl\blender-5.2.5-windows-x64\blender.exe" -b -P ferramentas/render/cena_sala.py -- "$env:TEMP\guedala_render\R55.glb" "..\ferramentas_locais\texturas" "$env:TEMP\guedala_render\sala" final
+$B = "..\ferramentas_locais\blender_dl\blender-5.2.5-windows-x64\blender.exe"
+& $B -b -P ferramentas/render/cena_sala.py -- "$env:TEMP\guedala_render\R55.glb" "..\ferramentas_locais" "$env:TEMP\guedala_render\sala" final
+& $B -b "$env:TEMP\guedala_render\sala\Sala_R55.blend" -P ferramentas/render/animar_sala.py -- "$env:TEMP\guedala_render\sala" final
 ```
 
-Saídas (`.glb`, `.blend`, PNG, vídeo) ficam fora do git. Só imagem ou vídeo aprovado por Elias entra no projeto (em `06_Entregas/` se for enviado).
+Saídas (`.glb`, `.blend`, PNG, MP4) ficam fora do git. Só imagem ou vídeo aprovado por Elias entra no projeto (em `06_Entregas/` se for enviado).
 
-## O que a cena faz
+## Do projeto × ilustrativo
 
-- Mantém as cores do CAD/site e troca só o sombreamento: MDF fosco com aresta suavizada, tecido nos estofados, granito com pontilhado, metal, vidro e espelho.
-- Piso: textura de madeira no sólido `Vinilico_continuo…`; paredes em off-white quente (tom aproximado de Algodão Egípcio, amostra pendente); teto plano a 2,55 m, só para fechar a luz (laje não modelada).
-- Remove do vídeo marcadores (Minifix, travas), gabaritos e reservas transparentes; remove cópias idênticas exportadas em dobro.
-- Luz: sol de fim de tarde de dezembro (azimute 250°, 14° de altura), **ilustrativo**. Eixos do modelo: −Y ≈ 243° (janela da sala), +X ≈ 153° (banheiro). Céu HDRI genérico; fita 3000 K sob a prateleira alta da TV.
-- O vidro deixa passar a sombra do sol (vidro fino); sem isso o Cycles bloqueia a luz direta.
+| Do projeto (CAD/decisões) | Ilustrativo (só no render) |
+|---|---|
+| Geometria R55 de paredes, piso, marcenaria, TV, mesa, cadeiras Lina e equipamentos | Arestas boleadas (1,5–4 mm) e estofados arredondados |
+| Cores do CAD/site: Arenza, Azul Petróleo, Bonnie bege-claro, Sauge | Bouclê procedural (a foto `wool_boucle` da Poly Haven é xadrez) |
+| Tapete Almeidas 140×200 off-white, pelo baixo, sem franja (20/09/2026) | Posição do tapete (x 0,75–2,15; y 1,88–3,88 m); encaixe pendente |
+| Cortina C2 Areia, aspecto linho, recolhida para o sofá, no ensaio de 7 cm de [Ajustes integrados](../../03_Ambientes/Sala_e_jantar/Ajustes_integrados.md): sofá avança 7 cm, cortina com envelope de 5 cm | Ondas do tecido, trilho, cenário **condicionado** à confecção/nicho reais; o CAD continua com o sofá na posição R55 |
+| Mesa Berlin: tampo a 79 cm | Espessura visual de 25 mm (no CAD o tampo é plano, espessura desconhecida) |
+| Janela: caixilho e vidro do CAD | Travessa central de correr e cor do alumínio |
+| Fita 3000 K da TV | Sol de fim de tarde de dezembro (azimute 250°, 14°), vista de cidade genérica; paredes em off-white aproximado de Algodão Egípcio |
+| — | Decoração: almofadas de linho, manta (simulação de tecido), planta, livros, vaso, porta-retrato, quadro abstrato, bowl com maçãs |
 
-## Limites
+Eixos do modelo: −Y ≈ 243° (janela da sala), +X ≈ 153° (banheiro). O vidro deixa passar a sombra do sol (vidro fino). Na iluminação, o sol de meio-dia do HDRI é cortado (valores acima de 2); a câmera vê a cidade inteira.
 
-Imagem ilustrativa do projeto nominal R55: não confirma medidas, produtos, tons por amostra nem a vista real do 8º andar. Pela janela da sala aparece a fachada da ala do escritório (geometria do corte). Sofá, mesa e equipamentos são os volumes simplificados do CAD; a decoração ainda não foi incluída.
+## Pendências e perguntas
+
+- Espessura real do tampo da Berlin (ficha do fabricante) para trocar os 25 mm visuais.
+- Luminária Jurerê da sala (escolhida) ainda não modelada: falta a altura do produto.
+- Lina, Bonnie e eletrodomésticos são os volumes do CAD, agora arredondados; modelos detalhados só se Elias quiser mais fidelidade aos produtos.
 
 ## Próximos passos
 
-1. Elias avalia o visual das três imagens.
-2. Decoração ilustrativa (almofadas, manta, plantas, livros, louça), marcada como não projeto.
-3. Câmeras em movimento (6–8 tomadas de 5–8 s) para os demais ambientes; prévia em EEVEE, final em Cycles; montagem no DaVinci Resolve.
+1. Elias avalia as quatro imagens e a tomada T01.
+2. Demais cômodos (cozinha, quarto, escritório, banheiro) com o mesmo padrão; 6–8 tomadas de 5–8 s.
+3. Montagem final com música e títulos (DaVinci Resolve grátis).
