@@ -48,7 +48,7 @@ for o in malhas():
 
 # Cadeiras Lina sao "gabarito Lina" no CAD e ficam; demais gabaritos/marcadores/reservas saem do video.
 OCULTAR = re.compile(r"Minifix|marcador|Trava T51|Reserva hidr|Vazio útil|Corpo carregado|reserva371|"
-                     r"Freio superior|Faixa de suporte|Contenção removível|Sapata - projecao", re.I)
+                     r"Freio superior|Faixa de suporte|Contenção removível|Sapata - projecao|Cozinha_Escorredor|Queen_futura", re.I)  # escorredor guardado no gabinete (Elias, 04/12/2026)
 VIDRO = re.compile(r"Folha_Vidro|vidro|Box_transparente|Espelho", re.I)
 
 
@@ -181,7 +181,7 @@ for o in malhas():
                 "espelho" if "Espelho" in o.name else
                 "aluminio" if o.name.startswith("Caixilho") else
                 "tela" if o.name.startswith("Sala_TV_") else
-                "tecido" if TECIDO.search(o.name) or "gabarito Lina" in o.name and lum(c) > 0.3 else
+                "tecido" if (TECIDO.search(o.name) and not re.search(r"porta|apoio|segundo|corpo", o.name)) or "gabarito Lina" in o.name and lum(c) > 0.3 else
                 "pedra" if PEDRA.search(o.name) and abs(c[0] - 0.73) < 0.05 else
                 "metal" if METAL.search(o.name) and "porta" not in o.name else
                 "preto" if lum(c) < 0.03 else "chapa")
@@ -621,6 +621,105 @@ for i_, (dx, dy) in enumerate([(0.0, 0.0), (0.035, 0.05)]):
     por("food_lime_01", (ccx + 0.27 + dx, ka.y + 0.03 + dy, pb_.z), 70 * i_)
 
 
+# ---------------------------------------------------------------- 6c. quarto
+# Cama atual: viuva com bau 128 x 188 x 64 cm (bau 42 com pes de 5 + colchao 22), no eixo da reserva queen e
+# encostada na cabeceira (03_Ambientes/Quarto/README.md; Elias, 29/10/2026). A queen do CAD e so reserva e sai do video.
+cab_a, cab_b = bbox(next(o for o in malhas() if o.name.startswith("Cabeceira estofada")))
+yc_cama = (cab_a.y + cab_b.y) / 2
+x1_cama = cab_a.x; x0_cama = x1_cama - 1.88; y0_cama, y1_cama = yc_cama - 0.64, yc_cama + 0.64
+bau_m = tecido_tex("Bau_linho_areia", (0.70, 0.63, 0.52, 1), "rough_linen", 3.0, sheen=0.5)
+bau = caixa("Cama_bau", x0_cama, y0_cama, 0.05, x1_cama, y1_cama, 0.42, bau_m); soldar(bau); mod_bevel(bau, 0.012, 4)
+pe_m, _, ppe = novo("Pe_cama"); ppe.inputs["Base Color"].default_value = (0.05, 0.04, 0.035, 1); ppe.inputs["Roughness"].default_value = 0.5
+for xx in (x0_cama + 0.06, x1_cama - 0.06):
+    for yy in (y0_cama + 0.06, y1_cama - 0.06):
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.022, depth=0.05, location=(xx, yy, 0.025), vertices=24)
+        bpy.context.active_object.data.materials.append(pe_m)
+lencol_m = tecido_tex("Lencol_offwhite", (0.86, 0.84, 0.80, 1), "rough_linen", 5.0, sheen=0.4)
+colchao = caixa("Colchao", x0_cama + 0.005, y0_cama + 0.005, 0.42, x1_cama - 0.005, y1_cama - 0.005, 0.64, lencol_m)
+macio(colchao, 0.05)
+# Travesseiros e almofada verde-oliva (roupa de cama off-white e bege, verde-oliva suave: README do quarto).
+for yy in (yc_cama - 0.31, yc_cama + 0.31):
+    tv_ = caixa("Travesseiro", x1_cama - 0.50, yy - 0.31, 0.62, x1_cama - 0.04, yy + 0.31, 0.84, lencol_m)
+    macio(tv_, 0.075)
+    sb_ = tv_.modifiers.new("Sub", "SUBSURF"); sb_.levels = sb_.render_levels = 1
+oliva = tecido_tex("Linho_oliva", (0.24, 0.29, 0.13, 1), "rough_linen", 4.0, sheen=0.6)
+r_ = por("throw_pillows_01", (x1_cama - 0.36, yc_cama, 0.70), 95, r"pillow01")
+for o_ in r_.children_recursive:
+    if o_.type == "MESH":
+        o_.data.materials.clear(); o_.data.materials.append(oliva)
+r_.rotation_euler = (0, math.radians(-18), math.radians(90))
+# Edredom: simulacao de tecido caindo sobre a cama (forma natural, ilustrativa).
+bpy.ops.mesh.primitive_grid_add(x_subdivisions=56, y_subdivisions=64, size=1,
+                                location=((x0_cama + x1_cama - 0.55) / 2 - 0.08, yc_cama, 0.80))
+edredom = bpy.context.active_object; edredom.name = "Edredom_ilustrativo"
+edredom.scale = (1.40, 1.80, 1); bpy.ops.object.transform_apply(scale=True)
+edredom.data.materials.append(tecido_tex("Edredom_bege", (0.70, 0.62, 0.50, 1), "rough_linen", 3.0, sheen=0.6))
+col_cama = caixa("COL_cama", x0_cama, y0_cama, 0.0, x1_cama, y1_cama, 0.645, bau_m); col_cama.hide_render = True
+col_cama.modifiers.new("Col", "COLLISION"); col_cama.collision.cloth_friction = 20
+col_piso = caixa("COL_piso_quarto", x0_cama - 0.6, y0_cama - 0.6, -0.05, x1_cama, y1_cama + 0.6, 0.0, bau_m); col_piso.hide_render = True
+col_piso.modifiers.new("Col", "COLLISION")
+cl_ = edredom.modifiers.new("Cloth", "CLOTH"); cs = cl_.settings
+cs.quality = 8; cs.mass = 0.5; cs.tension_stiffness = 12; cs.compression_stiffness = 12; cs.bending_stiffness = 2.0
+cl_.collision_settings.distance_min = 0.006; cl_.collision_settings.friction = 40; cs.air_damping = 3
+cl_.collision_settings.use_self_collision = False
+cl_.point_cache.frame_start = 1; cl_.point_cache.frame_end = 50
+for f in range(1, 51):
+    sc.frame_set(f)
+bpy.context.view_layer.objects.active = edredom
+for o in sc.objects:
+    o.select_set(o is edredom)
+bpy.ops.object.modifier_apply(modifier="Cloth")
+bpy.data.objects.remove(col_cama); bpy.data.objects.remove(col_piso)
+sc.frame_set(1)
+# Peseira de trico verde-oliva: segunda simulacao, caindo sobre o edredom ja assentado.
+bpy.ops.mesh.primitive_grid_add(x_subdivisions=16, y_subdivisions=60, size=1, location=(x0_cama + 0.32, yc_cama, 0.80))
+pes = bpy.context.active_object; pes.name = "Peseira_oliva"
+pes.scale = (0.42, 1.70, 1); bpy.ops.object.transform_apply(scale=True)
+pes.data.materials.append(tecido_tex("Peseira_trico_oliva", (0.27, 0.31, 0.15, 1), "knitted_fleece", 5.0, sheen=0.7, normal=1.2))
+edredom.modifiers.new("Col", "COLLISION"); edredom.collision.cloth_friction = 30; edredom.collision.thickness_outer = 0.015
+col_cama = caixa("COL_cama2", x0_cama, y0_cama, 0.0, x1_cama, y1_cama, 0.645, bau_m); col_cama.hide_render = True
+col_cama.modifiers.new("Col", "COLLISION")
+cl2 = pes.modifiers.new("Cloth", "CLOTH"); c2 = cl2.settings
+c2.quality = 8; c2.mass = 0.3; c2.tension_stiffness = 10; c2.compression_stiffness = 10; c2.bending_stiffness = 1.0
+cl2.collision_settings.distance_min = 0.005; cl2.collision_settings.friction = 60; c2.air_damping = 4
+cl2.point_cache.frame_start = 1; cl2.point_cache.frame_end = 40
+for f in range(1, 41):
+    sc.frame_set(f)
+bpy.context.view_layer.objects.active = pes
+for o in sc.objects:
+    o.select_set(o is pes)
+bpy.ops.object.modifier_apply(modifier="Cloth")
+edredom.modifiers.remove(edredom.modifiers["Col"]); bpy.data.objects.remove(col_cama)
+sc.frame_set(1)
+edredom.modifiers.new("Esp", "SOLIDIFY").thickness = 0.025
+edredom.modifiers.new("Sub", "SUBSURF").render_levels = 1
+for pg in edredom.data.polygons:
+    pg.use_smooth = True
+pes.modifiers.new("Esp", "SOLIDIFY").thickness = 0.010
+pes.modifiers.new("Sub", "SUBSURF").render_levels = 1
+for pg in pes.data.polygons:
+    pg.use_smooth = True
+
+# Luz do quarto: indireta sob o aereo da cabeceira (D04) e duas arandelas brancas direcionaveis (posicao ilustrativa).
+p04a, p04b = bbox(obj("P04_Base"))
+ind = bpy.data.lights.new("Indireta_cabeceira_3000K", "AREA"); ind.shape = "RECTANGLE"; ind.size = 0.012
+ind.size_y = p04b.y - p04a.y - 0.04; ind.energy = 20; ind.color = (1.0, 0.80, 0.58)
+indo = bpy.data.objects.new("Indireta_cabeceira_3000K", ind); sc.collection.objects.link(indo)
+indo.location = (p04b.x - 0.03, (p04a.y + p04b.y) / 2, p04a.z - 0.004)
+branco, _, pbr = novo("Arandela_branca"); pbr.inputs["Base Color"].default_value = (0.85, 0.85, 0.84, 1); pbr.inputs["Roughness"].default_value = 0.3
+parede_x = cab_b.x
+for yy in (cab_a.y - 0.10, cab_b.y + 0.10):
+    caixa("Arandela_base", parede_x - 0.015, yy - 0.04, 1.02, parede_x, yy + 0.04, 1.10, branco, 0.004)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.03, depth=0.10, location=(parede_x - 0.07, yy, 1.03), vertices=32,
+                                        rotation=(0, math.radians(60), 0))
+    bpy.context.active_object.data.materials.append(branco)
+    ar = bpy.data.lights.new("Arandela_3000K", "SPOT"); ar.energy = 4; ar.spot_size = math.radians(55); ar.color = (1.0, 0.80, 0.58)
+    ar.shadow_soft_size = 0.02
+    aro = bpy.data.objects.new("Arandela_3000K", ar); sc.collection.objects.link(aro)
+    aro.location = (parede_x - 0.10, yy, 1.01); aro.rotation_euler = (0, math.radians(-30), 0)
+por("potted_plant_02", (x1_cama - 0.12, y0_cama - 0.30, 0.0), 30, None, 0.8)
+
+
 # ---------------------------------------------------------------- 7. ceu, vista e sol
 w = bpy.data.worlds.new("Ceu"); sc.world = w
 nt = w.node_tree; bg = nt.nodes["Background"]
@@ -675,6 +774,9 @@ CAMS = {
     "11_cozinha_frontal": ((2.25, 5.05, 1.55), (2.20, 7.00, 1.15), 16, None),
     "12_cozinha_diagonal": ((3.40, 5.70, 1.45), (1.40, 6.80, 1.20), 18, None),
     "13_detalhe_pia": ((2.10, 6.05, 1.30), (2.75, 6.75, 0.95), 35, 2.8),
+    "21_quarto_entrada": ((4.30, 3.75, 1.55), (7.30, 2.20, 0.75), 16, None),
+    "22_quarto_janela": ((5.10, 1.12, 1.55), (7.20, 2.70, 0.80), 14, None),
+    "23_detalhe_cama": ((5.60, 3.05, 1.00), (7.10, 1.90, 0.65), 30, 2.8),
 }
 for nome, (pos, alvo, mm, fstop) in CAMS.items():
     cd = bpy.data.cameras.new(nome); cd.lens = mm; cd.sensor_width = 36; cd.clip_start = 0.05

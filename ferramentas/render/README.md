@@ -1,13 +1,13 @@
 # Render realista (vídeo do apartamento)
 
-Objetivo: vídeo fotorrealista do projeto R55, sem custo de ferramentas. Estado em 04/12/2026: **sala com estofados arredondados, decoração, janela, cortina e tapete** (quatro imagens 1080p), **primeira tomada em movimento** (T01, 6 s) e **cozinha** (três imagens 1080p). Elias aprovou o rumo em 04/12/2026: “gostei, mas espero que os limites do teste no projeto final nao existam”.
+Objetivo: vídeo fotorrealista do projeto R55, sem custo de ferramentas. Estado em 04/12/2026: **sala com estofados arredondados, decoração, janela, cortina e tapete** (quatro imagens 1080p), **primeira tomada em movimento** (T01, 6 s) **cozinha** sem o escorredor sobre a bancada (três imagens) e **quarto** (três imagens). Elias aprovou o rumo em 04/12/2026: “gostei, mas espero que os limites do teste no projeto final nao existam”.
 
 | O quê | Vigente |
 |---|---|
 | Motor | Blender 5.2.5 LTS portátil, Cycles + OptiX (RTX 4070), denoise; fora do repositório em `../ferramentas_locais/blender_dl/` |
 | Recursos grátis (CC0) | Poly Haven, em `../ferramentas_locais/texturas` e `modelos`: piso `laminate_floor_02`, linho `rough_linen`, tapete `polar_fleece`, manta `knitted_fleece`, vista `homecoming_center_rooftop`; modelos de suculenta pequena (`potted_plant_04`), almofadas, livros, vasos, porta-retrato, bowl, maçãs, panela esmaltada e limões |
 | Geometria | GLB do CAD vigente por [exportar_glb.FCMacro](exportar_glb.FCMacro), somente leitura; SHA do `.FCStd` igual antes/depois (04/12: `4a9026…216c`) |
-| Cena | [cena_apartamento.py](cena_apartamento.py): materiais, estofados, decoração, luz; câmeras 01–04 da sala e 11–13 da cozinha |
+| Cena | [cena_apartamento.py](cena_apartamento.py): materiais, estofados, decoração, luz; câmeras 01–04 da sala, 11–13 da cozinha e 21–23 do quarto |
 | Movimento | [animar_sala.py](animar_sala.py): quadros PNG retomáveis + MP4 H.264 montado no próprio Blender |
 | Tempo | imagem 1080p/512 amostras ~0,5–1 min; quadro de vídeo 1080p/256 amostras ~15–30 s |
 
@@ -34,7 +34,8 @@ Saídas (`.glb`, `.blend`, PNG, MP4) ficam fora do git. Só imagem ou vídeo apr
 | Janela: caixilho e vidro do CAD | Travessa central de correr e cor do alumínio |
 | TV 50" e soundbar na posição do CAD, afastadas 7–8 cm do painel | Braços e placa de aço grafite até o painel (suporte real a escolher) |
 | Fita 3000 K da TV | Sol de fim de tarde de dezembro (azimute 250°, 14°), vista de cidade genérica; paredes em off-white aproximado de Algodão Egípcio |
-| Cozinha: Arenza, Azul Petróleo, granito Branco Itaúnas com faixa de 10 cm, cuba Dora 40 por baixo da pedra (40 × 34 cm, 18,5 cm de fundo, R60, [ficha](../../03_Ambientes/Cozinha/Cuba_torneira_e_tabua.md)), KE4GC, plafon e fita COB 3000 K | Desenho de grelhas/queimadores do KE4GC, textura do granito, posição da fita sob o aéreo da pia e a prateleira do micro-ondas, potência das luzes |
+| Cozinha: Arenza, Azul Petróleo, granito Branco Itaúnas com faixa de 10 cm, cuba Dora 40 por baixo da pedra (40 × 34 cm, 18,5 cm de fundo, R60, [ficha](../../03_Ambientes/Cozinha/Cuba_torneira_e_tabua.md)), KE4GC, plafon e fita COB 3000 K; escorredor oculto (guardado no gabinete, Elias, 04/12/2026: “remove o escorredor de prato/copos de cima da bancada”) | Desenho de grelhas/queimadores do KE4GC, textura do granito, posição da fita sob o aéreo da pia e a prateleira do micro-ondas, potência das luzes |
+| Quarto: cama viúva 128 × 188 × 64 com baú, cabeceira estofada, roupeiro e aéreos do CAD; a queen futura fica oculta | Edredom e peseira (simulação de tecido), travesseiros, almofada oliva, arandelas brancas, fita 3000 K sob o aéreo da cabeceira, planta no canto |
 | — | Decoração: almofadas de linho, manta (simulação de tecido), suculenta pequena na prateleira alta da TV (Elias, 04/12/2026: “quero q ele seja bem pequeno”), livros, vaso, porta-retrato, quadro abstrato, bowl com maçãs; na cozinha, panela grafite, tábua de madeira e dois limões |
 
 Eixos do modelo: −Y ≈ 243° (janela da sala), +X ≈ 153° (banheiro). O vidro deixa passar a sombra do sol (vidro fino). Na iluminação, o sol de meio-dia do HDRI é cortado (valores acima de 2); a câmera vê a cidade inteira.
@@ -47,6 +48,6 @@ Eixos do modelo: −Y ≈ 243° (janela da sala), +X ≈ 153° (banheiro). O vid
 
 ## Próximos passos
 
-1. Elias avalia as imagens da sala e da cozinha e a tomada T01.
-2. Demais cômodos (quarto, escritório, banheiro) com o mesmo padrão; 6–8 tomadas de 5–8 s.
+1. Elias avalia as imagens da sala, cozinha e quarto e a tomada T01.
+2. Demais cômodos (escritório, banheiro) com o mesmo padrão; 6–8 tomadas de 5–8 s.
 3. Montagem final com música e títulos (DaVinci Resolve grátis).

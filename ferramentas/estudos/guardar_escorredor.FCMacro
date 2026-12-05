@@ -1,0 +1,45 @@
+# MEDIDAS: nao se aplica - so oculta o escorredor sobre a bancada; nenhuma cota nova
+"""GUI: candidato externo sem o escorredor sobre a bancada da cozinha.
+
+Pedido de Elias, 04/12/2026: "remove o escorredor de prato/copos de cima da bancada".
+O escorredor fica guardado seco no gabinete da pia (03_Ambientes/Cozinha/README.md); os objetos
+sobre a pedra (Z >= 900) sao ocultados, sem apagar geometria nem expressoes.
+Nao substitui o vigente nem atualiza base. GP_ESC_OUT e a pasta de saida, fora do repositorio.
+"""
+import FreeCAD as App, FreeCADGui as Gui, json, os, hashlib, traceback
+from pathlib import Path
+
+st = {}
+OUT = Path(os.environ.get("GP_ESC_OUT") or (Path(os.environ["TEMP"]) / "gp_esc_sem_saida"))
+try:
+    REPO = Path(__file__).resolve().parents[2]
+    REL = json.loads((REPO / "ferramentas/site/current_release.json").read_text(encoding="utf-8"))
+    SRC = REPO / REL["cadPath"]
+    OUT = OUT.resolve()
+    assert REPO not in OUT.parents and OUT != REPO, "saida fora do repositorio"
+    OUT.mkdir(parents=True, exist_ok=True)
+    CAND = OUT / "Guedala_Park_R55_sem_escorredor_candidato.FCStd"
+    st["sha_vigente_antes"] = hashlib.sha256(SRC.read_bytes()).hexdigest()
+    doc = App.openDocument(str(SRC)); Gui.updateGui()
+    ocultos = []
+    for o in doc.Objects:
+        if not o.Label.startswith("Cozinha_Escorredor") or not hasattr(o, "Shape") or not o.ViewObject:
+            continue
+        bb = o.Shape.BoundBox
+        if bb.isValid() and bb.ZMin >= 900 and o.ViewObject.Visibility:
+            o.ViewObject.Visibility = False
+            ocultos.append([o.Name, o.Label, round(bb.ZMin, 1)])
+    assert ocultos, "escorredor sobre a bancada nao encontrado"
+    st["ocultos"] = ocultos
+    doc.saveAs(str(CAND))
+    App.closeDocument(doc.Name)
+    st["candidato"] = str(CAND)
+except Exception:
+    st["erro"] = traceback.format_exc()
+try:
+    st["sha_vigente_depois"] = hashlib.sha256(SRC.read_bytes()).hexdigest()
+except Exception:
+    pass
+OUT.mkdir(parents=True, exist_ok=True)
+(OUT / "resultado_escorredor.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+Gui.getMainWindow().close()
