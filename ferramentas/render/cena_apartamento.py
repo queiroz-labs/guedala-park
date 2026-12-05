@@ -637,17 +637,11 @@ for xx in (x0_cama + 0.06, x1_cama - 0.06):
 lencol_m = tecido_tex("Lencol_offwhite", (0.86, 0.84, 0.80, 1), "rough_linen", 5.0, sheen=0.4)
 colchao = caixa("Colchao", x0_cama + 0.005, y0_cama + 0.005, 0.42, x1_cama - 0.005, y1_cama - 0.005, 0.64, lencol_m)
 macio(colchao, 0.05)
-# Travesseiros e almofada verde-oliva (roupa de cama off-white e bege, verde-oliva suave: README do quarto).
+# Travesseiros (roupa de cama off-white e bege: README do quarto). Sem almofada sobre a cama (Elias, 05/12/2026).
 for yy in (yc_cama - 0.31, yc_cama + 0.31):
     tv_ = caixa("Travesseiro", x1_cama - 0.50, yy - 0.31, 0.62, x1_cama - 0.04, yy + 0.31, 0.84, lencol_m)
     macio(tv_, 0.075)
     sb_ = tv_.modifiers.new("Sub", "SUBSURF"); sb_.levels = sb_.render_levels = 1
-oliva = tecido_tex("Linho_oliva", (0.24, 0.29, 0.13, 1), "rough_linen", 4.0, sheen=0.6)
-r_ = por("throw_pillows_01", (x1_cama - 0.36, yc_cama, 0.70), 95, r"pillow01")
-for o_ in r_.children_recursive:
-    if o_.type == "MESH":
-        o_.data.materials.clear(); o_.data.materials.append(oliva)
-r_.rotation_euler = (0, math.radians(-18), math.radians(90))
 # Edredom: simulacao de tecido caindo sobre a cama (forma natural, ilustrativa).
 bpy.ops.mesh.primitive_grid_add(x_subdivisions=56, y_subdivisions=64, size=1,
                                 location=((x0_cama + x1_cama - 0.55) / 2 - 0.08, yc_cama, 0.80))
@@ -717,7 +711,7 @@ for yy in (cab_a.y - 0.10, cab_b.y + 0.10):
     ar.shadow_soft_size = 0.02
     aro = bpy.data.objects.new("Arandela_3000K", ar); sc.collection.objects.link(aro)
     aro.location = (parede_x - 0.10, yy, 1.01); aro.rotation_euler = (0, math.radians(-30), 0)
-por("potted_plant_02", (x1_cama - 0.12, y0_cama - 0.30, 0.0), 30, None, 0.8)
+# Sem planta no quarto (Elias, 05/12/2026: "o vaso na quarto tbm").
 
 
 # ---------------------------------------------------------------- 7. ceu, vista e sol
