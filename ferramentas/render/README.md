@@ -1,6 +1,6 @@
 # Render realista (vídeo do apartamento)
 
-Objetivo: vídeo fotorrealista do projeto R55, sem custo de ferramentas. Estado em 04/12/2026: **sala com estofados arredondados, decoração, janela, cortina e tapete** (quatro imagens 1080p), **primeira tomada em movimento** (T01, 6 s) **cozinha** sem o escorredor sobre a bancada (três imagens), **quarto**, **escritório**, **banheiro** e **lavanderia** (três imagens cada). Elias aprovou o rumo em 04/12/2026: “gostei, mas espero que os limites do teste no projeto final nao existam”.
+Objetivo: vídeo fotorrealista do projeto R55, sem custo de ferramentas. Estado em 05/12/2026: **sala com estofados arredondados, decoração, janela, cortina e tapete** (quatro imagens 1080p), **seis tomadas em movimento** (T01–T06, 6 s cada, uma por cômodo, câmera nivelada), **cozinha** sem o escorredor sobre a bancada (três imagens), **quarto**, **escritório**, **banheiro** e **lavanderia** (três imagens cada). Elias aprovou o rumo em 04/12/2026: “gostei, mas espero que os limites do teste no projeto final nao existam”.
 
 | O quê | Vigente |
 |---|---|
@@ -8,7 +8,7 @@ Objetivo: vídeo fotorrealista do projeto R55, sem custo de ferramentas. Estado 
 | Recursos grátis (CC0) | Poly Haven, em `../ferramentas_locais/texturas` e `modelos`: piso `laminate_floor_02`, linho `rough_linen`, tapete `polar_fleece`, manta `knitted_fleece`, vista `homecoming_center_rooftop`; modelos de suculenta pequena (`potted_plant_04`), almofadas, livros, vasos, porta-retrato, bowl, maçãs, panela esmaltada e limões |
 | Geometria | GLB do CAD vigente por [exportar_glb.FCMacro](exportar_glb.FCMacro), somente leitura; SHA do `.FCStd` igual antes/depois (04/12: `4a9026…216c`) |
 | Cena | [cena_apartamento.py](cena_apartamento.py): materiais, estofados, decoração, luz; câmeras 01–04 da sala, 11–13 da cozinha, 21–23 do quarto, 31–33 do escritório, 41–43 do banheiro e 51–53 da lavanderia |
-| Movimento | [animar_sala.py](animar_sala.py): quadros PNG retomáveis + MP4 H.264 montado no próprio Blender |
+| Movimento | [animar_tomadas.py](animar_tomadas.py): tomadas T01–T06 (sala, cozinha, quarto, escritório, banheiro, lavanderia), quadros PNG retomáveis + MP4 H.264 montado no próprio Blender; câmera nivelada com deslocamento de lente (verticais retas); modo `teste` renderiza só o 1º e o último quadro |
 | Tempo | imagem 1080p/512 amostras ~0,5–1 min; quadro de vídeo 1080p/256 amostras ~15–30 s |
 
 ## Como rodar
@@ -17,7 +17,7 @@ Objetivo: vídeo fotorrealista do projeto R55, sem custo de ferramentas. Estado 
 & "$env:LOCALAPPDATA/Programs/FreeCAD-1.1.4/bin/freecad.exe" ferramentas/render/exportar_glb.FCMacro
 $B = "..\ferramentas_locais\blender_dl\blender-5.2.5-windows-x64\blender.exe"
 & $B -b -P ferramentas/render/cena_apartamento.py -- "$env:TEMP\guedala_render\R55.glb" "..\ferramentas_locais" "$env:TEMP\guedala_render\apto" final
-& $B -b "$env:TEMP\guedala_render\apto\Apartamento_R55.blend" -P ferramentas/render/animar_sala.py -- "$env:TEMP\guedala_render\apto" final
+& $B -b "$env:TEMP\guedala_render\apto\Apartamento_R55.blend" -P ferramentas/render/animar_tomadas.py -- "$env:TEMP\guedala_render\apto" final T02,T03
 ```
 
 Saídas (`.glb`, `.blend`, PNG, MP4) ficam fora do git. Só imagem ou vídeo aprovado por Elias entra no projeto (em `06_Entregas/` se for enviado).
@@ -51,6 +51,6 @@ Eixos do modelo: −Y ≈ 243° (janela da sala), +X ≈ 153° (banheiro). O vid
 
 ## Próximos passos
 
-1. Elias avalia as imagens da sala, cozinha e quarto e a tomada T01.
-2. Circulação e tomadas em movimento dos demais cômodos com o mesmo padrão; 6–8 tomadas de 5–8 s.
+1. Elias avalia as imagens dos cômodos e as tomadas T01–T06.
+2. Montagem do vídeo único (ordem dos cômodos, transições, trilha) a partir das tomadas T01–T06.
 3. Montagem final com música e títulos (DaVinci Resolve grátis).
