@@ -32,6 +32,7 @@ Saídas (`.glb`, `.blend`, PNG, MP4) ficam fora do git. Só imagem ou vídeo apr
 | Cortina C2 Areia, aspecto linho, recolhida para o sofá, no ensaio de 7 cm de [Ajustes integrados](../../03_Ambientes/Sala_e_jantar/Ajustes_integrados.md): sofá avança 7 cm, cortina com envelope de 5 cm | Ondas do tecido, trilho, cenário **condicionado** à confecção/nicho reais; o CAD continua com o sofá na posição R55 |
 | Mesa Berlin: tampo a 79 cm | Espessura visual de 25 mm (no CAD o tampo é plano, espessura desconhecida) |
 | Janela: caixilho e vidro do CAD | Travessa central de correr e cor do alumínio |
+| TV 50" e soundbar na posição do CAD, afastadas 7–8 cm do painel | Braços e placa de aço grafite até o painel (suporte real a escolher) |
 | Fita 3000 K da TV | Sol de fim de tarde de dezembro (azimute 250°, 14°), vista de cidade genérica; paredes em off-white aproximado de Algodão Egípcio |
 | Cozinha: Arenza, Azul Petróleo, granito Branco Itaúnas com faixa de 10 cm, cuba Dora 40 por baixo da pedra (40 × 34 cm, 18,5 cm de fundo, R60, [ficha](../../03_Ambientes/Cozinha/Cuba_torneira_e_tabua.md)), KE4GC, plafon e fita COB 3000 K | Desenho de grelhas/queimadores do KE4GC, textura do granito, posição da fita sob o aéreo da pia e a prateleira do micro-ondas, potência das luzes |
 | — | Decoração: almofadas de linho, manta (simulação de tecido), suculenta pequena na prateleira alta da TV (Elias, 04/12/2026: “quero q ele seja bem pequeno”), livros, vaso, porta-retrato, quadro abstrato, bowl com maçãs; na cozinha, panela grafite, tábua de madeira e dois limões |

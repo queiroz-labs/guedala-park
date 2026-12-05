@@ -475,7 +475,18 @@ for pg in manta.data.polygons:
 por("potted_plant_04", (2.31, 2.40, 1.65), 20)  # suculenta pequena na prateleira alta (Elias, 04/12/2026: "bem pequeno")
 por("ceramic_vase_03", (2.31, 2.08, 1.65))
 por("decorative_book_set_01", (2.31, 2.72, 1.65))
-por("standing_picture_frame_01", (2.30, 2.86, 0.35), 0)
+por("standing_picture_frame_01", (2.30, 2.86, 0.35), 180)  # frente para a sala
+# Suportes ilustrativos: TV e soundbar ficam afastadas do painel no CAD; bracos de aco grafite ate o painel.
+aco, _, pac = novo("Aco_grafite_suporte"); pac.inputs["Base Color"].default_value = (0.03, 0.03, 0.035, 1)
+pac.inputs["Metallic"].default_value = 0.8; pac.inputs["Roughness"].default_value = 0.4
+painel_x = bbox(obj("Sala_Painel_liso_da_TV"))[0].x
+for nome_, gap in (("Sala_TV_50", 0.0), ("Sala_Soundbar_futura", 0.0)):
+    ta, tb = bbox(obj(nome_))
+    zc, alt = ((ta.z + tb.z) / 2, 0.30) if "TV" in nome_ else (ta.z + 0.02, 0.04)
+    for yy in (ta.y + 0.30 * (tb.y - ta.y), ta.y + 0.70 * (tb.y - ta.y)):
+        caixa("Suporte_parede", tb.x - 0.005, yy - 0.015, zc - alt / 2, painel_x, yy + 0.015, zc + alt / 2, aco, 0.002)
+    if "TV" in nome_:  # placa VESA de ligacao entre os bracos
+        caixa("Suporte_parede", painel_x - 0.012, ta.y + 0.28 * (tb.y - ta.y), zc - 0.02, painel_x, ta.y + 0.72 * (tb.y - ta.y), zc + 0.02, aco, 0.002)
 # Quadro ilustrativo 60x80: moldura preta fina, passe-partout e gravura abstrata em tons terrosos.
 yq, zq = 2.82 + SOFA_DY / 2, 1.55
 mold, _, mp_ = novo("Moldura_preta"); mp_.inputs["Base Color"].default_value = (0.02, 0.02, 0.02, 1); mp_.inputs["Roughness"].default_value = 0.4
