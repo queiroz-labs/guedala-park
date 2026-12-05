@@ -798,6 +798,32 @@ bv_ = casca.modifiers.new("Bisel", "BEVEL"); bv_.width = 0.002; bv_.segments = 3
 bpy.ops.mesh.primitive_cylinder_add(radius=0.02, depth=0.002, location=(dcx, dcy + 0.05, da.z + 0.0145), vertices=48)
 bpy.context.active_object.name = "Valvula_cuba"; bpy.context.active_object.data.materials.append(plast)
 
+# ---------------------------------------------------------------- 6f. lavanderia
+# Tanque esculpido no Branco Itauinas (README da lavanderia): 38 x 35 cm internos, 20 cm uteis, no centro da reserva do CAD.
+tq = obj("Tanque externo"); ta_, tb_ = bbox(tq); tq.hide_render = tq.hide_viewport = True
+pedra_lav = obj("Lavanderia_Bancada_lavanderia_tanque_a_recortar"); la_, lb_ = bbox(pedra_lav)
+tcx, tcy = (ta_.x + tb_.x) / 2, (ta_.y + tb_.y) / 2
+corte_t = prisma_arredondado("Recorte_tanque", tcx, tcy, 0.38, 0.35, la_.z - 0.05, lb_.z + 0.05, 0.02)
+bo_t = pedra_lav.modifiers.new("Tanque", "BOOLEAN"); bo_t.operation = "DIFFERENCE"; bo_t.solver = "EXACT"; bo_t.object = corte_t
+corte_t.hide_render = corte_t.hide_viewport = True
+bacia = prisma_arredondado("Tanque_Itaunas", tcx, tcy, 0.38, 0.35, lb_.z - 0.20, lb_.z - 0.0005, 0.02, 0.015, aberto=True)
+bacia.data.materials.append(pedra_lav.data.materials[0])
+bpy.ops.mesh.primitive_cylinder_add(radius=0.025, depth=0.002, location=(tcx, tcy + 0.08, lb_.z - 0.199), vertices=48)
+bpy.context.active_object.name = "Ralo_tanque"; bpy.context.active_object.data.materials.append(plast)
+# Torneira Telca Flex preta (README): nao modelada no CAD; bica ilustrativa atras do tanque.
+ty_ = tb_.y + 0.06
+for nome_, loc_, dim_ in (("Torneira_tanque_corpo", (tcx, ty_, lb_.z + 0.15), (0.014, 0.014, 0.30)),
+                           ("Torneira_tanque_bica", (tcx, ty_ - 0.09, lb_.z + 0.295), (0.012, 0.18, 0.012))):
+    bpy.ops.mesh.primitive_cylinder_add(radius=dim_[0], depth=max(dim_[1:]), location=loc_, vertices=32,
+                                        rotation=(math.radians(90), 0, 0) if dim_[1] > dim_[2] else (0, 0, 0))
+    bpy.context.active_object.name = nome_; bpy.context.active_object.data.materials.append(plast)
+# Plafon Firefly 9608 3000 K no teto (posicao com o varal pendente; aqui fora do quadro do varal).
+pl_l = bpy.data.lights.new("Plafon_lavanderia_3000K", "AREA"); pl_l.shape = "SQUARE"; pl_l.size = 0.24
+pl_l.energy = 14; pl_l.color = (1.0, 0.80, 0.58)
+pll = bpy.data.objects.new("Plafon_lavanderia_3000K", pl_l); sc.collection.objects.link(pll)
+pll.location = (4.20, 6.40, 2.53)
+difusor_l = caixa("Plafon_lavanderia", 4.08, 6.28, 2.535, 4.32, 6.52, 2.55, emis, 0.004)
+
 # ---------------------------------------------------------------- 7. ceu, vista e sol
 w = bpy.data.worlds.new("Ceu"); sc.world = w
 nt = w.node_tree; bg = nt.nodes["Background"]
@@ -861,6 +887,9 @@ CAMS = {
     "41_banheiro_porta": ((3.22, 4.02, 1.62), (3.75, 5.25, 0.95), 12, None),
     "42_banheiro_pia_para_box": ((2.95, 4.40, 1.60), (4.60, 5.00, 1.00), 14, None),
     "43_detalhe_cuba": ((3.35, 4.45, 1.30), (3.06, 5.05, 0.92), 30, 2.8),
+    "51_lavanderia_da_cozinha": ((2.80, 5.60, 1.60), (4.40, 6.75, 0.95), 14, None),
+    "52_lavanderia_janela": ((4.65, 5.60, 1.60), (3.60, 6.80, 0.90), 14, None),
+    "53_detalhe_tanque": ((4.35, 5.95, 1.45), (4.58, 6.60, 0.90), 30, 2.8),
 }
 for nome, (pos, alvo, mm, fstop) in CAMS.items():
     cd = bpy.data.cameras.new(nome); cd.lens = mm; cd.sensor_width = 36; cd.clip_start = 0.05
