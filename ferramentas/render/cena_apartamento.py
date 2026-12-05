@@ -752,6 +752,52 @@ por("decorative_book_set_01", (2.74, 1.90, 1.95), 90)  # livros na prateleira al
 fto.location = (ta.x + 0.01, (ta.y + tb.y) / 2, (ta.z + tb.z) / 2); fto.rotation_euler = (0, math.radians(90), 0)  # emite para -X, lavando a parede
 
 
+# ---------------------------------------------------------------- 6e. banheiro
+# L02 (README do banheiro): teto 3000 K, espelho 4000 K (barras frontais do CAD) e indireta 3000 K sob o gabinete.
+luz4k, _, p4k = novo("Barra_espelho_4000K"); p4k.inputs["Base Color"].default_value = (0.95, 0.95, 0.95, 1)
+p4k.inputs["Emission Color"].default_value = (1.0, 0.90, 0.80, 1); p4k.inputs["Emission Strength"].default_value = 8.0
+for o in malhas():
+    if o.name.startswith("Banho_Luz_frontal_fixa"):
+        o.data.materials.clear(); o.data.materials.append(luz4k)
+        a_, b_ = bbox(o)
+        lb = bpy.data.lights.new("Espelho_4000K", "AREA"); lb.shape = "RECTANGLE"; lb.size = b_.x - a_.x; lb.size_y = 0.02
+        lb.energy = 6; lb.color = (1.0, 0.90, 0.80)
+        lbo = bpy.data.objects.new("Espelho_4000K", lb); sc.collection.objects.link(lbo)
+        lbo.location = ((a_.x + b_.x) / 2, a_.y - 0.01, (a_.z + b_.z) / 2); lbo.rotation_euler = (math.radians(-90), 0, 0)
+pl_b = bpy.data.lights.new("Teto_banheiro_3000K", "AREA"); pl_b.shape = "DISK"; pl_b.size = 0.20
+pl_b.energy = 8; pl_b.color = (1.0, 0.80, 0.58)
+plb = bpy.data.objects.new("Teto_banheiro_3000K", pl_b); sc.collection.objects.link(plb)
+plb.location = (3.45, 4.65, 2.27)
+ga, gb_ = bbox(obj("Base original preservada"))
+ig = bpy.data.lights.new("Indireta_gabinete_3000K", "AREA"); ig.shape = "RECTANGLE"; ig.size = gb_.x - ga.x - 0.04; ig.size_y = 0.012
+ig.energy = 5; ig.color = (1.0, 0.80, 0.58)
+igo = bpy.data.objects.new("Indireta_gabinete_3000K", ig); sc.collection.objects.link(igo)
+igo.location = ((ga.x + gb_.x) / 2, ga.y + 0.03, ga.z - 0.004)
+# Box Livo: o grupo do CAD traz o vidro (002), a parede Sauge do fundo (001), o piso do box (_158) e perfis/
+# chuveiro/registro/flexivel; so o painel e vidro, o resto recebe o material certo.
+mat_piso_b = obj("Porcelanato Travertino Reale Greige").data.materials[0]
+mat_sauge = obj("Sauge — parede da janela do box").data.materials[0]
+for o in malhas():
+    m_ = re.match(r"Banho_Box_transparente_Addra_Livo_Black_Matte(\d{3})?_\d+", o.name)
+    if not m_ or m_.group(1) == "002":
+        continue
+    o.data.materials.clear()
+    o.data.materials.append(mat_piso_b if m_.group(1) is None else mat_sauge if m_.group(1) == "001" else plast)
+# Cuba Deca Slim L.13040.17 (apoio, nominal 40 x 30 x 13,5 cm, README do banheiro): casca oca de loucas sobre a caixa do CAD.
+louca, _, plo_ = novo("Louca_branca"); plo_.inputs["Base Color"].default_value = (0.93, 0.93, 0.92, 1)
+plo_.inputs["Roughness"].default_value = 0.08; plo_.inputs["Coat Weight"].default_value = 0.4
+cdc = obj("Banho_Cuba_Deca_Slim"); da, db = bbox(cdc); cdc.hide_render = cdc.hide_viewport = True
+dcx, dcy = (da.x + db.x) / 2, (da.y + db.y) / 2
+casca = prisma_arredondado("Cuba_Deca_Slim", dcx, dcy, db.x - da.x, db.y - da.y, da.z, db.z, 0.012)
+miolo = prisma_arredondado("Cuba_Deca_miolo", dcx, dcy, db.x - da.x - 0.016, db.y - da.y - 0.016, da.z + 0.014, db.z + 0.02, 0.006, 0.02)
+bo_ = casca.modifiers.new("Oco", "BOOLEAN"); bo_.operation = "DIFFERENCE"; bo_.solver = "EXACT"; bo_.object = miolo
+bpy.context.view_layer.objects.active = casca; bpy.ops.object.modifier_apply(modifier="Oco")
+bpy.data.objects.remove(miolo)
+casca.data.materials.append(louca)
+bv_ = casca.modifiers.new("Bisel", "BEVEL"); bv_.width = 0.002; bv_.segments = 3; bv_.limit_method = "ANGLE"
+bpy.ops.mesh.primitive_cylinder_add(radius=0.02, depth=0.002, location=(dcx, dcy + 0.05, da.z + 0.0145), vertices=48)
+bpy.context.active_object.name = "Valvula_cuba"; bpy.context.active_object.data.materials.append(plast)
+
 # ---------------------------------------------------------------- 7. ceu, vista e sol
 w = bpy.data.worlds.new("Ceu"); sc.world = w
 nt = w.node_tree; bg = nt.nodes["Background"]
@@ -812,6 +858,9 @@ CAMS = {
     "31_escritorio_porta": ((2.85, 2.75, 1.55), (4.10, 0.30, 0.85), 14, None),
     "32_escritorio_sofa_para_tv": ((4.40, 2.55, 1.40), (2.85, 0.55, 0.95), 16, None),
     "33_detalhe_bancada": ((3.95, 1.30, 1.40), (3.55, 0.20, 0.95), 24, 4.0),
+    "41_banheiro_porta": ((3.22, 4.02, 1.62), (3.75, 5.25, 0.95), 12, None),
+    "42_banheiro_pia_para_box": ((2.95, 4.40, 1.60), (4.60, 5.00, 1.00), 14, None),
+    "43_detalhe_cuba": ((3.35, 4.45, 1.30), (3.06, 5.05, 0.92), 30, 2.8),
 }
 for nome, (pos, alvo, mm, fstop) in CAMS.items():
     cd = bpy.data.cameras.new(nome); cd.lens = mm; cd.sensor_width = 36; cd.clip_start = 0.05
