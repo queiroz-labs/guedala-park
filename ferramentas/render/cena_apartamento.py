@@ -140,7 +140,7 @@ def lum(c):
 
 
 TECIDO = re.compile(r"estof|Almofada|Cabeceira|Queen|Encosto|Assento|Daiane", re.I)
-PEDRA = re.compile(r"Bancada|Pedra|Itaunas|Itaúnas", re.I)
+PEDRA = re.compile(r"^(?!Escritorio).*(Bancada|Pedra|Itaunas|Itaúnas)", re.I)  # bancada do escritorio e Arenza
 METAL = re.compile(r"inox|Depurador|Lixeira|torneira|Arion|Ducha", re.I)
 
 def boucle_proc(nome, cor):
@@ -713,6 +713,44 @@ for yy in (cab_a.y - 0.10, cab_b.y + 0.10):
     aro.location = (parede_x - 0.10, yy, 1.01); aro.rotation_euler = (0, math.radians(-30), 0)
 # Sem planta no quarto (Elias, 05/12/2026: "o vaso na quarto tbm").
 
+# ---------------------------------------------------------------- 6d. escritorio
+# Sofa-cama Daiane suede cinza-claro (README do escritorio, 29/10/2026); cadeira Ercathe A01 mesh preta.
+suede = tecido_tex("Suede_cinza_claro", (0.20, 0.20, 0.21, 1), "rough_linen", 7.0, sheen=0.5, normal=0.3)
+mesh_p, nt_m, pm = novo("Mesh_preta"); pm.inputs["Base Color"].default_value = (0.012, 0.012, 0.013, 1)
+pm.inputs["Roughness"].default_value = 0.75; pm.inputs["Sheen Weight"].default_value = 0.08
+gm = nt_m.nodes.new("ShaderNodeTexWave"); gm.inputs["Scale"].default_value = 400; gm.wave_type = "BANDS"
+bm = nt_m.nodes.new("ShaderNodeBump"); bm.inputs["Strength"].default_value = 0.25
+nt_m.links.new(gm.outputs["Fac"], bm.inputs["Height"]); nt_m.links.new(bm.outputs[0], pm.inputs["Normal"])
+plast, _, pp_ = novo("Plastico_preto_acetinado"); pp_.inputs["Base Color"].default_value = (0.015, 0.015, 0.016, 1)
+pp_.inputs["Roughness"].default_value = 0.35
+tela_m, _, pt_ = novo("Tela_desligada"); pt_.inputs["Base Color"].default_value = (0.004, 0.005, 0.006, 1)
+pt_.inputs["Roughness"].default_value = 0.22; pt_.inputs["Coat Weight"].default_value = 0.15
+for o in malhas():
+    n = o.name
+    novo_m = (suede if "Sofa_cama_Daiane" in n else
+              mesh_p if n.startswith("Cadeira escrit") and "(tela)" in n else
+              plast if n.startswith("Cadeira escrit") else
+              tela_m if re.match(r"Escritorio_(Samsung|Notebook_dois_monitores_CH36[24])", n) else None)
+    if novo_m:
+        o.data.materials.clear(); o.data.materials.append(novo_m)
+# Luz: plafon geral 3000 K no centro do teto e fita sob o aereo P17 (README: indireta sob prateleiras, controles separados).
+ea, eb = bbox(obj("Escritorio_Bancada_de_trabalho_110")); p17a, p17b = bbox(obj("P17_Base"))
+pl_e = bpy.data.lights.new("Plafon_escritorio_3000K", "AREA"); pl_e.shape = "DISK"; pl_e.size = 0.30
+pl_e.energy = 9; pl_e.color = (1.0, 0.80, 0.58)
+ple = bpy.data.objects.new("Plafon_escritorio_3000K", pl_e); sc.collection.objects.link(ple)
+ple.location = ((ea.x + eb.x) / 2, 1.48, 2.45)
+fe = bpy.data.lights.new("Fita_aereo_escritorio", "AREA"); fe.shape = "RECTANGLE"; fe.size = 0.012
+fe.size_y = p17b.y - p17a.y - 0.04; fe.energy = 8; fe.color = (1.0, 0.80, 0.58)
+feo = bpy.data.objects.new("Fita_aereo_escritorio", fe); sc.collection.objects.link(feo)
+feo.location = (p17a.x + 0.03, (p17a.y + p17b.y) / 2, p17a.z - 0.004)
+# Indireta atras da TV (README: luz com cores); azul-petroleo discreto, ilustrativo.
+ta, tb = bbox(obj("Escritorio_Samsung_43_existente"))
+ft = bpy.data.lights.new("Indireta_TV_escritorio", "AREA"); ft.shape = "RECTANGLE"; ft.size = 0.02
+ft.size_y = tb.y - ta.y - 0.10; ft.energy = 10; ft.color = (0.35, 0.62, 0.70)
+fto = bpy.data.objects.new("Indireta_TV_escritorio", ft); sc.collection.objects.link(fto)
+por("decorative_book_set_01", (2.74, 1.90, 1.95), 90)  # livros na prateleira alta (ilustrativo)
+fto.location = (ta.x + 0.01, (ta.y + tb.y) / 2, (ta.z + tb.z) / 2); fto.rotation_euler = (0, math.radians(90), 0)  # emite para -X, lavando a parede
+
 
 # ---------------------------------------------------------------- 7. ceu, vista e sol
 w = bpy.data.worlds.new("Ceu"); sc.world = w
@@ -771,6 +809,9 @@ CAMS = {
     "21_quarto_entrada": ((4.30, 3.75, 1.55), (7.30, 2.20, 0.75), 16, None),
     "22_quarto_janela": ((5.10, 1.12, 1.55), (7.20, 2.70, 0.80), 14, None),
     "23_detalhe_cama": ((5.60, 3.05, 1.00), (7.10, 1.90, 0.65), 30, 2.8),
+    "31_escritorio_porta": ((2.85, 2.75, 1.55), (4.10, 0.30, 0.85), 14, None),
+    "32_escritorio_sofa_para_tv": ((4.40, 2.55, 1.40), (2.85, 0.55, 0.95), 16, None),
+    "33_detalhe_bancada": ((3.95, 1.30, 1.40), (3.55, 0.20, 0.95), 24, 4.0),
 }
 for nome, (pos, alvo, mm, fstop) in CAMS.items():
     cd = bpy.data.cameras.new(nome); cd.lens = mm; cd.sensor_width = 36; cd.clip_start = 0.05
