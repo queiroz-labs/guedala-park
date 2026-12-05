@@ -1,8 +1,9 @@
 # Modelo 3D (FreeCAD)
 
-## Vão acima do forno fechado — 04/12/2026
+## Cozinha — 04 e 05/12/2026
 
-Elias, 04/12/2026: “Aprovo”. `P07_Faixa_Fechamento_Forno`: Arenza 560 × 18 × 115 mm, Z572–687, entre contramarcos; fixação e ar do Fischer pendentes. [Macro](../ferramentas/estudos/fechar_vao_forno.FCMacro) · [relatório](Relatorio_mudanca.md).
+- Vão do forno fechado (Elias, 04/12/2026: “Aprovo”): `P07_Faixa_Fechamento_Forno`, Arenza 560 × 18 × 115 mm, Z572–687; fixação e ar do Fischer pendentes. [Macro](../ferramentas/estudos/fechar_vao_forno.FCMacro).
+- Escorredor oculto sobre a bancada, guardado no gabinete (Elias, 05/12/2026: “Aprovo”): `Peca150`/`Peca151`. [Macro](../ferramentas/estudos/guardar_escorredor.FCMacro) · [relatório](Relatorio_mudanca.md).
 
 ## Corrediças laterais vigentes — 02/11/2026
 

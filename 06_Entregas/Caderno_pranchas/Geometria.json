@@ -2,7 +2,7 @@
   "schema": 2,
   "units": "mm",
   "cad_path": "02_Modelo_3D/Guedala_Park_R55_Berlin.FCStd",
-  "cad_sha256": "2ef5b71f31b56a846bb39c0c87c6cf20cfdeac444bcdeeb93d025092771959d0",
+  "cad_sha256": "ba7fa33fde466f552557fe56eede1a560fca2350399fc3f3939090d3e4054c5c",
   "method": "Seleção ativa do visualizador relida no candidato GUI; paredes em corte Z1000 mm",
   "objects": [
     {
@@ -773,34 +773,6 @@
         4730.0,
         5805.0,
         30.0
-      ]
-    },
-    {
-      "id": "Peca150",
-      "label": "Cozinha_Escorredor_Tramontina_Mini_Plurale_grafite_150",
-      "room": "cozinha",
-      "module": null,
-      "box": [
-        1982.0,
-        6410.0,
-        920.0,
-        2260.0,
-        6609.0,
-        940.0
-      ]
-    },
-    {
-      "id": "Peca151",
-      "label": "Cozinha_Escorredor_Tramontina_Mini_Plurale_grafite001_151",
-      "room": "cozinha",
-      "module": null,
-      "box": [
-        1982.0,
-        6410.0,
-        940.0,
-        2260.0,
-        6430.0,
-        1046.0
       ]
     },
     {

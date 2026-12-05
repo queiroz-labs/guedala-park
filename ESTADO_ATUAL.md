@@ -16,7 +16,7 @@ Interiores/marcenaria: Cury Guedala Park III (Torre 2, final 06, 8º andar, 40,1
 
 | O quê | Versão | Abrir |
 |---|---|---|
-| Modelo 3D | R55: corrediças laterais, geladeira fechada; vão acima do forno fechado (Elias, 04/12/2026: “Aprovo”) | [Modelo](02_Modelo_3D/Guedala_Park_R55_Berlin.FCStd) · [Abertura segura](02_Modelo_3D/README.md) |
+| Modelo 3D | R55: corrediças laterais, geladeira fechada; vão do forno fechado e escorredor fora da bancada (Elias, 04 e 05/12/2026: “Aprovo”) | [Modelo](02_Modelo_3D/Guedala_Park_R55_Berlin.FCStd) · [Abertura segura](02_Modelo_3D/README.md) |
 | Triagem geométrica | 0 inválidas/1.449 próprias (25/10); 12 contêineres | [Triagem e critério](02_Modelo_3D/README.md#triagem-das-formas-inválidas--25102026) · [dados](02_Modelo_3D/Triagem_geometria.json) |
 | Fichas dos 20 móveis | R15 | [Fichas](06_Entregas/Fichas_fabricacao/index.html) · [Pendências](06_Entregas/Fichas_fabricacao/Pendencias.html) · [Levantamento](06_Entregas/Fichas_fabricacao/Levantamento.html) |
 | Estudos dos móveis | Cargas e suspensão: estudos nominais removidos (04/11); perguntas à oficina | [Perguntas](04_Moveis/Perguntas_para_oficina.md) · [Massas](04_Moveis/Quantitativos/README.md) |

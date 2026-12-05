@@ -1,29 +1,35 @@
 # Relatório de mudança do modelo
 
-Gerado por `verificar_modelo.py` em 04/12/2026 23:46. Revisão `R55`. SHA256 `4a9026956aa4` → `2ef5b71f31b5`.
+Gerado por `verificar_modelo.py` em 05/12/2026 00:47. Revisão `R55`. SHA256 `2ef5b71f31b5` → `ba7fa33fde46`.
 
-**Aprovação de Elias:** Elias, 04/12/2026: “Aprovo” — faixa Arenza de fechamento entre o forno e a grelha superior (P07_Faixa_Fechamento_Forno)
+**Aprovação de Elias:** Elias, 05/12/2026: “Aprovo” — escorredor oculto sobre a bancada da cozinha, guardado no gabinete (Peca150, Peca151)
 
 ## Resumo
 
 | | Base anterior | Agora |
 |---|---:|---:|
-| Objetos | 6221 | 6222 |
+| Objetos | 6222 | 6222 |
 | Expressões | 8279 | 8279 |
-| Formas ativas | 1207 | 1208 |
+| Formas ativas | 1208 | 1206 |
 | Peças com geometria própria inválida | 0 | 0 |
 | Contêineres com forma montada inválida (informativo) | 10 | 10 |
 | Cenários de movimento | 106 | 106 |
 
-## Objetos novos (1)
-
-- `P07_Faixa_Fechamento_Forno` P07 — faixa frontal entre o forno e a grelha
-
 ## Geometria alterada (3)
 
-- `Modulo006`: volume 34615562.539 → 35774757.878 mm³
-- `Moveis`: volume 1379308707.799 → 1380467907.961 mm³
-- `P07`: volume 34615562.539 → 35774757.878 mm³
+- `Ambiente_cozinha`: volume 248277330.0 → 246581530.0 mm³
+- `ApartamentoR34`: volume 16767903527.229 → 16766917295.912 mm³
+- `Elementos_Cozinha`: volume 248277330.0 → 246581530.0 mm³
+
+## Aparência alterada (2)
+
+- `Peca150`: cor 2E2D28 → 2E2D28, transparência 0 → 0%
+- `Peca151`: cor 2E2D28 → 2E2D28, transparência 0 → 0%
+
+## Visibilidade alterada (2)
+
+- `Peca150`: visível → oculto
+- `Peca151`: visível → oculto
 
 ## Como usar
 

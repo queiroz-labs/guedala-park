@@ -34,7 +34,7 @@ O antigo `Fechamento/README.md` foi consolidado aqui. Comparações de aparelhos
 - **Altura da pedra: 92 cm** (cozinha e lavanderia). Elias, 31/10/2026, nesta conversa: escolheu "92 cm", entre 92, 90 e 85 cm; coerente com a regra ergonômica de ~metade da altura do usuário + 5 cm (1,75 m → ~92 cm). Não há norma que fixe a altura de bancada em cozinha residencial; a NBR 9050 (75–85 cm) vale só para superfícies acessíveis. Espessura (2 cm de ensaio), forno, cooktop e torneira seguem pendentes de conferência.
 - **Pedra e parede:** Branco Itaúnas, faixa de 10 cm na parede até a lavanderia, borda reta com arestas suavizadas. Acima, pintura **Algodão Egípcio fosco** (também na lavanderia).
 - **Barra discreta** para o pano em uso perto da pia (aprovada se for discreta); panos limpos em caixa no C3.
-- **Escorredor:** Tramontina Mini Plurale Grafite 61537000 (27,8 × 19,9 × 12,6), usado junto à cuba e guardado seco no gabinete da pia.
+- **Escorredor:** Tramontina Mini Plurale Grafite 61537000 (27,8 × 19,9 × 12,6), usado junto à cuba e guardado seco no gabinete da pia; no modelo e no render fica fora da bancada (Elias, 05/12/2026: “Aprovo”).
 
 ## Gavetas e gabinetes inferiores
 
