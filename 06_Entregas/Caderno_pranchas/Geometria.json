@@ -2,7 +2,7 @@
   "schema": 2,
   "units": "mm",
   "cad_path": "02_Modelo_3D/Guedala_Park_R55_Berlin.FCStd",
-  "cad_sha256": "4a9026956aa4557a2fa392f4c02c308f93eabb3bbda6d7bd3ddd927777cd216c",
+  "cad_sha256": "2ef5b71f31b56a846bb39c0c87c6cf20cfdeac444bcdeeb93d025092771959d0",
   "method": "Seleção ativa do visualizador relida no candidato GUI; paredes em corte Z1000 mm",
   "objects": [
     {
@@ -15347,6 +15347,20 @@
         4680.0,
         347.0,
         639.0
+      ]
+    },
+    {
+      "id": "P07_Faixa_Fechamento_Forno",
+      "label": "P07 — faixa frontal entre o forno e a grelha",
+      "room": "cozinha",
+      "module": "P07",
+      "box": [
+        2946.5,
+        6390.0,
+        572.0,
+        3506.5,
+        6408.0,
+        687.0
       ]
     },
     {

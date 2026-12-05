@@ -1,5 +1,9 @@
 # Modelo 3D (FreeCAD)
 
+## Vão acima do forno fechado — 04/12/2026
+
+Elias, 04/12/2026: “Aprovo”. `P07_Faixa_Fechamento_Forno`: Arenza 560 × 18 × 115 mm, Z572–687, entre contramarcos; fixação e ar do Fischer pendentes. [Macro](../ferramentas/estudos/fechar_vao_forno.FCMacro) · [relatório](Relatorio_mudanca.md).
+
 ## Corrediças laterais vigentes — 02/11/2026
 
 Elias, 02/11/2026: “sim, aprovo esse candidato como oficial, com as corrediças laterais e a geladeira fechada. atualiza o site tbm”.
@@ -25,7 +29,7 @@ Elias, 02/11/2026, nesta conversa: “aprovo deixa como documento principal”, 
 - Porta B `FrenteSimplesR001` e faixa fixa `FaixaQuinaBR04`: Arenza em todas as faces; P17: lateral externa marfim, fundo/tampo internos Branco TX.
 - Verificação do candidato: 106 cenários existentes e 26 testes adicionais de posições, retorno, persianas e fixos; nenhuma colisão nova na comparação completa. Testes adicionais não demonstram limite mecânico real nem substituem conferência no produto.
 
-Fontes oficiais: [PE12G](https://loja.electrolux.com.br/pe12g-pe12g-purif-agua-pelt-bivolt/p), [RI9252](https://www.philips.com.br/c-p/RI9252_91/essential-airfryer), [ME23P](https://loja.electrolux.com.br/micro-ondas-electrolux-preto-23l-efficient-me23p/p), [LG](https://www.lg.com/br/lavanderia/lava-e-seca/cv5012pc4/). Dimensões e reservas: [conferência](../03_Ambientes/Equipamentos/Conferencia_127V_e_folgas.md). Cores: [regra por chapa](../ferramentas/site/fabrication/Decisao_acabamentos_R13.md).
+Fontes oficiais e dimensões: [conferência](../03_Ambientes/Equipamentos/Conferencia_127V_e_folgas.md). Cores: [regra por chapa](../ferramentas/site/fabrication/Decisao_acabamentos_R13.md).
 
 ## Revisão do arquiteto
 
@@ -49,9 +53,7 @@ Oficial: `-Vigente`.
 
 Elias, 31/10/2026: nível Z0/**2570 mm nominal** e vãos `Part::Cut`, hoje no R55. Partida: candidato piso/rodapé da base atual; pisos/54 rodapés preservados. Histórico: projeto nominal agora 2550/2300 mm; verde separado.
 
-Envelopes históricos anteriores às portas atuais: consultar o histórico Git. Medidas vigentes e limites estão no topo e no relatório.
-
-Construção anterior de nível/vãos preservada no histórico Git; portas e alturas correntes constam no relatório.
+Histórico de envelopes, nível e vãos: Git; medidas vigentes no topo e no relatório.
 
 ## Esquadrias no estudo
 

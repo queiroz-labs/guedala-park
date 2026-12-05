@@ -1,0 +1,65 @@
+# MEDIDAS: oficial - cotas do proprio R55: topo Fischer Z570, regua da grelha Z687, contramarcos/abertura 560, faixa P07 Y6390-6408
+"""GUI: candidato externo com o vao frontal entre o forno e a grelha superior fechado (P07).
+
+Pedido de Elias, 04/12/2026: "deveria ser fechado" / "fecha o R55".
+Peca nova: faixa Arenza 560 x 18 x 115 mm, Z572-687, entre os contramarcos (X2946,5-3506,5),
+no plano da faixa acima da grelha (Y6390-6408). 2 mm acima do envelope do forno: nao toca o forno
+nem o curso de retirada; nao cobre a grelha superior.
+Nao substitui o vigente nem atualiza base. GP_FORNO_OUT e obrigatorio (pasta fora do repositorio).
+Rodar pela GUI com GP_FORNO_OUT (se o caminho com espaco falhar, chamar por um lancador com exec e __file__).
+"""
+import FreeCAD as App, FreeCADGui as Gui, json, os, hashlib, traceback
+from pathlib import Path
+
+st = {}
+OUT = Path(os.environ.get("GP_FORNO_OUT") or (Path(os.environ["TEMP"]) / "gp_forno_sem_saida"))
+try:
+    REPO = Path(__file__).resolve().parents[2]
+    REL = json.loads((REPO / "ferramentas/site/current_release.json").read_text(encoding="utf-8"))
+    SRC = REPO / REL["cadPath"]
+    OUT = OUT.resolve()
+    assert REPO not in OUT.parents and OUT != REPO, "saida fora do repositorio"
+    OUT.mkdir(parents=True, exist_ok=True)
+    CAND = OUT / "Guedala_Park_R55_vao_forno_candidato.FCStd"
+    st["sha_vigente_antes"] = hashlib.sha256(SRC.read_bytes()).hexdigest()
+    doc = App.openDocument(str(SRC)); Gui.updateGui()
+    mod = doc.getObject("Modulo006"); ref = doc.getObject("P07_Faixa_Superior_Forno")
+    assert mod and ref and not doc.getObject("P07_Faixa_Fechamento_Forno")
+    ce, cd = doc.getObject("ContramarcoEsquerdoR31"), doc.getObject("ContramarcoDireitoR31")
+    x0, x1 = ce.Shape.BoundBox.XMax, cd.Shape.BoundBox.XMin  # locais do Modulo006: -573,5 e -13,5
+    z_forno = doc.getObject("FischerInfinityR31").Shape.BoundBox.ZMax  # 570 (global = local em Z)
+    z_regua = doc.getObject("ReguaSuperiorBaixaR31").Shape.BoundBox.ZMin  # 687
+    assert abs(x1 - x0 - 560) < 0.01 and abs(z_forno - 570) < 0.01 and abs(z_regua - 687) < 0.01
+    nova = doc.addObject("Part::Box", "P07_Faixa_Fechamento_Forno")
+    nova.Label = "P07 — faixa frontal entre o forno e a grelha"
+    nova.Length, nova.Width = x1 - x0, ref.Width
+    nova.Height = z_regua - (z_forno + 2)
+    nova.Placement = App.Placement(App.Vector(x0, ref.Placement.Base.y, z_forno + 2), App.Rotation())
+    mod.addObject(nova)
+    for pr in ("MaterialReferencia", "ShapeMaterial"):
+        if hasattr(ref, pr):
+            if pr not in nova.PropertiesList:
+                nova.addProperty(ref.getTypeIdOfProperty(pr), pr, ref.getGroupOfProperty(pr))
+            setattr(nova, pr, getattr(ref, pr))
+    if not hasattr(nova, "Observacao"):
+        nova.addProperty("App::PropertyString", "Observacao", ref.getGroupOfProperty("Observacao") or "Base")
+    nova.Observacao = ("Fechamento frontal acima do forno, pedido de Elias 04/12/2026. Nominal; fixacao, "
+                       "retirada frontal e saida de ar propria do Fischer (manual p.6) a conferir.")
+    doc.recompute()
+    nova.ViewObject.ShapeAppearance = ref.ViewObject.ShapeAppearance
+    nova.ViewObject.Visibility = True
+    gb = nova.Shape.BoundBox
+    st["nova_global"] = [round(v, 2) for v in (gb.XMin, gb.YMin, gb.ZMin, gb.XMax, gb.YMax, gb.ZMax)]
+    st["valida"] = nova.Shape.isValid()
+    doc.saveAs(str(CAND))
+    App.closeDocument(doc.Name)
+    st["candidato"] = str(CAND)
+except Exception:
+    st["erro"] = traceback.format_exc()
+try:
+    st["sha_vigente_depois"] = hashlib.sha256(SRC.read_bytes()).hexdigest()
+except Exception:
+    pass
+OUT.mkdir(parents=True, exist_ok=True)
+(OUT / "resultado_vao_forno.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+Gui.getMainWindow().close()
