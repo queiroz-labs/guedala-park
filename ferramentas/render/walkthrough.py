@@ -16,6 +16,7 @@ OUT, MODO = argv[0], (argv[1] if len(argv) > 1 else "teste")
 AMOSTRAS = int(argv[2]) if len(argv) > 2 else 96
 sc = bpy.context.scene
 FPS = 24
+GIRO_MAX = 1.0  # graus de giro borrados por quadro, no maximo
 
 # (segundo, posicao da camera, alvo, lente mm)
 CHAVES = [
@@ -75,14 +76,52 @@ cd = bpy.data.cameras.new("Walkthrough"); cd.sensor_width = 36; cd.clip_start = 
 cam = bpy.data.objects.new("Walkthrough", cd); sc.collection.objects.link(cam); sc.camera = cam
 
 
+def _guinada_bruta(t):
+    pos, alvo, _ = hermite(min(max(t, 0), DUR))
+    return math.atan2(alvo.y - pos.y, alvo.x - pos.x)
+
+
+def _dif(a, b):
+    return (b - a + math.pi) % (2 * math.pi) - math.pi
+
+
+# Viradas em que o alvo passa perto da camera e o giro dispara (ate 35 graus por quadro): nesses trechos a direcao
+# do olhar e reinterpolada no angulo, de ponta a ponta, com a mesma velocidade de giro nas emendas.
+VIRADAS = [(3.5, 7.0), (17.5, 21.0), (47.5, 51.0), (57.8, 60.0)]
+_VIR = []
+for ta, tb in VIRADAS:
+    passos = int((tb - ta) * 96)
+    giro = sum(_dif(_guinada_bruta(ta + (tb - ta) * i / passos), _guinada_bruta(ta + (tb - ta) * (i + 1) / passos))
+               for i in range(passos))
+    e = 1 / 96
+    m0 = _dif(_guinada_bruta(ta - e), _guinada_bruta(ta + e)) / (2 * e) * (tb - ta)
+    m1 = _dif(_guinada_bruta(tb - e), _guinada_bruta(tb + e)) / (2 * e) * (tb - ta)
+    _VIR.append((ta, tb, _guinada_bruta(ta), giro, m0, m1))
+
+
+def guinada(t):
+    for ta, tb, y0, giro, m0, m1 in _VIR:
+        if ta < t < tb:
+            u = (t - ta) / (tb - ta)
+            return y0 + (u**3 - 2*u**2 + u) * m0 + (-2*u**3 + 3*u**2) * giro + (u**3 - u**2) * m1
+    return _guinada_bruta(t)
+
+
 def posicionar(f, anterior=None):
     pos, alvo, lente = hermite(f / FPS)
-    d = alvo - pos; h = Vector((d.x, d.y, 0))
+    d = alvo - pos; hl = Vector((d.x, d.y, 0)).length; g = guinada(f / FPS)
+    h = Vector((math.cos(g) * hl, math.sin(g) * hl, 0))
     q = h.to_track_quat("-Z", "Y")
     cam.location = pos; cam.rotation_euler = q.to_euler("XYZ", anterior) if anterior else q.to_euler()
-    cd.lens = lente; cd.shift_y = max(-0.3, min(0.3, lente * (d.z / h.length) / 36))
-    cd.dof.focus_distance = max(0.5, h.length)
+    cd.lens = lente; cd.shift_y = max(-0.3, min(0.3, lente * (d.z / hl) / 36))
+    cd.dof.focus_distance = max(0.5, hl)
     return pos
+
+
+def obturador(f, limite=GIRO_MAX):
+    """Obturador de 180 graus, encurtado nos giros rapidos: o borrao fica em ate `limite` graus por quadro."""
+    g = abs(math.degrees((guinada((f + 0.5) / FPS) - guinada((f - 0.5) / FPS) + math.pi) % (2 * math.pi) - math.pi))
+    return 0.5 if g * 0.5 <= limite else limite / g
 
 
 def chavear():
@@ -93,6 +132,10 @@ def chavear():
         for alvo_, campo in ((cam, "location"), (cam, "rotation_euler"), (cd, "lens"), (cd, "shift_y"), (cd.dof, "focus_distance")):
             alvo_.keyframe_insert(campo, frame=f)
 
+
+if MODO == "giro":  # lista os quadros com obturador encurtado (giros rapidos)
+    print("GIRO", [f for f in range(N) if obturador(f) < 0.5], flush=True)
+    sys.exit(0)
 
 if MODO == "folga":
     # Distancia horizontal da camera a qualquer superficie (paredes, portas, moveis), a cada 1/4 s.
@@ -143,10 +186,14 @@ sc.render.resolution_percentage = 100
 sc.render.image_settings.file_format = "PNG"
 pasta = os.path.join(OUT, f"walkthrough_{MODO}"); os.makedirs(pasta, exist_ok=True)
 quadros = range(0, N, FPS * 2) if MODO == "teste" else range(N)
+if os.environ.get("WALK_QUADROS"):  # ex.: "84-168:12,420-504:12" para conferir so um trecho
+    quadros = [f for p in os.environ["WALK_QUADROS"].split(",") for a, b, k in [p.replace(":", "-").split("-")]
+               for f in range(int(a), int(b) + 1, int(k))]
 for f in quadros:
     png = os.path.join(pasta, f"{f:04d}.png")
     if os.path.exists(png) and os.path.getsize(png) > 1000:
         continue
+    sc.render.motion_blur_shutter = obturador(f)
     sc.frame_set(f)
     sc.render.filepath = png
     bpy.ops.render.render(write_still=True)
