@@ -344,16 +344,17 @@ for o in malhas():
     o.data.shade_smooth()
     o.data.set_sharp_from_angle(angle=math.radians(35))
 
-# Azul Petroleo Guararapes (aereos da cozinha): cor media da amostra do fabricante, sRGB 55/58/62
-# (guararapes.com.br/produto/azul-petroleo, imagem do padrao, lida em 06/12/2026; textura Matt superfosca).
-# O CAD traz um azul-esverdeado aproximado (linear 0.022/0.070/0.082) que no render saia turquesa.
-PETROLEO = tuple(((c / 255 + 0.055) / 1.055) ** 2.4 for c in (55, 58, 62)) + (1.0,)
+# Azul Petroleo dos aereos da cozinha: tom do projeto #294b51 (paleta R15 do site, material "petrol"; o mesmo do CAD).
+# Elias, 06/12/2026: "acerte o tom definido no projeto". Sob a luz 3000 K a cor do CAD saia verde-turquesa; a cor
+# base abaixo foi calibrada no Blender para o render sair ~sRGB 55/98/106 (matiz de #294b51), fosco Matt.
+PETROLEO = (0.0043, 0.0254, 0.0449, 1.0)
 for m in bpy.data.materials:
     pb = m.node_tree.nodes.get("Principled BSDF") if m.node_tree else None
     if pb and not pb.inputs["Base Color"].is_linked:
         c = pb.inputs["Base Color"].default_value
         if abs(c[0] - 0.022) < 0.004 and abs(c[1] - 0.070) < 0.004 and abs(c[2] - 0.082) < 0.004:
-            pb.inputs["Base Color"].default_value = PETROLEO; pb.inputs["Roughness"].default_value = 0.8
+            pb.inputs["Base Color"].default_value = PETROLEO; pb.inputs["Roughness"].default_value = 0.85
+            pb.inputs["Specular IOR Level"].default_value = 0.08
             print("PETROLEO", m.name)
 
 # ---------------------------------------------------------------- 4b. polimento das pecas "caixote" do CAD
