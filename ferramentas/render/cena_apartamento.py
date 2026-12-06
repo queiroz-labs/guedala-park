@@ -344,6 +344,18 @@ for o in malhas():
     o.data.shade_smooth()
     o.data.set_sharp_from_angle(angle=math.radians(35))
 
+# Azul Petroleo Guararapes (aereos da cozinha): cor media da amostra do fabricante, sRGB 55/58/62
+# (guararapes.com.br/produto/azul-petroleo, imagem do padrao, lida em 06/12/2026; textura Matt superfosca).
+# O CAD traz um azul-esverdeado aproximado (linear 0.022/0.070/0.082) que no render saia turquesa.
+PETROLEO = tuple(((c / 255 + 0.055) / 1.055) ** 2.4 for c in (55, 58, 62)) + (1.0,)
+for m in bpy.data.materials:
+    pb = m.node_tree.nodes.get("Principled BSDF") if m.node_tree else None
+    if pb and not pb.inputs["Base Color"].is_linked:
+        c = pb.inputs["Base Color"].default_value
+        if abs(c[0] - 0.022) < 0.004 and abs(c[1] - 0.070) < 0.004 and abs(c[2] - 0.082) < 0.004:
+            pb.inputs["Base Color"].default_value = PETROLEO; pb.inputs["Roughness"].default_value = 0.8
+            print("PETROLEO", m.name)
+
 # ---------------------------------------------------------------- 4b. polimento das pecas "caixote" do CAD
 # No CAD, cadeira, sofa-cama, torneiras e mangueiras sao caixas de referencia. No video ficam arredondadas, no
 # mesmo volume e posicao (ilustrativo; o CAD nao muda).
@@ -510,7 +522,9 @@ def por(nome, local, rot_z=0.0, filtro=None, escala=1.0):
 
 
 # O conjunto de livros e uma fileira de 2,5 m com 87 volumes; so os 7 primeiros (0,24 m) cabem na prateleira.
-LIVROS = r"cover0[1-7](\.\d{3})?$"
+# Sem o catalogo de 32 cm (cover03): na sala atravessava a fileira de livros; no escritorio, deitado no sentido
+# da profundidade (35 cm), passava 5 cm da borda e parecia flutuar.
+LIVROS = r"^book_.*cover0[1-7](\.\d{3})?$"
 sofa_assento_z = 0.51
 alm1 = tecido_tex("Almofada_linho_offwhite", (0.80, 0.76, 0.68, 1), "rough_linen", 4.0, sheen=0.6)
 alm2 = tecido_tex("Almofada_linho_terracota", (0.45, 0.20, 0.11, 1), "rough_linen", 4.0, sheen=0.6)

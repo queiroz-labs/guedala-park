@@ -16,7 +16,8 @@ OUT, MODO = argv[0], (argv[1] if len(argv) > 1 else "teste")
 AMOSTRAS = int(argv[2]) if len(argv) > 2 else 96
 sc = bpy.context.scene
 FPS = 24
-GIRO_MAX = 1.0  # graus de giro borrados por quadro, no maximo
+OBTURADOR = 0.25  # fracao do quadro com o obturador aberto (90 graus; Elias, 06/12/2026: "reduza um pouco mais o borrão")
+GIRO_MAX = 0.5  # graus de giro borrados por quadro, no maximo
 
 # (segundo, posicao da camera, alvo, lente mm)
 CHAVES = [
@@ -119,9 +120,9 @@ def posicionar(f, anterior=None):
 
 
 def obturador(f, limite=GIRO_MAX):
-    """Obturador de 180 graus, encurtado nos giros rapidos: o borrao fica em ate `limite` graus por quadro."""
+    """Obturador de 90 graus, encurtado nos giros rapidos: o borrao fica em ate `limite` graus por quadro."""
     g = abs(math.degrees((guinada((f + 0.5) / FPS) - guinada((f - 0.5) / FPS) + math.pi) % (2 * math.pi) - math.pi))
-    return 0.5 if g * 0.5 <= limite else limite / g
+    return OBTURADOR if g * OBTURADOR <= limite else limite / g
 
 
 def chavear():
@@ -134,7 +135,7 @@ def chavear():
 
 
 if MODO == "giro":  # lista os quadros com obturador encurtado (giros rapidos)
-    print("GIRO", [f for f in range(N) if obturador(f) < 0.5], flush=True)
+    print("GIRO", [f for f in range(N) if obturador(f) < OBTURADOR], flush=True)
     sys.exit(0)
 
 if MODO == "folga":
@@ -175,8 +176,8 @@ for dv in prefs.devices:
 sc.cycles.device = "GPU"
 sc.render.fps = FPS
 sc.render.use_persistent_data = True  # nao reconstroi a cena a cada quadro
-# Como uma camera de verdade: obturador de 180 graus e profundidade de campo leve (f/6.3, foco no alvo).
-sc.render.use_motion_blur = MODO == "final"; sc.render.motion_blur_shutter = 0.5
+# Como uma camera de verdade: obturador de 90 graus e profundidade de campo leve (f/6.3, foco no alvo).
+sc.render.use_motion_blur = MODO == "final"; sc.render.motion_blur_shutter = OBTURADOR
 cd.dof.use_dof = True; cd.dof.aperture_fstop = 6.3
 chavear()
 sc.cycles.use_adaptive_sampling = True
