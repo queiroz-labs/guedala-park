@@ -25,7 +25,7 @@ Portas e vãos originais mantidos (12/09). Portas de correr, recuo e porta camar
 
 ## Cabeceira
 
-Estofada lisa em dois painéis, sem capitonê ou ripado, tecido **E2 Suede Areia** (24/10, mesmo do banco da sala). Os apoios de celular/óculos foram **retirados** (22/10). [Cabeceira e armário superior](Cabeceira_e_armario_superior.md).
+Estofada lisa em dois painéis, sem capitonê ou ripado, tecido **E2 Suede Areia** (24/10, mesmo do banco da sala). Apoios de celular/óculos **de volta** (Elias, 06/12/2026, aprovou no relatório do modelo): dois, 20 × 15 cm, chapa 18 mm Arenza, cantos da frente arredondados, presos na parede da cabeceira ao lado da cabeceira estofada (lado da janela y 1000–1200; lado do guarda-roupa y 2800–3000), avançando 15 cm; topo a 69 cm, 5 cm acima do colchão de 64 cm. Fixação e carga pendentes (oficina). Substitui a retirada de 22/10. [Cabeceira e armário superior](Cabeceira_e_armario_superior.md).
 
 ## Iluminação e tecidos
 

@@ -1,0 +1,36 @@
+# MEDIDAS: Elias 06/12/2026 (20 x 15 cm, na cabeceira para fora, topo 5 cm acima do colchao de 64 cm); posicoes da parede e da cabeceira do CAD
+import FreeCAD as App, FreeCADGui as Gui, Part, json, traceback, os, tempfile
+from FreeCAD import Vector
+log = {}
+try:
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "02_Modelo_3D", "Guedala_Park_R55_Berlin.FCStd")
+    d = App.openDocument(p)
+    grupo = d.getObject("Elementos_Quarto")
+    ref = [o for o in d.Objects if o.Label.startswith("Cabeceira porta 1") and "frente" in o.Label][0]
+    log["ref"] = ref.Label
+    LARG, PROF, ESP, TOPO, R = 200.0, 150.0, 18.0, 690.0, 20.0
+    for nome, rotulo, y0 in (("ApoioCama_Janela", "Apoio celular/oculos - lado da janela - 20x15 cm - proposta (Elias 06/12/2026)", 1000.0),
+                             ("ApoioCama_Armario", "Apoio celular/oculos - lado do guarda-roupa - 20x15 cm - proposta (Elias 06/12/2026)", 2800.0)):
+        if d.getObject(nome):
+            d.removeObject(nome)
+        caixa = Part.makeBox(PROF, LARG, ESP, Vector(7400.0 - PROF, y0, TOPO - ESP))
+        frente = [e for e in caixa.Edges if abs(e.Vertexes[0].X - (7400.0 - PROF)) < 1e-6 and abs(e.Vertexes[1].X - (7400.0 - PROF)) < 1e-6
+                  and abs(e.Vertexes[0].Z - e.Vertexes[1].Z) > 1]
+        forma = caixa.makeFillet(R, frente)
+        o = d.addObject("Part::Feature", nome); o.Label = rotulo; o.Shape = forma
+        grupo.addObject(o)
+        vo, vr = o.ViewObject, ref.ViewObject
+        try:
+            vo.ShapeAppearance = vr.ShapeAppearance
+        except Exception:
+            vo.ShapeColor = vr.ShapeColor
+        b = o.Shape.BoundBox
+        log[nome] = [round(b.XMin), round(b.YMin), round(b.ZMin), round(b.XMax), round(b.YMax), round(b.ZMax), round(o.Shape.Volume), o.Shape.isValid()]
+    d.recompute()
+    d.save()
+    log["ok"] = True
+except Exception:
+    log["erro"] = traceback.format_exc()
+open(r"C:\Users\Elias\AppData\Local\Temp\claude\s\032858149025\scratchpad\apoios_log.json", "w").write(json.dumps(log, indent=1))
+App.closeDocument(d.Name) if "d" in dir() else None
+Gui.getMainWindow().close()

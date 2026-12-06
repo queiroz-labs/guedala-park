@@ -2,7 +2,7 @@
   "schema": 2,
   "units": "mm",
   "cad_path": "02_Modelo_3D/Guedala_Park_R55_Berlin.FCStd",
-  "cad_sha256": "ba7fa33fde466f552557fe56eede1a560fca2350399fc3f3939090d3e4054c5c",
+  "cad_sha256": "096ca4879e9fe97eef644b7834f3989a8fe34d4fac125e4ab5b6680b7994563e",
   "method": "Seleção ativa do visualizador relida no candidato GUI; paredes em corte Z1000 mm",
   "objects": [
     {

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "unidade": "mm",
-  "cad_sha256": "ba7fa33fde466f552557fe56eede1a560fca2350399fc3f3939090d3e4054c5c",
+  "cad_sha256": "096ca4879e9fe97eef644b7834f3989a8fe34d4fac125e4ab5b6680b7994563e",
   "exportacao": "06_Entregas/Caderno_pranchas/Geometria.json",
   "referencial": "X espelhado pela PR-EIXO-X nominal; Y da planta; Z vertical",
   "alvos": {

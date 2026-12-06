@@ -1,9 +1,10 @@
 # Modelo 3D (FreeCAD)
 
-## Cozinha — 04 e 05/12/2026
+## Alterações recentes — 04 a 06/12/2026
 
-- Vão do forno fechado (Elias, 04/12/2026: “Aprovo”): `P07_Faixa_Fechamento_Forno`, Arenza 560 × 18 × 115 mm, Z572–687; fixação e ar do Fischer pendentes. [Macro](../ferramentas/estudos/fechar_vao_forno.FCMacro).
-- Escorredor oculto sobre a bancada, guardado no gabinete (Elias, 05/12/2026: “Aprovo”): `Peca150`/`Peca151`. [Macro](../ferramentas/estudos/guardar_escorredor.FCMacro) · [relatório](Relatorio_mudanca.md).
+- Forno (Elias, 04/12: “Aprovo”): `P07_Faixa_Fechamento_Forno`, Arenza 560 × 18 × 115, Z572–687; fixação e ar pendentes. [Macro](../ferramentas/estudos/fechar_vao_forno.FCMacro)
+- Escorredor oculto, guardado no gabinete (Elias, 05/12: “Aprovo”): `Peca150`/`Peca151`. [Macro](../ferramentas/estudos/guardar_escorredor.FCMacro)
+- Apoios celular/óculos (Elias, 06/12/2026, aprovou no [relatório](Relatorio_mudanca.md)): `ApoioCama_Janela`/`_Armario`, Arenza 200 × 150 × 18, frente R20, X7250–7400, topo Z690; fixação pendente. [Macro](../ferramentas/estudos/apoios_cama.FCMacro)
 
 ## Corrediças laterais vigentes — 02/11/2026
 

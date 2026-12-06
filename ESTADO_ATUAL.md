@@ -29,7 +29,7 @@ Interiores/marcenaria: Cury Guedala Park III (Torre 2, final 06, 8º andar, 40,1
 | Cronograma | R00; escopo 29/10: 29 nós/7 marcos; faltam prazos, sem probabilidades | [Rede e limites de compra](05_Orcamento_e_cronograma/README.md) |
 | Pranchas A3 | R02: 20 folhas; 1:50/1:25; R55; alturas2,55/2,30m | [Caderno de pranchas](06_Entregas/Caderno_pranchas/index.html) · [PDF R02](06_Entregas/Caderno_pranchas/Guedala_Park_Pranchas_R02.pdf) |
 | Site/pacote do montador | R55/R32; Geometria atual; medidas internas e foco animado; Obra em Mais; pub. autorizada: Elias,02/11/26, “ok, pode publicar” | [Site online](https://queiroz-labs.github.io/guedala-park/) · [gerador](ferramentas/site/README.md) · [entregas](06_Entregas/README.md) |
-| Vídeo realista | sala v2, cozinha v2, quarto, escritório, banheiro e lavanderia v1; tomadas T01–T06; walkthrough 73,5 s | [Render](ferramentas/render/README.md) |
+| Vídeo realista | sala v2, cozinha v2, quarto, escritório, banheiro e lavanderia v1; tomadas T01–T06; walkthrough 83,7 s | [Render](ferramentas/render/README.md) |
 
 Planta R23 publicada: Elias,26/10/2026, "Sim, autorizo comitt push". Lixeiras: [encaixe](03_Ambientes/Cozinha/Encaixe_lixeiras.md) +7/+6 cm, LIX=A (Elias27/10/2026, “A”), nominal na R53/site; testar pedal/tampa, passagem, varal e destino da Loop. ZIP não comprova compatibilização nem ensaios.
 
@@ -59,7 +59,7 @@ Planta R23 publicada: Elias,26/10/2026, "Sim, autorizo comitt push". Lixeiras: [
 
 - **Cores:** Branco TX em peças internas separadas; Arenza na cozinha, lavanderia, escritório e quarto; Azul Petróleo nos aéreos da cozinha; off-white e bege foscos; Granito Branco Itaúnas; piso vinílico Olmo.
 - **Sala:** Philips 50PUG8100/78 e TAB4000 (29/10); TCL só reserva. Sofá Bonnie; Berlin com três cadeiras; banco com duas tampas, piano e articuladores com trava (protótipo pendente).
-- **Quarto:** roupeiro 65 cm, portas de correr; viúva com baú 128×188×64 atual (29/10), queen futura. Geral smart, Alexa/celular (Elias, 26/10/2026: “quero q seja possivel conecta-las na alexa e celular”); D03-B Elgin 48D18WSRWIFI só no quarto (Elias 27/10/2026); comando físico específico ainda pendente. D04-A: cabeceira/face inferior acessível, implantação pendente.
+- **Quarto:** roupeiro 65 cm, portas de correr; viúva com baú 128×188×64 atual (29/10), queen futura. Geral smart, Alexa/celular (Elias, 26/10/2026); D03-B Elgin 48D18WSRWIFI só no quarto (Elias 27/10/2026); comando físico específico ainda pendente. D04-A: cabeceira/face inferior acessível, implantação pendente. 2 apoios celular/óculos 20×15 cm na cabeceira (Elias, 06/12/2026).
 - **Escritório (29/10):** Ercathe A01 e ASUS 27″ + AOC 24″ fora da verba; volante/pedais retirados. [Setup](03_Ambientes/Escritorio/README.md).
 - **Canto P02:** duas portas independentes e quina fixa ([mockup](04_Moveis/Proximas_decisoes/P01_P03/Abertura_armario_L.png)); ferragens, limitador e folgas condicionados.
 - **Maleiro P03:** Elias, 25/10/2026, prefere a opção A (duas folhas 672 × 306) e confirmou Arenza liso; aplicar somente se atender, ainda não executado. [README do P03](04_Moveis/P03/README.md).

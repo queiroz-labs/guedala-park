@@ -4,7 +4,7 @@
 
 **Alturas vigentes (Elias, 27/10/2026):** 2,60 m nos cômodos e 2,50 m no banheiro, medidas de projeto a confirmar. Substituem o cenário de 2,47 m do escritório; cotas de pesquisas/ensaios anteriores abaixo são históricas.
 
-Elias solicitou remover os dois apoios para celular e óculos, inclusive do FreeCAD. Esta decisão substitui as menções à manutenção desses apoios no histórico abaixo. Cabeceira, armário superior e iluminação permanecem no escopo; não reduzir armazenamento.
+**Atualização de 06/12/2026:** Elias pediu de volta um apoio de cada lado da cama e aprovou no relatório do modelo: 20 × 15 cm, na parede da cabeceira, para fora, topo 5 cm acima do colchão (69 cm). Detalhe no [README](README.md). Substitui a remoção de 22/10. Cabeceira, armário superior e iluminação permanecem no escopo; não reduzir armazenamento.
 
 ---
 
