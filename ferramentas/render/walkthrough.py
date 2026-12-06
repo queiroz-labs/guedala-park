@@ -113,14 +113,42 @@ def guinada(t):
     return _guinada_bruta(t)
 
 
+def _olhar_bruto(t):
+    """Deslocamento de lente (inclinacao) e distancia de foco tirados do alvo."""
+    pos, alvo, lente = hermite(min(max(t, 0), DUR))
+    d = alvo - pos; hl = Vector((d.x, d.y, 0)).length
+    return max(-0.3, min(0.3, lente * (d.z / hl) / 36)), max(0.5, hl)
+
+
+# Na virada da entrada (3,5-7 s) o alvo passa a ~0,5 m da camera e d.z/hl dispara: a imagem "despencava" para o chao
+# e o foco ia a 0,5 m. Ali inclinacao e foco seguem uma curva suave entre as pontas, com a mesma derivada nas emendas
+# (Elias, 06/12/2026: "do segundo 4 para o 5 a camera sofre uma queda brusca").
+OLHAR_SUAVE = [(3.5, 7.0)]
+_OLH = []
+for ta, tb in OLHAR_SUAVE:
+    e = 1 / 96
+    a, b = _olhar_bruto(ta), _olhar_bruto(tb)
+    da = [(x2 - x1) / (2 * e) * (tb - ta) for x1, x2 in zip(_olhar_bruto(ta - e), _olhar_bruto(ta + e))]
+    db = [(x2 - x1) / (2 * e) * (tb - ta) for x1, x2 in zip(_olhar_bruto(tb - e), _olhar_bruto(tb + e))]
+    _OLH.append((ta, tb, a, b, da, db))
+
+
+def olhar(t):
+    for ta, tb, a, b, da, db in _OLH:
+        if ta < t < tb:
+            u = (t - ta) / (tb - ta)
+            h00, h10, h01, h11 = 2*u**3 - 3*u**2 + 1, u**3 - 2*u**2 + u, -2*u**3 + 3*u**2, u**3 - u**2
+            return tuple(h00 * a[i] + h10 * da[i] + h01 * b[i] + h11 * db[i] for i in range(2))
+    return _olhar_bruto(t)
+
+
 def posicionar(f, anterior=None):
     pos, alvo, lente = hermite(f / FPS)
     d = alvo - pos; hl = Vector((d.x, d.y, 0)).length; g = guinada(f / FPS)
     h = Vector((math.cos(g) * hl, math.sin(g) * hl, 0))
     q = h.to_track_quat("-Z", "Y")
     cam.location = pos; cam.rotation_euler = q.to_euler("XYZ", anterior) if anterior else q.to_euler()
-    cd.lens = lente; cd.shift_y = max(-0.3, min(0.3, lente * (d.z / hl) / 36))
-    cd.dof.focus_distance = max(0.5, hl)
+    cd.lens = lente; cd.shift_y, cd.dof.focus_distance = olhar(f / FPS)
     return pos
 
 
