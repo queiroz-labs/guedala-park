@@ -5,6 +5,8 @@ Rodar com a interface (cores ficam no GuiDocument.xml):
   & "$env:LOCALAPPDATA/Programs/FreeCAD-1.1.4/bin/freecad.exe" ferramentas/render/exportar_glb.FCMacro
 Saida: pasta GUEDALA_RENDER_SAIDA ou %TEMP%/guedala_render (nunca dentro do repositorio).
 Confere o SHA do .FCStd antes/depois e fecha sem salvar.
+Malha fina para o render: desvio de 0,05 % e 10 graus (GUEDALA_GLB_DESVIO / GUEDALA_GLB_ANGULO mudam isso);
+o padrao do FreeCAD (0,5 % e 28,5 graus) deixa cilindros e curvas facetados. So muda a vista, nao o modelo.
 """
 import FreeCAD as App, FreeCADGui as Gui, hashlib, json, os, tempfile, time, traceback
 from pathlib import Path
@@ -27,6 +29,15 @@ try:
     st["sha_release_confere"] = st["sha_antes"] == REL.get("cadSHA256")
     d = App.openDocument(str(SRC))
     Gui.updateGui()
+    desvio = float(os.environ.get("GUEDALA_GLB_DESVIO", "0.05"))
+    angulo = float(os.environ.get("GUEDALA_GLB_ANGULO", "10"))
+    for o in d.Objects:
+        vo = o.ViewObject
+        if vo is not None and hasattr(vo, "Deviation"):
+            vo.Deviation = desvio
+            vo.AngularDeflection = angulo
+    Gui.updateGui()
+    st["malha"] = {"desvio_pct": desvio, "angulo_graus": angulo}
     raizes = [o for o in d.Objects if not o.InList and o.ViewObject and o.ViewObject.Visibility]
     import ImportGui
     ImportGui.export(raizes, str(OUT / f"{REL['cadRevision']}.glb"))

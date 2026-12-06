@@ -21,7 +21,7 @@ FPS = 24
 CHAVES = [
     (0.0, (0.12, 6.50, 1.58), (1.90, 4.70, 1.05), 16),    # porta de entrada
     (3.5, (0.50, 6.05, 1.57), (1.40, 2.80, 0.95), 16),    # relance da mesa e da sala
-    (6.5, (1.55, 5.45, 1.57), (2.10, 7.00, 1.20), 15),    # vira para a cozinha
+    (6.5, (1.75, 5.40, 1.57), (2.10, 7.00, 1.20), 15),    # vira para a cozinha
     (9.0, (2.20, 5.10, 1.56), (2.30, 7.00, 1.15), 15),    # cozinha de frente
     (12.0, (2.45, 5.72, 1.56), (4.20, 6.80, 1.00), 15),   # gira e mostra a lavanderia
     (15.5, (3.40, 5.85, 1.55), (4.55, 6.70, 0.95), 15),   # lavanderia
@@ -38,12 +38,12 @@ CHAVES = [
     (51.0, (3.15, 3.55, 1.58), (3.30, 1.00, 1.00), 15),   # sai e vira para o escritorio
     (54.0, (3.05, 2.60, 1.50), (4.10, 0.30, 0.85), 16),   # escritorio
     (58.0, (3.40, 2.35, 1.45), (3.90, 0.20, 0.95), 16),
-    (60.5, (3.08, 2.95, 1.52), (4.60, 3.60, 1.20), 15),   # sai pela porta do escritorio
-    (62.5, (3.70, 3.50, 1.55), (6.20, 3.55, 1.10), 15),   # corredor, rumo ao dormitorio
-    (65.5, (4.90, 3.25, 1.55), (7.00, 2.30, 0.85), 15),
-    (68.5, (5.25, 2.70, 1.53), (7.10, 2.00, 0.80), 14),   # dormitorio
-    (72.5, (5.30, 1.45, 1.50), (7.20, 2.80, 0.80), 14),   # canto da janela: cama e cabeceira
-    (75.0, (5.35, 1.35, 1.50), (7.20, 2.90, 0.80), 14),
+    (59.8, (3.08, 2.95, 1.52), (4.60, 3.60, 1.20), 15),   # sai pela porta do escritorio
+    (61.3, (3.70, 3.50, 1.55), (6.20, 3.55, 1.10), 15),   # corredor, rumo ao dormitorio
+    (63.5, (4.90, 3.25, 1.55), (7.00, 2.30, 0.85), 15),
+    (66.5, (5.25, 2.70, 1.53), (7.10, 2.00, 0.80), 14),   # dormitorio
+    (70.5, (5.30, 1.45, 1.50), (7.20, 2.80, 0.80), 14),   # canto da janela: cama e cabeceira
+    (73.5, (5.35, 1.35, 1.50), (7.20, 2.90, 0.80), 14),
 ]
 DUR = CHAVES[-1][0]
 N = int(DUR * FPS) + 1
@@ -75,12 +75,23 @@ cd = bpy.data.cameras.new("Walkthrough"); cd.sensor_width = 36; cd.clip_start = 
 cam = bpy.data.objects.new("Walkthrough", cd); sc.collection.objects.link(cam); sc.camera = cam
 
 
-def posicionar(f):
+def posicionar(f, anterior=None):
     pos, alvo, lente = hermite(f / FPS)
     d = alvo - pos; h = Vector((d.x, d.y, 0))
-    cam.location = pos; cam.rotation_euler = h.to_track_quat("-Z", "Y").to_euler()
+    q = h.to_track_quat("-Z", "Y")
+    cam.location = pos; cam.rotation_euler = q.to_euler("XYZ", anterior) if anterior else q.to_euler()
     cd.lens = lente; cd.shift_y = max(-0.3, min(0.3, lente * (d.z / h.length) / 36))
+    cd.dof.focus_distance = max(0.5, h.length)
     return pos
+
+
+def chavear():
+    """Grava a camera em cada quadro (desfoque de movimento precisa da trajetoria animada)."""
+    ant = None
+    for f in range(N):
+        posicionar(f, ant); ant = cam.rotation_euler.copy()
+        for alvo_, campo in ((cam, "location"), (cam, "rotation_euler"), (cd, "lens"), (cd, "shift_y"), (cd.dof, "focus_distance")):
+            alvo_.keyframe_insert(campo, frame=f)
 
 
 if MODO == "folga":
@@ -121,6 +132,10 @@ for dv in prefs.devices:
 sc.cycles.device = "GPU"
 sc.render.fps = FPS
 sc.render.use_persistent_data = True  # nao reconstroi a cena a cada quadro
+# Como uma camera de verdade: obturador de 180 graus e profundidade de campo leve (f/6.3, foco no alvo).
+sc.render.use_motion_blur = MODO == "final"; sc.render.motion_blur_shutter = 0.5
+cd.dof.use_dof = True; cd.dof.aperture_fstop = 6.3
+chavear()
 sc.cycles.use_adaptive_sampling = True
 sc.cycles.samples = 24 if MODO == "teste" else AMOSTRAS
 sc.render.resolution_x, sc.render.resolution_y = (640, 360) if MODO == "teste" else (1920, 1080)
@@ -132,7 +147,7 @@ for f in quadros:
     png = os.path.join(pasta, f"{f:04d}.png")
     if os.path.exists(png) and os.path.getsize(png) > 1000:
         continue
-    posicionar(f)
+    sc.frame_set(f)
     sc.render.filepath = png
     bpy.ops.render.render(write_still=True)
     print("QUADRO", f, "de", N, flush=True)

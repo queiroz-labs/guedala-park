@@ -335,6 +335,84 @@ for o in malhas():
             for pg in o.data.polygons:
                 pg.use_smooth = True
 
+# Pecas curvas do CAD (muitos vertices: cadeiras, louca, metais, eletros): soldar e sombrear liso ate 35 graus,
+# mantendo vivas as arestas mais fechadas. Sem isso cada triangulo aparece como faceta ("efeito Minecraft").
+for o in malhas():
+    if o is pi or o.name.startswith("Vinilico") or o.modifiers or len(o.data.vertices) <= 600:
+        continue
+    soldar(o)
+    o.data.shade_smooth()
+    o.data.set_sharp_from_angle(angle=math.radians(35))
+
+# ---------------------------------------------------------------- 4b. polimento das pecas "caixote" do CAD
+# No CAD, cadeira, sofa-cama, torneiras e mangueiras sao caixas de referencia. No video ficam arredondadas, no
+# mesmo volume e posicao (ilustrativo; o CAD nao muda).
+def arredondar(o, teto, frac=0.42):
+    a, b = bbox(o)
+    o.modifiers.clear()
+    macio(o, max(0.001, min(teto, frac * min(b - a))))
+
+
+for o in malhas():
+    n = o.name
+    if n.startswith("Escritorio_Sofa_cama_Daiane"):
+        arredondar(o, 0.012 if n.endswith("_122") else 0.035)  # base, assentos, bracos e encosto estofados
+    elif n.startswith("Cadeira escritório") and len(o.data.vertices) <= 8:
+        arredondar(o, 0.045 if re.search(r"Assento|Encosto|ApoioCabeca", n) else 0.012)
+    elif re.match(r"(Cozinha|Lavanderia)_Lixeira", n) and len(o.data.vertices) <= 8:
+        arredondar(o, 0.03, 0.2)
+
+
+def tubo(nome, pontos, raio, mat):
+    """Tubo liso (Bezier com alcas automaticas) passando pelos pontos."""
+    cu = bpy.data.curves.new(nome, "CURVE"); cu.dimensions = "3D"
+    cu.bevel_depth = raio; cu.bevel_resolution = 6; cu.use_fill_caps = True
+    sp = cu.splines.new("BEZIER"); sp.bezier_points.add(len(pontos) - 1)
+    for bp, p in zip(sp.bezier_points, pontos):
+        bp.co = p; bp.handle_left_type = bp.handle_right_type = "AUTO"
+    ob = bpy.data.objects.new(nome, cu); sc.collection.objects.link(ob)
+    cu.materials.append(mat)
+    for s in cu.splines:
+        s.use_smooth = True
+    return ob
+
+
+def centro(o):
+    a, b = bbox(o)
+    return (a + b) / 2
+
+
+def esconder(o):
+    o.hide_render = True; o.hide_viewport = True
+
+
+preto_mang, _, pm_ = novo("Mangueira_preta_fosca")
+pm_.inputs["Base Color"].default_value = (0.02, 0.02, 0.022, 1); pm_.inputs["Roughness"].default_value = 0.45
+pm_.inputs["Metallic"].default_value = 0.3
+# Mangueiras (ducha higienica e chuveiro do box): no CAD sao tracos soltos; viram um tubo continuo pelos centros.
+for prefixo, de, ate, raio in (("Banho_Ducha_higienica_preta_quente_e_fria", 1, 14, 0.0055),
+                               ("Banho_Box_transparente_Addra_Livo_Black_Matte", 9, 24, 0.0055)):
+    tracos = sorted((o for o in malhas() if re.match(re.escape(prefixo) + r"(\d{3})_\d+$", o.name)
+                     and de <= int(re.match(re.escape(prefixo) + r"(\d{3})", o.name).group(1)) <= ate),
+                    key=lambda o: int(re.match(re.escape(prefixo) + r"(\d{3})", o.name).group(1)))
+    if len(tracos) > 2:
+        tubo("Mangueira_" + prefixo[:12], [centro(o) for o in tracos], raio, preto_mang)
+        for o in tracos:
+            esconder(o)
+
+# Torneiras: haste e bica retangulares viram tubo redondo com curva suave, no mesmo contorno do CAD.
+for haste_n, bica_n, raio in (("Cozinha_Cuba_Dora_torneira_Apurema001", "Cozinha_Cuba_Dora_torneira_Apurema002", 0.011),
+                              ("Banho_Addra_Arion_Black_bica_alta_", "Banho_Addra_Arion_Black_bica_alta001", 0.016)):
+    haste, bica = obj(haste_n), obj(bica_n)
+    ha, hb = bbox(haste); ba, bb_ = bbox(bica)
+    x = (ha.x + hb.x) / 2; yh = (ha.y + hb.y) / 2; zt = (ba.z + bb_.z) / 2
+    yb = ba.y if abs(ba.y - yh) > abs(bb_.y - yh) else bb_.y  # ponta da bica
+    s = 1 if yb > yh else -1
+    pts = [Vector((x, yh, ha.z)), Vector((x, yh, zt - 3 * raio)), Vector((x, yh + s * 1.2 * raio, zt - 0.6 * raio)),
+           Vector((x, yh + s * 3.5 * raio, zt)), Vector((x, yb - s * raio, zt))]
+    tubo("Torneira_" + haste_n[:10], pts, raio, haste.data.materials[0])
+    esconder(haste); esconder(bica)
+
 # ---------------------------------------------------------------- 5. teto, janela, cortina, tapete
 amin, amax = bbox(pi)
 bpy.ops.mesh.primitive_plane_add(size=1, location=((amin.x + amax.x) / 2, (amin.y + amax.y) / 2, 2.55))
@@ -404,6 +482,7 @@ def importar(nome, filtro=None):
         for o in dst.objects:
             if o and o.type == "MESH":
                 sc.collection.objects.link(o)
+        bpy.context.view_layer.update()  # sem isto matrix_world fica identidade e as pecas empilham na origem
     novos = [o for o in sc.objects if o not in antes]
     for o in novos:
         if o.type == "MESH" and filtro and not re.search(filtro, o.name):
@@ -430,6 +509,8 @@ def por(nome, local, rot_z=0.0, filtro=None, escala=1.0):
     return r
 
 
+# O conjunto de livros e uma fileira de 2,5 m com 87 volumes; so os 7 primeiros (0,24 m) cabem na prateleira.
+LIVROS = r"cover0[1-7](\.\d{3})?$"
 sofa_assento_z = 0.51
 alm1 = tecido_tex("Almofada_linho_offwhite", (0.80, 0.76, 0.68, 1), "rough_linen", 4.0, sheen=0.6)
 alm2 = tecido_tex("Almofada_linho_terracota", (0.45, 0.20, 0.11, 1), "rough_linen", 4.0, sheen=0.6)
@@ -474,7 +555,7 @@ for pg in manta.data.polygons:
     pg.use_smooth = True
 por("potted_plant_04", (2.31, 2.40, 1.65), 20)  # suculenta pequena na prateleira alta (Elias, 04/12/2026: "bem pequeno")
 por("ceramic_vase_03", (2.31, 2.08, 1.65))
-por("decorative_book_set_01", (2.31, 2.72, 1.65))
+por("decorative_book_set_01", (2.31, 2.72, 1.65), 0, LIVROS)
 por("standing_picture_frame_01", (2.30, 2.86, 0.35), 180)  # frente para a sala
 # Suportes ilustrativos: TV e soundbar ficam afastadas do painel no CAD; bracos de aco grafite ate o painel.
 aco, _, pac = novo("Aco_grafite_suporte"); pac.inputs["Base Color"].default_value = (0.03, 0.03, 0.035, 1)
@@ -748,7 +829,7 @@ ta, tb = bbox(obj("Escritorio_Samsung_43_existente"))
 ft = bpy.data.lights.new("Indireta_TV_escritorio", "AREA"); ft.shape = "RECTANGLE"; ft.size = 0.02
 ft.size_y = tb.y - ta.y - 0.10; ft.energy = 10; ft.color = (0.35, 0.62, 0.70)
 fto = bpy.data.objects.new("Indireta_TV_escritorio", ft); sc.collection.objects.link(fto)
-por("decorative_book_set_01", (2.74, 1.90, 1.95), 90)  # livros na prateleira alta (ilustrativo)
+por("decorative_book_set_01", (2.74, 1.90, 1.95), 90, LIVROS)  # livros na prateleira alta (ilustrativo)
 fto.location = (ta.x + 0.01, (ta.y + tb.y) / 2, (ta.z + tb.z) / 2); fto.rotation_euler = (0, math.radians(90), 0)  # emite para -X, lavando a parede
 
 
