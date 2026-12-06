@@ -29,7 +29,7 @@ Interiores/marcenaria: Cury Guedala Park III (Torre 2, final 06, 8º andar, 40,1
 | Cronograma | R00; escopo 29/10: 29 nós/7 marcos; faltam prazos, sem probabilidades | [Rede e limites de compra](05_Orcamento_e_cronograma/README.md) |
 | Pranchas A3 | R02: 20 folhas; 1:50/1:25; R55; alturas2,55/2,30m | [Caderno de pranchas](06_Entregas/Caderno_pranchas/index.html) · [PDF R02](06_Entregas/Caderno_pranchas/Guedala_Park_Pranchas_R02.pdf) |
 | Site/pacote do montador | R55/R32; Geometria atual; medidas internas e foco animado; Obra em Mais; pub. autorizada: Elias,02/11/26, “ok, pode publicar” | [Site online](https://queiroz-labs.github.io/guedala-park/) · [gerador](ferramentas/site/README.md) · [entregas](06_Entregas/README.md) |
-| Vídeo realista | sala v2, cozinha v2, quarto, escritório, banheiro e lavanderia v1; tomadas T01–T06 | [Render](ferramentas/render/README.md) |
+| Vídeo realista | sala v2, cozinha v2, quarto, escritório, banheiro e lavanderia v1; tomadas T01–T06; walkthrough de 75 s | [Render](ferramentas/render/README.md) |
 
 Planta R23 publicada: Elias,26/10/2026, "Sim, autorizo comitt push". Lixeiras: [encaixe](03_Ambientes/Cozinha/Encaixe_lixeiras.md) +7/+6 cm, LIX=A (Elias27/10/2026, “A”), nominal na R53/site; testar pedal/tampa, passagem, varal e destino da Loop. ZIP não comprova compatibilização nem ensaios.
 

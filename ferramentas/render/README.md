@@ -9,6 +9,7 @@ Objetivo: vídeo fotorrealista do projeto R55, sem custo de ferramentas. Estado 
 | Geometria | GLB do CAD vigente por [exportar_glb.FCMacro](exportar_glb.FCMacro), somente leitura; SHA do `.FCStd` igual antes/depois (04/12: `4a9026…216c`) |
 | Cena | [cena_apartamento.py](cena_apartamento.py): materiais, estofados, decoração, luz; câmeras 01–04 da sala, 11–13 da cozinha, 21–23 do quarto, 31–33 do escritório, 41–43 do banheiro e 51–53 da lavanderia |
 | Movimento | [animar_tomadas.py](animar_tomadas.py): tomadas T01–T06 (sala, cozinha, quarto, escritório, banheiro, lavanderia), quadros PNG retomáveis + MP4 H.264 montado no próprio Blender; câmera nivelada com deslocamento de lente (verticais retas); modo `teste` renderiza só o 1º e o último quadro |
+| Walkthrough | [walkthrough.py](walkthrough.py): plano-sequência de 75 s, da entrada ao dormitório no roteiro de Elias (06/12/2026: entrada → mesa e sala → cozinha e lavanderia → lavanderia → mesa em detalhe → sala → corredor → banheiro → escritório → dormitório); modos `folga` (distância da câmera ao CAD), `teste` e `final` (1080p, 24 fps, 64 amostras com redução de ruído); hall do prédio fora da porta é só cenário |
 | Tempo | imagem 1080p/512 amostras ~0,5–1 min; quadro de vídeo 1080p/256 amostras ~15–30 s |
 
 ## Como rodar
@@ -52,5 +53,5 @@ Eixos do modelo: −Y ≈ 243° (janela da sala), +X ≈ 153° (banheiro). O vid
 ## Próximos passos
 
 1. Elias avalia as imagens dos cômodos e as tomadas T01–T06.
-2. Montagem do vídeo único (ordem dos cômodos, transições, trilha) a partir das tomadas T01–T06.
+2. Elias avalia o walkthrough; depois, trilha e créditos.
 3. Montagem final com música e títulos (DaVinci Resolve grátis).
