@@ -798,15 +798,18 @@ indo = bpy.data.objects.new("Indireta_cabeceira_3000K", ind); sc.collection.obje
 indo.location = (p04b.x - 0.03, (p04a.y + p04b.y) / 2, p04a.z - 0.004)
 branco, _, pbr = novo("Arandela_branca"); pbr.inputs["Base Color"].default_value = (0.85, 0.85, 0.84, 1); pbr.inputs["Roughness"].default_value = 0.3
 parede_x = cab_b.x
+# 15 cm acima da posicao anterior: a gaveta de cima do roupeiro aberta chega a 1,08 m e passava pela arandela
+# (Elias, 06/12/2026: "suba um pouco a luz de leitura em uma posicao que nao bata"); fundo da cupula em 1,13 m
+DZ_ARANDELA = 0.15
 for yy in (cab_a.y - 0.10, cab_b.y + 0.10):
-    caixa("Arandela_base", parede_x - 0.015, yy - 0.04, 1.02, parede_x, yy + 0.04, 1.10, branco, 0.004)
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.03, depth=0.10, location=(parede_x - 0.07, yy, 1.03), vertices=32,
+    caixa("Arandela_base", parede_x - 0.015, yy - 0.04, 1.02 + DZ_ARANDELA, parede_x, yy + 0.04, 1.10 + DZ_ARANDELA, branco, 0.004)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.03, depth=0.10, location=(parede_x - 0.07, yy, 1.03 + DZ_ARANDELA), vertices=32,
                                         rotation=(0, math.radians(60), 0))
     bpy.context.active_object.data.materials.append(branco)
     ar = bpy.data.lights.new("Arandela_3000K", "SPOT"); ar.energy = 4; ar.spot_size = math.radians(55); ar.color = (1.0, 0.80, 0.58)
     ar.shadow_soft_size = 0.02
     aro = bpy.data.objects.new("Arandela_3000K", ar); sc.collection.objects.link(aro)
-    aro.location = (parede_x - 0.10, yy, 1.01); aro.rotation_euler = (0, math.radians(-30), 0)
+    aro.location = (parede_x - 0.10, yy, 1.01 + DZ_ARANDELA); aro.rotation_euler = (0, math.radians(-30), 0)
 # Sem planta no quarto (Elias, 05/12/2026: "o vaso na quarto tbm").
 
 # ---------------------------------------------------------------- 6d. escritorio

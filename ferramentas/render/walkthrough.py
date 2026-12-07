@@ -212,6 +212,8 @@ sc.render.use_persistent_data = True  # nao reconstroi a cena a cada quadro
 # Como uma camera de verdade: obturador de 90 graus e profundidade de campo leve (f/6.3, foco no alvo).
 sc.render.use_motion_blur = MODO == "final"; sc.render.motion_blur_shutter = OBTURADOR
 cd.dof.use_dof = True; cd.dof.aperture_fstop = 6.3
+if os.environ.get("WALK_EXTRA"):  # parte 2: paradas com portas e gavetas (walkthrough_moveis.py)
+    exec(open(os.environ["WALK_EXTRA"], encoding="utf-8").read(), globals())
 chavear()
 sc.cycles.use_adaptive_sampling = True
 sc.cycles.samples = 24 if MODO == "teste" else AMOSTRAS
