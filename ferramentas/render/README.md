@@ -53,5 +53,5 @@ Eixos do modelo: −Y ≈ 243° (janela da sala), +X ≈ 153° (banheiro). O vid
 ## Próximos passos
 
 1. Elias avalia as imagens dos cômodos e as tomadas T01–T06.
-2. MP4 vigente em [06_Entregas/Video](../../06_Entregas/Video/README.md); próximos: trilha e créditos.
+2. MP4 publicado (site e Release): [06_Entregas/Video](../../06_Entregas/Video/README.md); [montar_video.py](montar_video.py) junta thumbnail de abertura, trilha sincronizada e capa.
 3. Montagem final com música e títulos (DaVinci Resolve grátis).

@@ -4,7 +4,7 @@
 
 **Revisão02/11/2026:** pranchas R02/R55, alturas2550/2300mm; oito vistas R55; PE12G vigente; P07/P16/P20 distinguem caixa e envelope completo. CAD e base preservados. Pacote R31. Elias,02/11/2026: “sim, pode conciliar as referências desses 3 móveis sem alterar o CAD e terminar a atualização das pranchas e do site”.
 
-**Vídeo, 06/12/2026:** [walkthrough R55 de 83,7 s](Video/README.md), publicado a pedido de Elias.
+**Vídeo, 06/12/2026:** [walkthrough R55 de 84,7 s](Video/README.md) com trilha e thumbnail, no site e na Release; Elias, 06/12/2026: "pode publicar assim".
 
 **Arquiteto, 04/11/2026:** [caderno e pacote local](Arquiteto/README.md), com CAD R55, pranchas R02/R55 identificadas, materiais/luz revistos, escopo/finanças, 23 questões e levantamento. 33 páginas; ZIP com 21 fontes, manifesto e instruções. Preparado, não enviado; CAD preservado.
 

@@ -32,3 +32,8 @@
  .entry-hero-copy p{margin-bottom:18px;font-size:16px}
  .entry-hero .entry-hero-button{width:100%;justify-content:space-between;font-size:14px}
 }
+
+.arch-page .entry-video{grid-column:1/-1;margin:0}
+.entry-video h2{margin:0 0 12px}
+.entry-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#15231f;border-radius:16px}
+.entry-video p{font-size:14px;line-height:1.5;color:#5b6660;margin:10px 0 0}
