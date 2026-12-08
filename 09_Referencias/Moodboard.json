@@ -20,15 +20,19 @@
     },
     {
       "arquivo": "Cozinha_dia.png",
-      "sha256": "4d28955998f2265f06356ec2658ba5ad07df31bb029fd0a52386b610cb975943",
+      "sha256": "dfdd2ab1e19307eb5e046430302ccbfb7f4620e28a341cf52d917349eb7f410f",
       "largura": 1536,
-      "altura": 1024
+      "altura": 1024,
+      "edicao": "07/12/2026: nicho aberto de 28 cm sob o aéreo da pia (P10); dia reeditado no ChatGPT, noite = foto aprovada com o nicho recortado da edição; ilustrativa, sem cotas",
+      "fonte": "Elias, 07/12/2026: \"aprovo nicho do p10\"; noite: \"Sua montagem\""
     },
     {
       "arquivo": "Cozinha_noite.png",
-      "sha256": "4ff62e43925ee81c67e7faedee45fe88708d8ff885db7d04536738395b9fe9f9",
+      "sha256": "0da61d7b8e6650b4d3295b24041c1318568e17fee854b1d221b6e8b6a3fbe4ca",
       "largura": 1536,
-      "altura": 1024
+      "altura": 1024,
+      "edicao": "07/12/2026: nicho aberto de 28 cm sob o aéreo da pia (P10); dia reeditado no ChatGPT, noite = foto aprovada com o nicho recortado da edição; ilustrativa, sem cotas",
+      "fonte": "Elias, 07/12/2026: \"aprovo nicho do p10\"; noite: \"Sua montagem\""
     },
     {
       "arquivo": "Lavanderia_dia.png",
