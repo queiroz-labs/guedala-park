@@ -2,7 +2,7 @@
 
 **Pé-direito de projeto: 2,55 m = 255 cm = 2550 mm nos cômodos; banheiro: 2,30 m = 230 cm = 2300 mm. Medida a confirmar.** Elias, 01/11/2026: “Pé-direito 255 cm; banheiro, 230 cm”. Substitui 2600/2500 mm. Alturas acabadas nominais; forros, instalações e móveis dependem do levantamento.
 
-**Nicho da pia no aéreo C (P10), variante de 07/12/2026.** Motivo: Elias (1,75 m) bater a cabeça ao se debruçar na pia. Pedido de Elias, 07/12/2026: “crie um versão do projeto desse jeito (meio que um fork) pq se der ruim podemos voltar pro atual”. Profundidade escolhida pelo mesmo Elias em 07/12/2026: “28 cm”. Modelo aprovado por Elias em 07/12/2026: “aprovo nicho do p10”.
+**Nicho da pia no aéreo C (P10), oficial desde 08/12/2026** (Elias, 08/12/2026: “projeto com o nicho pode se tornar oficial”; a versão sem nicho fica na tag `r55-antes-nicho-pia`). Motivo: Elias (1,75 m) bater a cabeça ao se debruçar na pia. Pedido de Elias, 07/12/2026: “crie um versão do projeto desse jeito (meio que um fork) pq se der ruim podemos voltar pro atual”. Profundidade escolhida pelo mesmo Elias em 07/12/2026: “28 cm”. Modelo aprovado por Elias em 07/12/2026: “aprovo nicho do p10”.
 
 | Item | R55 anterior | Com nicho |
 |---|---|---|
