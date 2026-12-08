@@ -408,7 +408,7 @@
             }
           ],
           "plate": "CalcoComumR008",
-          "level": 80
+          "level": 278
         },
         {
           "group": "DobradicaComumR009",
@@ -452,7 +452,7 @@
       "front_source_dimensions": [
         270.5,
         18.0,
-        1016.0
+        818.0
       ],
       "original_panel_dimensions_R09_mm": [
         271.5,
@@ -500,7 +500,7 @@
             }
           ],
           "plate": "CalcoComumR010",
-          "level": 80
+          "level": 278
         },
         {
           "group": "DobradicaComumR011",
@@ -544,7 +544,7 @@
       "front_source_dimensions": [
         270.5,
         18.0,
-        1016.0
+        818.0
       ],
       "original_panel_dimensions_R09_mm": [
         271.5,
