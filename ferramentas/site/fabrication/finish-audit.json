@@ -5718,8 +5718,8 @@
         "Peca331",
         "Peca326",
         "Peca328",
-        "Peca324",
-        "Peca325",
+        "LateralNicho_Peca324",
+        "LateralNicho_Peca325",
         "Peca327",
         "FrenteComumR004",
         "FrenteComumR005"
@@ -5887,7 +5887,7 @@
           "finishRule": "ferramentas/site/fabrication/Decisao_acabamentos_R13.md"
         },
         {
-          "source": "Peca324",
+          "source": "LateralNicho_Peca324",
           "module": "P10",
           "label": "Lateral direita022",
           "material": "Guararapes Azul Petróleo — duas faces da mesma peça",
@@ -5924,7 +5924,7 @@
           "finishRule": "ferramentas/site/fabrication/Decisao_acabamentos_R13.md"
         },
         {
-          "source": "Peca325",
+          "source": "LateralNicho_Peca325",
           "module": "P10",
           "label": "Lateral esquerda006",
           "material": "Guararapes Azul Petróleo — duas faces da mesma peça",
@@ -17493,7 +17493,7 @@
       "finishRule": "ferramentas/site/fabrication/Decisao_acabamentos_R13.md"
     },
     {
-      "source": "Peca324",
+      "source": "LateralNicho_Peca324",
       "module": "P10",
       "label": "Lateral direita022",
       "material": "Guararapes Azul Petróleo — duas faces da mesma peça",
@@ -17530,7 +17530,7 @@
       "finishRule": "ferramentas/site/fabrication/Decisao_acabamentos_R13.md"
     },
     {
-      "source": "Peca325",
+      "source": "LateralNicho_Peca325",
       "module": "P10",
       "label": "Lateral esquerda006",
       "material": "Guararapes Azul Petróleo — duas faces da mesma peça",

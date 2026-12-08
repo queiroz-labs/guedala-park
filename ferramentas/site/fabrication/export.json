@@ -1,10 +1,10 @@
 {
   "revision": "R55",
-  "source_sha256": "096ca4879e9fe97eef644b7834f3989a8fe34d4fac125e4ab5b6680b7994563e",
+  "source_sha256": "e748bdd867a605218e782279c49c34a1dc6afc66e3a24e43f0d21bd2079ff5b7",
   "source_unchanged": true,
   "parts": 519,
   "modules": 20,
-  "triangles": 127890,
+  "triangles": 127906,
   "panel_rows": 252,
   "drawer_panels_visible": 54,
   "unknown_finish_panels": 129,

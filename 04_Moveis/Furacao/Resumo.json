@@ -1,13 +1,13 @@
 {
-  "paineis": 251,
+  "paineis": 252,
   "furos": 2370,
   "juntas": 228,
-  "pendencias": 495,
+  "pendencias": 496,
   "faces": 326,
   "furos_com_parametros": 0,
   "fontes": {
-    "ferramentas/site/fabrication/technical-r14.json": "0f48ecd9546df5ab67fae197bc24f6f10c3e6f02ebc2c9a55cf4c4eedc74a905",
-    "06_Entregas/Caderno_pranchas/Geometria.json": "b56aa18c0ceb2e7bc689c2a7cdc02e40b468a4397402ffc2b741e9b4f9d894a9",
+    "ferramentas/site/fabrication/technical-r14.json": "a55f65713347740eaab9ea94ca24271c5f2abaac94e78b6d61215c26f50b1d28",
+    "06_Entregas/Caderno_pranchas/Geometria.json": "74f99acea179c4bbbf2ae573f75cf228a8ba44ad6f152bdcc87049da7644f488",
     "ferramentas/site/fabrication/r14/hinge-drilling-maps.json": "330e67bde76adafe4c2c4644867ea46f4008d62e5b145b2a50e15b1bcc67be2c"
   },
   "files": [
@@ -110,6 +110,8 @@
     "Desenhos/P02-FrenteSimplesR04-A.svg",
     "Desenhos/P04-FrenteVizinhaR18-A.svg",
     "Desenhos/P02-LateralApoioPrincipal-topo-C1.svg",
+    "Desenhos/P10-LateralNicho_Peca324-A.svg",
+    "Desenhos/P10-LateralNicho_Peca325-B.svg",
     "Desenhos/P01-Peca206-A.svg",
     "Desenhos/P01-Peca207-B.svg",
     "Desenhos/P01-Peca208-A.svg",
@@ -224,8 +226,6 @@
     "Desenhos/P09-Peca320-topo-C0.svg",
     "Desenhos/P09-Peca320-topo-C1.svg",
     "Desenhos/P09-Peca320-topo-L1.svg",
-    "Desenhos/P10-Peca324-A.svg",
-    "Desenhos/P10-Peca325-B.svg",
     "Desenhos/P10-Peca326-A.svg",
     "Desenhos/P10-Peca326-topo-L0.svg",
     "Desenhos/P10-Peca326-topo-L1.svg",
@@ -364,7 +364,7 @@
     "index.html"
   ],
   "paineis_com_centros": 151,
-  "paineis_sem_centros": 100,
+  "paineis_sem_centros": 101,
   "csvs_pecas_sha256": {
     "P01-pecas.csv": "fcc29f975b80fab154a636162e11a5d15a5601daea86ab9feda5e62837903474",
     "P02-pecas.csv": "e69b931683f368a4eefdbcc29dce85c0e57219e7a27942f312610f1ca278f103",
@@ -372,10 +372,10 @@
     "P04-pecas.csv": "693c425079f26c5d89e158c0358583675e38da9cd35ae7c9f6db3ea0927f9c95",
     "P05-pecas.csv": "35190337ede3dfe43c82da4ba5961964e27df24a9a17444bc8050931b01d0b89",
     "P06-pecas.csv": "067e7881cd0e37d07141508a7de8bc721729b5631b377fe6e4c8761d4f6100ec",
-    "P07-pecas.csv": "7b90377b0cac2a5e14d7d005c65abad3b30f4fabe239e46cf1e3fb206d0d7ce7",
+    "P07-pecas.csv": "99f2d2668fd6140133051ed3882396630ca622cd0f78b5ffefe79ef0ce3f0c07",
     "P08-pecas.csv": "aa58731a706d3b3ac6a999210e2eafb42ca11df255f86504a6babc5f23e77c63",
     "P09-pecas.csv": "585f7716ac819a250b196d9f464a5640d1c9a23494ad2cabc9c36b6d1e056b08",
-    "P10-pecas.csv": "8d45b9bc5557e643d0a16d2996a2a77051cb071250018b912a02d86561358144",
+    "P10-pecas.csv": "6235e22447aafaa0e208ac53ddafd6b931d8a78367b79b2c92d98eab980ac524",
     "P11-pecas.csv": "80a9a631a2ff5e584eb874e1a87ca7cd9ef82e6a017e418a563577aaf2a63268",
     "P12-pecas.csv": "76b895c54d92b6c9cb6a7ef1408c0daa78ee39c6f138509fadd2340da53e80d7",
     "P13-pecas.csv": "0472dfdf2275a65ade46ab9f73e77f1127e5d044a1a9ae7b221cace3fab213d5",
