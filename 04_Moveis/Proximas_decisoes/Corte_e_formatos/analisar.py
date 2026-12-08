@@ -71,8 +71,8 @@ def load_base(folder=None):
                     row['packing_blockers'] = packing_blockers(row)
                     row['included_in_virtual_plan'] = not row['packing_blockers']
                     panels.append(row)
-    # Fichas vigentes incluem a frente interna G2 e a faixa superior do forno.
-    assert len(panels) == 251 and len({p['id'] for p in panels}) == 251
+    # Fichas vigentes incluem a frente interna G2, a faixa superior do forno e a faixa P07 entre forno e grelha.
+    assert len(panels) == 252 and len({p["id"] for p in panels}) == 252
     return panels
 
 

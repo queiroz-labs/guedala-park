@@ -1,7 +1,7 @@
 const FABRICATION_DATA = {
   "revision": "R15",
   "cadRevision": "R53",
-  "source_sha256": "4a9026956aa4557a2fa392f4c02c308f93eabb3bbda6d7bd3ddd927777cd216c",
+  "source_sha256": "e748bdd867a605218e782279c49c34a1dc6afc66e3a24e43f0d21bd2079ff5b7",
   "modules": {
     "P01": {
       "code": "P01",
@@ -7410,6 +7410,23 @@ const FABRICATION_DATA = {
           "finishComplete": false,
           "remainingFinish": "Falta indicar o acabamento de cada lado da peça.",
           "quantity": 1
+        },
+        {
+          "id": "P07_Faixa_Fechamento_Forno",
+          "name": "P07 — faixa frontal entre o forno e a grelha",
+          "dimensions": [
+            560.0,
+            115.0,
+            18.0
+          ],
+          "thickness": 18.0,
+          "rectangular": true,
+          "cadMaterial": "Greenplac Arenza (referência CAD)",
+          "specifiedMaterial": null,
+          "materialEvidence": "P07_Faixa_Fechamento_Forno.MaterialReferencia",
+          "finishComplete": false,
+          "remainingFinish": "Falta indicar o acabamento de cada lado da peça.",
+          "quantity": 1
         }
       ],
       "hardwareRows": [
@@ -7886,6 +7903,32 @@ const FABRICATION_DATA = {
             {
               "id": "P07_Faixa_Superior_Forno",
               "name": "P07 — faixa frontal acima da grelha do forno"
+            }
+          ]
+        },
+        {
+          "id": "P07_Faixa_Fechamento_Forno",
+          "name": "P07 — faixa frontal entre o forno e a grelha",
+          "dimensions": [
+            560.0,
+            115.0,
+            18.0
+          ],
+          "thickness": 18.0,
+          "rectangular": true,
+          "cadMaterial": "Greenplac Arenza (referência CAD)",
+          "specifiedMaterial": null,
+          "materialEvidence": "P07_Faixa_Fechamento_Forno.MaterialReferencia",
+          "finishComplete": false,
+          "remainingFinish": "Falta indicar o acabamento de cada lado da peça.",
+          "quantity": 1,
+          "ids": [
+            "P07_Faixa_Fechamento_Forno"
+          ],
+          "members": [
+            {
+              "id": "P07_Faixa_Fechamento_Forno",
+              "name": "P07 — faixa frontal entre o forno e a grelha"
             }
           ]
         }
@@ -9483,40 +9526,6 @@ const FABRICATION_DATA = {
       "internalMeasures": "511×312; alturas livres 180 /192 /258 /298. Prateleiras 18 encostam nas laterais sem folga.",
       "panels": [
         {
-          "id": "Peca324",
-          "name": "P10_Lateral_direita022_324",
-          "dimensions": [
-            1018.0,
-            330.0,
-            18.0
-          ],
-          "thickness": 18.0,
-          "rectangular": true,
-          "cadMaterial": "Guararapes Azul Petróleo",
-          "specifiedMaterial": "Guararapes Azul Petróleo — duas faces da mesma peça",
-          "materialEvidence": "ferramentas/site/fabrication/Decisao_acabamentos_R13.md; decisão expressa de Elias em25/10/2026. Evidência anterior preservada em sourceEvidence e auditoria por ID.",
-          "finishComplete": true,
-          "remainingFinish": null,
-          "quantity": 1
-        },
-        {
-          "id": "Peca325",
-          "name": "P10_Lateral_esquerda006_325",
-          "dimensions": [
-            1018.0,
-            330.0,
-            18.0
-          ],
-          "thickness": 18.0,
-          "rectangular": true,
-          "cadMaterial": "Guararapes Azul Petróleo",
-          "specifiedMaterial": "Guararapes Azul Petróleo — duas faces da mesma peça",
-          "materialEvidence": "ferramentas/site/fabrication/Decisao_acabamentos_R13.md; decisão expressa de Elias em25/10/2026. Evidência anterior preservada em sourceEvidence e auditoria por ID.",
-          "finishComplete": true,
-          "remainingFinish": null,
-          "quantity": 1
-        },
-        {
           "id": "Peca326",
           "name": "P10_Fundo006_326",
           "dimensions": [
@@ -9538,7 +9547,7 @@ const FABRICATION_DATA = {
           "name": "P10_Base005_327",
           "dimensions": [
             511.0,
-            312.0,
+            262.0,
             18.0
           ],
           "thickness": 18.0,
@@ -9622,7 +9631,7 @@ const FABRICATION_DATA = {
           "id": "FrenteComumR004",
           "name": "C · uso diário - porta direita — frente com canecos",
           "dimensions": [
-            1016.0,
+            818.0,
             270.5,
             18.0
           ],
@@ -9639,8 +9648,42 @@ const FABRICATION_DATA = {
           "id": "FrenteComumR005",
           "name": "C · uso diário - porta esquerda — frente com canecos",
           "dimensions": [
-            1016.0,
+            818.0,
             270.5,
+            18.0
+          ],
+          "thickness": 18.0,
+          "rectangular": false,
+          "cadMaterial": "Guararapes Azul Petróleo",
+          "specifiedMaterial": "Guararapes Azul Petróleo — duas faces da mesma peça",
+          "materialEvidence": "ferramentas/site/fabrication/Decisao_acabamentos_R13.md; decisão expressa de Elias em25/10/2026. Evidência anterior preservada em sourceEvidence e auditoria por ID.",
+          "finishComplete": true,
+          "remainingFinish": null,
+          "quantity": 1
+        },
+        {
+          "id": "LateralNicho_Peca324",
+          "name": "P10_Lateral_direita022_324",
+          "dimensions": [
+            1018.0,
+            330.0,
+            18.0
+          ],
+          "thickness": 18.0,
+          "rectangular": false,
+          "cadMaterial": "Guararapes Azul Petróleo",
+          "specifiedMaterial": "Guararapes Azul Petróleo — duas faces da mesma peça",
+          "materialEvidence": "ferramentas/site/fabrication/Decisao_acabamentos_R13.md; decisão expressa de Elias em25/10/2026. Evidência anterior preservada em sourceEvidence e auditoria por ID.",
+          "finishComplete": true,
+          "remainingFinish": null,
+          "quantity": 1
+        },
+        {
+          "id": "LateralNicho_Peca325",
+          "name": "P10_Lateral_esquerda006_325",
+          "dimensions": [
+            1018.0,
+            330.0,
             18.0
           ],
           "thickness": 18.0,
@@ -10839,37 +10882,6 @@ const FABRICATION_DATA = {
       "technicalSummary": "Armário com três prateleiras e dobradiças da marca Blum nas portas. As prateleiras ficam presas ao armário e podem ser retiradas ao desmontá-lo. Confira os furos antes de fabricar.",
       "panelGroups": [
         {
-          "id": "Peca324",
-          "name": "P10_Lateral_direita022_324 / P10_Lateral_esquerda006_325",
-          "dimensions": [
-            1018.0,
-            330.0,
-            18.0
-          ],
-          "thickness": 18.0,
-          "rectangular": true,
-          "cadMaterial": "Guararapes Azul Petróleo",
-          "specifiedMaterial": "Guararapes Azul Petróleo — duas faces da mesma peça",
-          "materialEvidence": "ferramentas/site/fabrication/Decisao_acabamentos_R13.md; decisão expressa de Elias em25/10/2026. Evidência anterior preservada em sourceEvidence e auditoria por ID.",
-          "finishComplete": true,
-          "remainingFinish": null,
-          "quantity": 2,
-          "ids": [
-            "Peca324",
-            "Peca325"
-          ],
-          "members": [
-            {
-              "id": "Peca324",
-              "name": "P10_Lateral_direita022_324"
-            },
-            {
-              "id": "Peca325",
-              "name": "P10_Lateral_esquerda006_325"
-            }
-          ]
-        },
-        {
           "id": "Peca326",
           "name": "P10_Fundo006_326",
           "dimensions": [
@@ -10900,7 +10912,7 @@ const FABRICATION_DATA = {
           "name": "P10_Base005_327",
           "dimensions": [
             511.0,
-            312.0,
+            262.0,
             18.0
           ],
           "thickness": 18.0,
@@ -10987,7 +10999,7 @@ const FABRICATION_DATA = {
           "id": "FrenteComumR004",
           "name": "C · uso diário - porta direita — frente com canecos",
           "dimensions": [
-            1016.0,
+            818.0,
             270.5,
             18.0
           ],
@@ -11013,7 +11025,7 @@ const FABRICATION_DATA = {
           "id": "FrenteComumR005",
           "name": "C · uso diário - porta esquerda — frente com canecos",
           "dimensions": [
-            1016.0,
+            818.0,
             270.5,
             18.0
           ],
@@ -11032,6 +11044,37 @@ const FABRICATION_DATA = {
             {
               "id": "FrenteComumR005",
               "name": "C · uso diário - porta esquerda — frente com canecos"
+            }
+          ]
+        },
+        {
+          "id": "LateralNicho_Peca324",
+          "name": "P10_Lateral_direita022_324 / P10_Lateral_esquerda006_325",
+          "dimensions": [
+            1018.0,
+            330.0,
+            18.0
+          ],
+          "thickness": 18.0,
+          "rectangular": false,
+          "cadMaterial": "Guararapes Azul Petróleo",
+          "specifiedMaterial": "Guararapes Azul Petróleo — duas faces da mesma peça",
+          "materialEvidence": "ferramentas/site/fabrication/Decisao_acabamentos_R13.md; decisão expressa de Elias em25/10/2026. Evidência anterior preservada em sourceEvidence e auditoria por ID.",
+          "finishComplete": true,
+          "remainingFinish": null,
+          "quantity": 2,
+          "ids": [
+            "LateralNicho_Peca324",
+            "LateralNicho_Peca325"
+          ],
+          "members": [
+            {
+              "id": "LateralNicho_Peca324",
+              "name": "P10_Lateral_direita022_324"
+            },
+            {
+              "id": "LateralNicho_Peca325",
+              "name": "P10_Lateral_esquerda006_325"
             }
           ]
         }

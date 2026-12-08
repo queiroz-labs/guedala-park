@@ -15,7 +15,7 @@ Elias aprovou a imagem final e solicitou salvá-la como referência. **[Quarto �
 | Ambiente | Par vigente | Seleção e fonte |
 |---|---|---|
 | Sala e jantar | [Dia](Sala_dia.png) / [Noite](Sala_noite.png) | Elias, 27/10/2026: "agr sim, eu gostei" |
-| Cozinha | [Dia](Cozinha_dia.png) / [Noite](Cozinha_noite.png) | Elias, 27/10/2026: "Cozinha (dia): aprovada" e "Noite: aprovada a segunda versão (a mais quente)" |
+| Cozinha | [Dia](Cozinha_dia.png) / [Noite](Cozinha_noite.png) | Elias, 27/10/2026: "Cozinha (dia): aprovada" e "Noite: aprovada a segunda versão (a mais quente)"; nicho do P10 em 07/12/2026: dia reeditado no ChatGPT, noite = foto aprovada só com o nicho (Elias, 07/12/2026: "Sua montagem") |
 | Lavanderia | [Dia](Lavanderia_dia.png) / [Noite](Lavanderia_noite.png) | Elias, 29/10/2026: "Aprovo a segunda" (correção de medidas: fogão logo após a máquina); noite derivada dela |
 | Quarto | [Dia](Quarto_dia.png) / [Noite](Quarto_noite.png) | Elias, 27/10/2026: "quarto aprovado"; noite quente, segunda versão, sem mancha rosa/roxa no céu |
 | Escritório | [Dia](Escritorio_dia.png) / [Noite](Escritorio_noite.png) | Elias, 27/10/2026: "dia aprovado (primeira versão); noite aprovada = versão mais neutra (a quarta)"; quadros menos luminosos conforme retoque opcional |

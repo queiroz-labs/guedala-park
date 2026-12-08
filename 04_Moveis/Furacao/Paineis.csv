@@ -114,6 +114,7 @@ P07;ReguaInferiorAltaR31;ReguaInferiorAlta · proposta R31;577.0;18.0;18.0;Green
 P07;ReguaSuperiorBaixaR31;ReguaSuperiorBaixa · proposta R31;577.0;18.0;18.0;Greenplac Arenza liso — duas faces da mesma peça;Recortado/especial
 P07;ReguaSuperiorAltaR31;ReguaSuperiorAlta · proposta R31;577.0;18.0;18.0;Greenplac Arenza liso — duas faces da mesma peça;Recortado/especial
 P07;P07_Faixa_Superior_Forno;P07 — faixa frontal acima da grelha do forno;577.0;115.0;18.0;Ver regra de acabamento da ficha;Retangular
+P07;P07_Faixa_Fechamento_Forno;P07 — faixa frontal entre o forno e a grelha;560.0;115.0;18.0;Ver regra de acabamento da ficha;Retangular
 P08;PecaBaixaR13;Frente baixa preservada1223x106 - recuo80;1223.0;106.0;18.0;Greenplac Arenza liso — duas faces da mesma peça;Retangular
 P08;PecaBaixaR001;Fundo18 sobre rodas - proposta;1223.0;442.0;18.0;Branco TX — duas faces da mesma peça;Retangular
 P08;PecaBaixaR002;Lateral18 baixa - proposta;406.0;88.0;18.0;Branco TX — duas faces da mesma peça;Retangular
@@ -130,16 +131,16 @@ P09;Peca319;P09_Tampo002_319;614.0;312.0;18.0;Branco TX — duas faces da mesma 
 P09;Peca320;P09_Divisoria005_320;556.0;312.0;18.0;Branco TX — duas faces da mesma peça;Retangular
 P09;FrenteComumR002;D · acima do depurador - porta direita — frente com canecos;590.0;322.0;18.0;Guararapes Azul Petróleo — duas faces da mesma peça;Recortado/especial
 P09;FrenteComumR003;D · acima do depurador - porta esquerda — frente com canecos;590.0;322.0;18.0;Guararapes Azul Petróleo — duas faces da mesma peça;Recortado/especial
-P10;Peca324;P10_Lateral_direita022_324;1018.0;330.0;18.0;Guararapes Azul Petróleo — duas faces da mesma peça;Retangular
-P10;Peca325;P10_Lateral_esquerda006_325;1018.0;330.0;18.0;Guararapes Azul Petróleo — duas faces da mesma peça;Retangular
 P10;Peca326;P10_Fundo006_326;982.0;511.0;18.0;Branco TX — duas faces da mesma peça;Retangular
-P10;Peca327;P10_Base005_327;511.0;312.0;18.0;Guararapes Azul Petróleo — duas faces da mesma peça;Retangular
+P10;Peca327;P10_Base005_327;511.0;262.0;18.0;Guararapes Azul Petróleo — duas faces da mesma peça;Retangular
 P10;Peca328;P10_Tampo003_328;511.0;312.0;18.0;Branco TX — duas faces da mesma peça;Retangular
 P10;Peca329;P10_Prateleira_329;511.0;312.0;18.0;Branco TX — duas faces da mesma peça;Retangular
 P10;Peca330;P10_Prateleira001_330;511.0;312.0;18.0;Branco TX — duas faces da mesma peça;Retangular
 P10;Peca331;P10_Prateleira002_331;511.0;312.0;18.0;Branco TX — duas faces da mesma peça;Retangular
-P10;FrenteComumR004;C · uso diário - porta direita — frente com canecos;1016.0;270.5;18.0;Guararapes Azul Petróleo — duas faces da mesma peça;Recortado/especial
-P10;FrenteComumR005;C · uso diário - porta esquerda — frente com canecos;1016.0;270.5;18.0;Guararapes Azul Petróleo — duas faces da mesma peça;Recortado/especial
+P10;FrenteComumR004;C · uso diário - porta direita — frente com canecos;818.0;270.5;18.0;Guararapes Azul Petróleo — duas faces da mesma peça;Recortado/especial
+P10;FrenteComumR005;C · uso diário - porta esquerda — frente com canecos;818.0;270.5;18.0;Guararapes Azul Petróleo — duas faces da mesma peça;Recortado/especial
+P10;LateralNicho_Peca324;P10_Lateral_direita022_324;1018.0;330.0;18.0;Guararapes Azul Petróleo — duas faces da mesma peça;Recortado/especial
+P10;LateralNicho_Peca325;P10_Lateral_esquerda006_325;1018.0;330.0;18.0;Guararapes Azul Petróleo — duas faces da mesma peça;Recortado/especial
 P11;Peca334;P11_Lateral_direita023_334;610.0;330.0;18.0;Guararapes Azul Petróleo — duas faces da mesma peça;Retangular
 P11;Peca335;P11_Lateral_esquerda007_335;610.0;330.0;18.0;Guararapes Azul Petróleo — duas faces da mesma peça;Retangular
 P11;Peca336;P11_Fundo007_336;661.0;574.0;18.0;Branco TX — duas faces da mesma peça;Retangular

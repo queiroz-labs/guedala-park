@@ -16,7 +16,7 @@ Interiores/marcenaria: Cury Guedala Park III (Torre 2, final 06, 8º andar, 40,1
 
 | O quê | Versão | Abrir |
 |---|---|---|
-| Modelo 3D | R55: corrediças laterais, geladeira fechada; vão do forno fechado e escorredor fora da bancada (Elias, 04 e 05/12/2026: “Aprovo”) | [Modelo](02_Modelo_3D/Guedala_Park_R55_Berlin.FCStd) · [Abertura segura](02_Modelo_3D/README.md) |
+| Modelo 3D | R55 + nicho da pia (Elias, 07/12/2026: “aprovo nicho do p10”); forno e escorredor (04–05/12: “Aprovo”) | [Modelo](02_Modelo_3D/Guedala_Park_R55_Berlin.FCStd) · [Abertura segura](02_Modelo_3D/README.md) |
 | Triagem geométrica | 0 inválidas/1.449 próprias (25/10); 12 contêineres | [Triagem e critério](02_Modelo_3D/README.md#triagem-das-formas-inválidas--25102026) · [dados](02_Modelo_3D/Triagem_geometria.json) |
 | Fichas dos 20 móveis | R15 | [Fichas](06_Entregas/Fichas_fabricacao/index.html) · [Pendências](06_Entregas/Fichas_fabricacao/Pendencias.html) · [Levantamento](06_Entregas/Fichas_fabricacao/Levantamento.html) |
 | Estudos dos móveis | Cargas e suspensão: estudos nominais removidos (04/11); perguntas à oficina | [Perguntas](04_Moveis/Perguntas_para_oficina.md) · [Massas](04_Moveis/Quantitativos/README.md) |
@@ -29,7 +29,7 @@ Interiores/marcenaria: Cury Guedala Park III (Torre 2, final 06, 8º andar, 40,1
 | Cronograma | R00; escopo 29/10: 29 nós/7 marcos; faltam prazos, sem probabilidades | [Rede e limites de compra](05_Orcamento_e_cronograma/README.md) |
 | Pranchas A3 | R02: 20 folhas; 1:50/1:25; R55; alturas2,55/2,30m | [Caderno de pranchas](06_Entregas/Caderno_pranchas/index.html) · [PDF R02](06_Entregas/Caderno_pranchas/Guedala_Park_Pranchas_R02.pdf) |
 | Site/pacote do montador | R55/R32; Geometria atual; medidas internas e foco animado; Obra em Mais; pub. autorizada: Elias,02/11/26, “ok, pode publicar” | [Site online](https://queiroz-labs.github.io/guedala-park/) · [gerador](ferramentas/site/README.md) · [entregas](06_Entregas/README.md) |
-| Vídeo realista | imagens dos cômodos; tomadas T01–T06; walkthrough no site; parte 2 (armários abrindo) em render | [Render](ferramentas/render/README.md) |
+| Vídeo realista | imagens dos cômodos; tomadas T01–T06; walkthrough v2 com o nicho da pia (partes 1 e 2, release `walkthrough-r55-v2`) | [Render](ferramentas/render/README.md) |
 
 Planta R23 publicada: Elias,26/10/2026, "Sim, autorizo comitt push". Lixeiras: [encaixe](03_Ambientes/Cozinha/Encaixe_lixeiras.md) +7/+6 cm, LIX=A (Elias27/10/2026, “A”), nominal na R53/site; testar pedal/tampa, passagem, varal e destino da Loop. ZIP não comprova compatibilização nem ensaios.
 

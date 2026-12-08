@@ -1,0 +1,141 @@
+# MEDIDAS: Elias 07/12/2026 - nicho de 28 cm na faixa de baixo do aereo C (P10); demais cotas do proprio modelo R55
+"""GUI: candidato externo com o nicho aberto na faixa de baixo do aereo C (P10).
+
+Pedido de Elias, 07/12/2026: "gostei, crie um versão do projeto desse jeito (meio que um fork)",
+escolhendo nicho de 28 cm. Faixa de baixo (base ate a face inferior da 1a prateleira, LocalZ 0-198)
+recua para 280 mm da parede, sem porta; portas laterais passam a comecar acima dela.
+Eixo local do modulo: Y=0 frente da porta, Y=350 parede. Nao substitui o vigente nem atualiza base.
+GP_NICHO_OUT e a pasta de saida, fora do repositorio.
+"""
+import FreeCAD as App, FreeCADGui as Gui, json, os, hashlib, traceback
+from pathlib import Path
+
+st = {}
+OUT = Path(os.environ.get("GP_NICHO_OUT") or (Path(os.environ["TEMP"]) / "gp_nicho_saida"))
+
+
+def bb(o):
+    b = o.Shape.BoundBox
+    return [round(x, 1) for x in (b.XMin, b.YMin, b.ZMin, b.XMax, b.YMax, b.ZMax)]
+
+
+def add_alias(sh, row, nome, valor):
+    sh.set(f"A{row}", nome)
+    sh.set(f"B{row}", valor)
+    sh.setAlias(f"B{row}", nome)
+
+
+def lateral_com_recorte(doc, mod, nome, x_ferr):
+    base = doc.getObject(nome)
+    rotulo = base.Label
+    base.Label = rotulo + "_sem_recorte"
+    ferr = doc.addObject("Part::Box", "RecorteNicho_" + nome)
+    ferr.Label = "P10_recorte_nicho_" + nome
+    ferr.Length = 20
+    ferr.Placement = App.Placement(App.Vector(x_ferr, 19, -1), App.Rotation())
+    ferr.setExpression("Width", "Dimensoes009.Profundidade - Dimensoes009.ProfundidadeNicho - 19 mm")
+    ferr.setExpression("Height", "Dimensoes009.AlturaNicho + 1 mm")
+    corte = doc.addObject("Part::Cut", "LateralNicho_" + nome)
+    corte.Base = base
+    corte.Tool = ferr
+    mod.addObject(ferr)
+    mod.addObject(corte)
+    corte.Label = rotulo
+    for prop, val in (("TipoPeca", base.TipoPeca), ("MaterialReferencia", base.MaterialReferencia),
+                      ("EspecificacaoR14", base.EspecificacaoR14), ("ModuloR14", base.ModuloR14),
+                      ("Status", base.Status)):
+        corte.addProperty("App::PropertyString", prop, "Guedala")
+        setattr(corte, prop, val)
+    corte.addProperty("App::PropertyString", "RecorteNicho", "Guedala")
+    corte.RecorteNicho = "Recorte frontal inferior 50 x 198 mm (nicho aberto, Elias 07/12/2026)"
+    corte.ViewObject.ShapeColor = base.ViewObject.ShapeColor
+    doc.recompute()
+    # Aparencia por face: cada face do corte herda a da face coplanar da lateral original.
+    apar = list(base.ViewObject.ShapeAppearance)
+    if len(apar) == len(base.Shape.Faces) and len(apar) > 1:
+        def plano(f):
+            n = f.normalAt(0, 0)
+            return n, n.dot(f.CenterOfMass)
+        mapa = []
+        for fc in corte.Shape.Faces:
+            nc, dc = plano(fc)
+            escolha = apar[0]
+            for fb, mat in zip(base.Shape.Faces, apar):
+                nb, db = plano(fb)
+                if nb.dot(nc) > 0.999 and abs(db - dc) < 1e-3:
+                    escolha = mat
+                    break
+            mapa.append(escolha)
+        corte.ViewObject.ShapeAppearance = mapa
+    base.ViewObject.Visibility = False
+    ferr.ViewObject.Visibility = False
+    corte.ViewObject.Visibility = True
+    return corte
+
+
+try:
+    REPO = Path(__file__).resolve().parents[2]
+    REL = json.loads((REPO / "ferramentas/site/current_release.json").read_text(encoding="utf-8"))
+    SRC = REPO / REL["cadPath"]
+    OUT = OUT.resolve()
+    assert REPO not in OUT.parents and OUT != REPO, "saida fora do repositorio"
+    OUT.mkdir(parents=True, exist_ok=True)
+    CAND = OUT / "Guedala_Park_R55_nicho_pia_candidato.FCStd"
+    st["sha_vigente_antes"] = hashlib.sha256(SRC.read_bytes()).hexdigest()
+    doc = App.openDocument(str(SRC)); Gui.updateGui()
+    mod = doc.getObject("Modulo009")
+    sh = doc.getObject("Dimensoes009")
+    assert mod.Label.startswith("C ") and abs(sh.get("Profundidade").Value - 350) < 1e-6, "P10 inesperado"
+    assert abs(doc.getObject("Peca329").LocalZ.Value - 198) < 1e-6, "1a prateleira fora de 198"
+    st["antes"] = {n: bb(doc.getObject(n)) for n in ("Peca324", "Peca325", "Peca327", "FrenteComumR004", "FrenteComumR005")}
+
+    add_alias(sh, 9, "ProfundidadeNicho", "280 mm")
+    add_alias(sh, 10, "AlturaNicho", "198 mm")
+    doc.recompute()
+    doc.getObject("Peca329").setExpression("LocalZ", "Dimensoes009.AlturaNicho")
+
+    # Base recuada: frente a 280 mm da parede, fundo encostado no fundo do armario.
+    base = doc.getObject("Peca327")
+    base.setExpression("LocalY", "Dimensoes009.Profundidade - Dimensoes009.ProfundidadeNicho")
+    base.setExpression("Width", "Dimensoes009.ProfundidadeNicho - Dimensoes009.Fundo")
+
+    # Laterais em L (recorte frontal inferior).
+    l324 = lateral_com_recorte(doc, mod, "Peca324", -19)
+    l325 = lateral_com_recorte(doc, mod, "Peca325", -548)
+
+    # Portas comecam acima do nicho; dobradicas e canecos acompanham.
+    for peca, folha in (("Peca332", "Folha008"), ("Peca333", "Folha009")):
+        doc.getObject(peca).setExpression("Height", "Dimensoes009.Altura - Dimensoes009.AlturaNicho - Dimensoes009.Junta")
+        doc.getObject(folha).setExpression("LocalZ", "Dimensoes009.AlturaNicho + Dimensoes009.Junta / 2")
+    for n, z in (("CanecoComumR009", 739), ("CanecoComumR011", 739), ("CanecoComumR046", 409), ("CanecoComumR047", 409)):
+        doc.getObject(n).LocalZ = z
+    for n, z0, z1 in (("DobradicaComumR008", "z80", 278), ("DobradicaComumR010", "z80", 278),
+                      ("DobradicaComumR046", "z509", 608), ("DobradicaComumR047", "z509", 608)):
+        o = doc.getObject(n)
+        o.LocalZ = z1
+        o.Label = o.Label.replace(z0, f"z{z1}")
+
+    # Marcadores Minifix da frente da base acompanham o recuo de 50 mm.
+    for n in ("MinifixR14_P10_", "MinifixR14_P10_002"):
+        o = doc.getObject(n)
+        o.Placement = App.Placement(App.Vector(0, 50, 0), App.Rotation()).multiply(o.Placement)
+
+    doc.recompute()
+    invalidos = [o.Name for o in doc.Objects if "Invalid" in o.State or "Error" in o.State]
+    st["invalidos"] = invalidos
+    assert not invalidos, f"objetos invalidos: {invalidos[:10]}"
+    st["depois"] = {n: bb(doc.getObject(n)) for n in (l324.Name, l325.Name, "Peca327", "FrenteComumR004", "FrenteComumR005",
+                                                       "DobradicaComumR008", "DobradicaComumR046", "MinifixR14_P10_")}
+    st["global_P10"] = bb(mod)
+    doc.saveAs(str(CAND))
+    App.closeDocument(doc.Name)
+    st["candidato"] = str(CAND)
+except Exception:
+    st["erro"] = traceback.format_exc()
+try:
+    st["sha_vigente_depois"] = hashlib.sha256(SRC.read_bytes()).hexdigest()
+except Exception:
+    pass
+OUT.mkdir(parents=True, exist_ok=True)
+(OUT / "resultado_nicho.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+Gui.getMainWindow().close()

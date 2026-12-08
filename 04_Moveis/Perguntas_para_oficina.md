@@ -20,6 +20,7 @@ Substitui os estudos nominais de cargas, suspensão dos aéreos, ligações e en
 | P04/P15 | Como unir as duas chapas (18+18) e qual a rigidez da caixa composta? | Oficina |
 | P08 | Rodízios, guias e batente: estabilidade e retirada completa. | Oficina |
 | P01/P06/P16 | Gavetas com FGVTN TN H45 Slow 500/400: código, largura de instalação (modelo usa 12,7 mm/lado), furação e rigidez do tampo da bancada. | Distribuidor, oficina |
+| P10 (aéreo C, nicho da pia) | Lateral em L com recorte frontal inferior de 5 × 19,8 cm (Elias, 07/12/2026: "aprovo nicho do p10"): corta-se da chapa inteira ou faz-se emenda? A rigidez e a fixação da base recuada ficam boas? | Oficina |
 | Todos | Parede real: material, espessura e onde há instalações antes de qualquer furo. | RT, no dia das chaves |
 
 ## Quando

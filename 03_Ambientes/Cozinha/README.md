@@ -47,7 +47,7 @@ O antigo `Fechamento/README.md` foi consolidado aqui. Comparações de aparelhos
 
 ## Armários superiores
 
-Composição aprovada: A (sobre a geladeira) e D (sobre o depurador) com divisória vertical central e sem prateleiras; B com uma prateleira; C com três, as duas de cima alinhadas a B. Topo a 255 cm na hipótese de laje a 257 cm. [Aéreos](Aereos.md).
+Composição aprovada: A (sobre a geladeira) e D (sobre o depurador) com divisória vertical central e sem prateleiras; B com uma prateleira; C com três, as duas de cima alinhadas a B. Topo a 255 cm na hipótese de laje a 257 cm. [Aéreos](Aereos.md). **Nicho da pia (P10):** faixa de baixo do aéreo C recuada para 28 cm, aberta, e portas a partir de 173 cm (Elias, 07/12/2026: "aprovo nicho do p10"); ver [Aéreos](Aereos.md). Para voltar ao R55 anterior: a tag `r55-antes-nicho-pia` marca o `main` antes da variante; `git revert -m 1 <merge da variante>` e push republicam o site antigo, e o link do vídeo volta para a release `walkthrough-r55`.
 
 | Nível | Conteúdo aprovado |
 |---|---|

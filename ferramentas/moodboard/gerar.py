@@ -159,6 +159,7 @@ def main():
                 im.convert('RGB').save(OUT/f'{r["id"]}_{mode}_web.webp',quality=90,method=6)
             record=dict(arquivo=p.name,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),largura=1536,altura=1024)
             if r['id']=='Banheiro':record.update(edicao='30/10/2026: janela do box em Sauge; edição ilustrativa, sem cotas',fonte='Pedido de Elias, 30/10/2026; prompts e inventário em ferramentas/moodboard/README.md')
+            if r['id']=='Cozinha':record.update(edicao='07/12/2026: nicho aberto de 28 cm sob o aéreo da pia (P10); dia reeditado no ChatGPT, noite = foto aprovada com o nicho recortado da edição; ilustrativa, sem cotas',fonte='Elias, 07/12/2026: "aprovo nicho do p10"; noite: "Sua montagem"')
             records.append(record)
     panels();a3();gallery()
     manifest=dict(aprovacao=dict(data='28/10/2026',rotulo='Aparência aprovada em 28/10/2026',fonte='Conversa do moodboard; citações específicas no README.md'),aviso=NOTICE,cenas=records,paineis=dict(largura=3840,altura=2160,cena_largura=1050,cena_altura=700,ampliacao=False),amostras='Cores digitais aproximadas, não amostras comerciais',ambientes=ROOMS)

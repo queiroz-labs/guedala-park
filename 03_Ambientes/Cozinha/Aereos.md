@@ -2,6 +2,19 @@
 
 **Pé-direito de projeto: 2,55 m = 255 cm = 2550 mm nos cômodos; banheiro: 2,30 m = 230 cm = 2300 mm. Medida a confirmar.** Elias, 01/11/2026: “Pé-direito 255 cm; banheiro, 230 cm”. Substitui 2600/2500 mm. Alturas acabadas nominais; forros, instalações e móveis dependem do levantamento.
 
+**Nicho da pia no aéreo C (P10), variante de 07/12/2026.** Motivo: Elias (1,75 m) bater a cabeça ao se debruçar na pia. Pedido de Elias, 07/12/2026: “crie um versão do projeto desse jeito (meio que um fork) pq se der ruim podemos voltar pro atual”. Profundidade escolhida pelo mesmo Elias em 07/12/2026: “28 cm”. Modelo aprovado por Elias em 07/12/2026: “aprovo nicho do p10”.
+
+| Item | R55 anterior | Com nicho |
+|---|---|---|
+| Faixa de baixo (153,2–174,8 cm) | Fechada, 35 cm de profundidade | Nicho aberto, frente a 28 cm da parede, sem porta |
+| Base (`Peca327`) | 51,1 × 31,2 cm | 51,1 × 26,2 cm |
+| Laterais | Retangulares, 101,8 × 33 cm | Em L: recorte frontal inferior de 5 × 19,8 cm |
+| Portas R004/R005 | 101,6 cm, dobradiças a 8/50,9/93,8 cm | 81,8 cm a partir de 173 cm, dobradiças a 27,8/60,8/93,8 cm |
+| Inclinação do tronco até tocar o armário | 19° | 27° |
+| Inclinação até tocar com 5 cm de folga | 14° | 20° |
+
+Perda de cerca de 6 L (4% do aéreo C). Pendente: o diâmetro dos pratos, porque no nicho cabem pratos de até ~24 cm. A pergunta sobre a lateral em L está em [Perguntas para a oficina](../../04_Moveis/Perguntas_para_oficina.md). Para voltar ao R55 sem nicho, use a tag `r55-antes-nicho-pia` e o revert do merge ([README da cozinha](README.md)).
+
 **Apoio e luz — 28/09/2026:** desenvolvimento Micro/C2 propõe apoio aberto de 69,7 × 47 cm, topo 155, sem prolongar laterais de B pelo nicho do aparelho. Mantidos planos/alinhamento da guarda B/C e os 10 cm superiores escolhidos, com a divergência documental preservada. Estrutura e aparelho instalado não validados; medidas de estudo.
 
 **Conferência do conteúdo iniciada:** Conferência R00 reúne vãos úteis, inventário por prioridade e dados faltantes. Organização aprovada preservada. Ainda não há cabimento completo demonstrado por medidas reais dos utensílios; consulta enviada a Elias sobre itens existentes e dimensões disponíveis.
@@ -54,7 +67,7 @@ Chapas de 18 mm, topo externo a 255 cm e face inferior do tampo a 253,2 cm. Cota
 |---|---|---|---|
 | A — geladeira | Base a 198,4 cm; sem apoio intermediário | 54,8 cm contínuos em cada lado | Dois compartimentos de 37,35 cm de largura, com divisória vertical central; itens leves pouco usados, encaixe a conferir |
 | B — acima do micro | 195,8 e 223,4 cm | 25,8 e 29,8 cm | Mantimentos leves/uso secundário abaixo; reservas leves acima |
-| C — pia | 155; 174,8; 195,8; 223,4 cm | 18; 19,2; 25,8; 29,8 cm | Pratos; copos/canecas; reserva para potes; nível alto sem conteúdo fechado |
+| C — pia | 155 (nicho aberto, 28 cm); 174,8; 195,8; 223,4 cm | 18; 19,2; 25,8; 29,8 cm | Nicho para pratos/uso diário; copos/canecas; reserva para potes; nível alto sem conteúdo fechado |
 
 No setor A, face inferior do fundo a 196,6 cm preserva a reserva anterior da geladeira antes de nivelamento; ajuste pode reduzir a altura útil. A divisória é vertical e não há prateleira intermediária. No setor B, face inferior do fundo a 194 cm mantém os 10 cm escolhidos acima do corpo do micro; suporte do aparelho permanece a 155 cm. A parte alta do setor B é um volume de armazenamento distinto do nicho aberto, sujeito à compatibilização da ventilação. A prateleira intermediária do setor B permanece proposta; não estender a alteração de A/D aos demais armários automaticamente.
 
@@ -68,7 +81,7 @@ Da geladeira em direção ao forno, adotar provisoriamente caixas independentes 
 |---|---:|---:|---|
 | A — acima da geladeira | 80,1 cm | 76,5 cm | Duas portas de abrir, divisão nominal 40,05 + 40,05 cm |
 | B — micro-ondas e eventual armário acima | 69,7 cm | 66,1 cm | Nicho aberto; duas portas no compartimento acima, se houver altura |
-| C — sobre a pia | 52,2 cm | 48,6 cm | Duas portas de abrir, divisão nominal 26,1 + 26,1 cm |
+| C — sobre a pia | 52,2 cm | 48,6 cm | Nicho aberto embaixo; acima, duas portas de abrir, divisão nominal 26,1 + 26,1 cm |
 | D — depurador | 65 cm | Reserva técnica | Acesso de manutenção conforme instalação; frente ainda a detalhar |
 | Total | 267 cm | — | Sem margem adicional para ajuste na obra |
 

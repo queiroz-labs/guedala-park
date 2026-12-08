@@ -121,8 +121,13 @@ def generate(folder, dest):
         pend(p,'bordas/fita','Indicar C0,C1,L0,L1 visiveis, cor e espessura da fita; envelope nao desconta fita.')
         if 'box' not in p: pend(p,'topologia','Sem correspondencia ortogonal entre CSV atual e Geometria.json; junta nao inferida.')
     # Enumerate contacts only between current rectangular stationary panels.
+    # Exceção: laterais em L do nicho do P10 (Elias, 07/12/2026). O recorte frontal inferior
+    # (50 x 198 mm) fica à frente da base recuada e abaixo da 1a prateleira, então todo contato
+    # da caixa envolvente cai em chapa cheia.
+    def stationary(p):
+        return p['contour']=='Retangular' or p['id'].startswith('LateralNicho_')
     for mod in tech:
-        eligible=[p for p in ps.values() if p['mod']==mod and 'box' in p and p['contour']=='Retangular' and not any(s in p['id'] for s in ['Frente','Gaveta','Painel1','Painel2'])]
+        eligible=[p for p in ps.values() if p['mod']==mod and 'box' in p and stationary(p) and not any(s in p['id'] for s in ['Frente','Gaveta','Painel1','Painel2'])]
         for a,b in itertools.combinations(eligible,2):
             aa,bb=a['box'],b['box']
             for axis in range(3):

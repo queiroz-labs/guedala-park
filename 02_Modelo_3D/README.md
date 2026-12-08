@@ -1,9 +1,10 @@
 # Modelo 3D (FreeCAD)
 
-## Alterações recentes — 04 a 06/12/2026
+## Alterações recentes — 04 a 07/12/2026
 
 - Forno (Elias, 04/12: “Aprovo”): `P07_Faixa_Fechamento_Forno`, Arenza 560 × 18 × 115, Z572–687; fixação e ar pendentes. [Macro](../ferramentas/estudos/fechar_vao_forno.FCMacro)
 - Escorredor oculto, guardado no gabinete (Elias, 05/12: “Aprovo”): `Peca150`/`Peca151`. [Macro](../ferramentas/estudos/guardar_escorredor.FCMacro)
+- Nicho da pia P10 (Elias, 07/12/2026: “aprovo nicho do p10”): [Aéreos](../03_Ambientes/Cozinha/Aereos.md) · [Macro](../ferramentas/estudos/nicho_aereo_pia.FCMacro)
 - Apoios celular/óculos (Elias, 06/12/2026, aprovou no [relatório](Relatorio_mudanca.md)): `ApoioCama_Janela`/`_Armario`, Arenza 200 × 150 × 18, frente R20, X7250–7400, topo Z690; fixação pendente. [Macro](../ferramentas/estudos/apoios_cama.FCMacro)
 
 ## Corrediças laterais vigentes — 02/11/2026
@@ -82,7 +83,7 @@ Janelas brancas com vidro/peitoril. Quarto: persiana integrada, sem cortina exte
 Soleiras Z−50..0: quarto/escritório + piso final repartem `Vinilico_continuo` sem perda/sobreposição; banheiro reutilizado. Entrada +0,075 m² nominal; material/implantação e divergência 750/850 mm pendentes. Pisos/rodapés preservados. Suportes/corte intermediário ocultos e resultados com Olmo eliminam a sobreposição cinza ao navegar.
 
 
-**Histórico do estudo verde, incorporado conforme o topo deste README (pedido de Elias,30/10/2026):** [candidato externo e limites](Verde_box_candidato.md), com situação histórica PENDENTE daquela etapa; incorporação vigente registrada no topo. Macro GUI `ferramentas/estudos/aplicar_verde_janela_box.FCMacro`; cópia em `../outputs/R55_candidato/`, sem FCStd no git. Assinaturas e verificação completa separadas do relatório do vigente.
+**Histórico do estudo verde, incorporado conforme o topo deste README (pedido de Elias,30/10/2026):** [candidato externo e limites](Verde_box_candidato.md), com situação histórica PENDENTE daquela etapa; incorporação vigente registrada no topo. Macro: `ferramentas/estudos/aplicar_verde_janela_box.FCMacro`.
 
 ## Quadro de áreas anterior às novas portas, materiais e câmeras
 

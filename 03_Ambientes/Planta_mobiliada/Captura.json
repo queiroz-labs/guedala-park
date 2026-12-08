@@ -1,7 +1,7 @@
 {
   "revision": "R55",
-  "sourceHTMLSHA256": "7b2a191aa1da8a68d9d85875029ca4145fa04076f0ff6a31f090cc1069e353a8",
-  "browser": "156.0.8078.76",
+  "sourceHTMLSHA256": "edf061d384c2044884530b2602a1ced2aff4e490198c5022c1c48cfaf9d733b4",
+  "browser": "158.0.4370.61",
   "imageSize": [
     1005,
     649
@@ -34,8 +34,8 @@
         767.1805555555555,
         587.8194444444445
       ],
-      "bytes": 87290,
-      "sha256": "c7ce5bfc75084d89e1f4f02dea02d21230f047f263374980b171ff3f9273ea94"
+      "bytes": 87213,
+      "sha256": "c4f45cc79811f3ba579c5d2ba1e91ce571833015dcf3b917a71d7cc840ef6ae5"
     },
     {
       "file": "Vistas/00_Apartamento.png",
@@ -62,8 +62,8 @@
         713.0833477957807,
         562.1314440327278
       ],
-      "bytes": 120506,
-      "sha256": "f5f6b1c1dbad7771312b2676cf1decae2b3e9fab3c84bc55d32ceb08c4873b75"
+      "bytes": 120605,
+      "sha256": "391d375dcaea5849ddad96b46ac5c4ce4df4a1b742cb1ca4c982249150aabd90"
     },
     {
       "file": "Vistas/01_Sala_e_jantar.png",
@@ -90,8 +90,8 @@
         704.4937576413496,
         579.5092470052757
       ],
-      "bytes": 88212,
-      "sha256": "4fa1c4b644f2664b016068872d99841f0b3daf3679f6984de8a96cea7a7007e0"
+      "bytes": 88193,
+      "sha256": "3e190a6b2b068597f35837e36f98105ebabe02dd53d19a7f65dccae7d0ca460a"
     },
     {
       "file": "Vistas/02_Quarto.png",
@@ -118,8 +118,8 @@
         718.6654557794394,
         490.9405602176952
       ],
-      "bytes": 81254,
-      "sha256": "257a66a09a2c5947391be538e01a9343a6bfa1e807a91435f7b3460d048557e4"
+      "bytes": 81236,
+      "sha256": "8c2dde50a55132d9017386ae579f7ae3219da12e676009be5425a2a5c34b5e6c"
     },
     {
       "file": "Vistas/03_Escritorio.png",
@@ -146,8 +146,8 @@
         685.1873928696596,
         503.95458227292386
       ],
-      "bytes": 87995,
-      "sha256": "16d8db7049ad36eb64c1dd0041165f9dcd0ccac33f29bd3172b0b2edc016e8ea"
+      "bytes": 87976,
+      "sha256": "e96ae4b0b92fb213939ed6158c207b9a38cb7f9f185f8c38888486cbd01b4332"
     },
     {
       "file": "Vistas/04_Cozinha.png",
@@ -174,8 +174,8 @@
         765.8508877829764,
         580.0386683803065
       ],
-      "bytes": 96227,
-      "sha256": "eafec981dc2f8bd0aa3ed3263ad8a411eecb0d1569bd251f6bb0e83536464a72"
+      "bytes": 96508,
+      "sha256": "84153883a41e1732ac25800d54670e557cf4fb3e51c1cccd7e919b9245d1ceee"
     },
     {
       "file": "Vistas/05_Lavanderia.png",
@@ -202,8 +202,8 @@
         653.3847725513275,
         560.7050164622977
       ],
-      "bytes": 57321,
-      "sha256": "4e29b74f26e6545b1e047d642a5123a02110ba240c44216fa018c8993722ae99"
+      "bytes": 57302,
+      "sha256": "00a9c09aecb019b692cfdaed95b8c52f525ee035e149995b3081c76038eae13c"
     },
     {
       "file": "Vistas/06_Banheiro.png",
@@ -230,8 +230,8 @@
         694.8454307345074,
         578.5639846604079
       ],
-      "bytes": 66566,
-      "sha256": "517cca6100d5acff7fe3cd7fd095a502d02e9df9c73b79b9f43596ef93092b36"
+      "bytes": 66543,
+      "sha256": "9c45870c56daea8ab88150b981e880a9a1e05f8ef119ee3d74b0e370b03f63f8"
     }
   ]
 }

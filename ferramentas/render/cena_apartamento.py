@@ -691,7 +691,8 @@ for nome_, base_ in (("Fita_COB_pia", "P10_Base"), ("Fita_COB_micro", "P13_Prate
     fl = bpy.data.lights.new(nome_, "AREA"); fl.shape = "RECTANGLE"; fl.size = bb_.x - ba.x - 0.03; fl.size_y = 0.012
     fl.energy = 12 * fl.size; fl.color = (1.0, 0.80, 0.58)
     flo = bpy.data.objects.new(nome_, fl); sc.collection.objects.link(flo)
-    flo.location = ((ba.x + bb_.x) / 2, 6.73, ba.z - 0.004)
+    # Pia: 6 cm atras da frente da base do P10 (acompanha o nicho recuado, Elias 07/12/2026); micro: y fixo.
+    flo.location = ((ba.x + bb_.x) / 2, ba.y + 0.06 if nome_ == "Fita_COB_pia" else 6.73, ba.z - 0.004)
 
 # Decoracao da cozinha (ilustrativa): panela esmaltada no cooktop, tabua encostada na parede, limoes Tahiti.
 panela = por("pot_enamel_01", (xm - 0.15, ym + 0.11, zg + h_), 30)
