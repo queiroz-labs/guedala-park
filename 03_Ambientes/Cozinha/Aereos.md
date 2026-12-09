@@ -9,6 +9,7 @@
 | Faixa de baixo (153,2–174,8 cm) | Fechada, 35 cm de profundidade | Nicho aberto, frente a 28 cm da parede, sem porta |
 | Base (`Peca327`) | 51,1 × 31,2 cm | 51,1 × 26,2 cm |
 | Laterais | Retangulares, 101,8 × 33 cm | Em L: recorte frontal inferior de 5 × 19,8 cm |
+| Bordas à vista do nicho (frente da base e recortes das laterais) | Escondidas pelas portas | Azul Petróleo, como as bordas dos outros armários (Elias, 08/12/2026: “A, bordas azuis”) |
 | Portas R004/R005 | 101,6 cm, dobradiças a 8/50,9/93,8 cm | 81,8 cm a partir de 173 cm, dobradiças a 27,8/60,8/93,8 cm |
 | Inclinação do tronco até tocar o armário | 19° | 27° |
 | Inclinação até tocar com 5 cm de folga | 14° | 20° |

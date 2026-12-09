@@ -1,0 +1,49 @@
+# MEDIDAS: nao se aplica - so muda a cor das faces do recorte do nicho do P10, sem cotas
+"""GUI: bordas do recorte do nicho do aereo C (P10) na cor das bordas da lateral.
+
+Elias, 08/12/2026, escolhendo entre bordas azuis e brancas no nicho: "A, bordas azuis".
+O nicho_aereo_pia.FCMacro deu as faces novas do recorte (sem face coplanar na lateral original)
+a aparencia da face 0, que era branca na Peca324 e azul na Peca325. Aqui cada face nova recebe a
+aparencia da face da lateral original com a mesma normal (borda frontal e borda de baixo).
+Salva um candidato fora do repositorio (GP_NICHO_OUT); nao substitui o vigente.
+"""
+import FreeCAD as App, FreeCADGui as Gui, json, os, traceback
+from pathlib import Path
+
+st = {}
+OUT = Path(os.environ.get("GP_NICHO_OUT") or (Path(os.environ["TEMP"]) / "gp_nicho_saida"))
+try:
+    REPO = Path(__file__).resolve().parents[2]
+    REL = json.loads((REPO / "ferramentas/site/current_release.json").read_text(encoding="utf-8"))
+    OUT = OUT.resolve()
+    assert REPO not in OUT.parents and OUT != REPO, "saida fora do repositorio"
+    OUT.mkdir(parents=True, exist_ok=True)
+    doc = App.openDocument(str(REPO / REL["cadPath"])); Gui.updateGui()
+    for nome in ("LateralNicho_Peca324", "LateralNicho_Peca325"):
+        corte = doc.getObject(nome)
+        base = corte.Base
+        apar_b = list(base.ViewObject.ShapeAppearance)
+        apar_c = list(corte.ViewObject.ShapeAppearance)
+        assert len(apar_b) == len(base.Shape.Faces) and len(apar_c) == len(corte.Shape.Faces), nome
+        mudadas = []
+        for i, fc in enumerate(corte.Shape.Faces):
+            nc = fc.normalAt(0, 0); dc = nc.dot(fc.CenterOfMass)
+            if any(fb.normalAt(0, 0).dot(nc) > 0.999 and abs(fb.normalAt(0, 0).dot(fb.CenterOfMass) - dc) < 1e-3
+                   for fb in base.Shape.Faces):
+                continue
+            iguais = [j for j, fb in enumerate(base.Shape.Faces) if fb.normalAt(0, 0).dot(nc) > 0.999]
+            assert len(iguais) == 1, (nome, i, iguais)
+            apar_c[i] = apar_b[iguais[0]]
+            mudadas.append([i, iguais[0], [round(v, 1) for v in nc], round(fc.Area, 1),
+                            [round(c, 3) for c in apar_b[iguais[0]].DiffuseColor[:3]]])
+        corte.ViewObject.ShapeAppearance = apar_c
+        st[nome] = mudadas
+    cand = OUT / "Guedala_Park_R55_bordas_candidato.FCStd"
+    doc.saveAs(str(cand))
+    App.closeDocument(doc.Name)
+    st["candidato"] = str(cand)
+except Exception:
+    st["erro"] = traceback.format_exc()
+OUT.mkdir(parents=True, exist_ok=True)
+(OUT / "resultado_bordas.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+Gui.getMainWindow().close()
