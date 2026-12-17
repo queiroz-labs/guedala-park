@@ -4,6 +4,20 @@
 
 A decisão vigente substitui os cenários gerais anteriores. As pesquisas e cálculos abaixo são históricos; DIM-001 continua pendente de documento ou medição.
 
+## Cenários de projeto — 17/12/2026
+
+Informação do grupo de moradores (09/11/2026): altura do piso até a laje de **2,60 m** — relato de morador, sem documento da Cury. DIM-001 continua aberta.
+
+A partir disso, dois cenários de pé-direito livre nos cômodos:
+
+| Cenário | Pé-direito livre | Premissa |
+|---|---|---|
+| A — sem forro rebaixado | **2,55 m** (vigente) | Laje com reboco/pintura, sem rebaixo; desconta piso laminado/manta |
+| B — com forro de gesso | **2,50 m** | Rebaixo enxuto (~9 cm sobre a laje de 2,60 m, já descontado o piso); iluminação sem spot embutido profundo |
+
+O cenário B substitui a estimativa anterior de ~2,45 m (rebaixo típico de 10–15 cm): decisão de Elias em 17/12/2026 de projetar com 2,50 m, o que exige forro no rebaixo mínimo — sanca, cortineiro e split precisam ser compatibilizados com essa folga. Marcenaria até o teto, cortineiro e posição do split devem ser conferidos nos dois cenários até a Cury confirmar o corte ou a vistoria medir. Banheiro segue 2,30 m nos dois cenários.
+
+
 ## Pesquisa e cenários anteriores — preservados como histórico
 
 **Atualização F101 — 12/09/2026:** o [memorial oficial Cury](Memorial_Cury_impactos.md) foi recebido. Confirma pintura/textura na laje do dormitório tipo, mas não informa altura. A pesquisa abaixo é anterior ao recebimento; 2,57 m e 2,47 m continuam hipóteses.
